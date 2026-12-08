@@ -17,6 +17,11 @@ export function isSoloType(type: Pick<AccessTicketType, "area">): boolean {
   return type.area === ACCESS_SOLO_AREA;
 }
 
+/** People covered by one Solo Entry ticket — more than 1 for group options (e.g. "Group of 5"). */
+export function soloPassCount(type: Pick<AccessTicketType, "area" | "maxGuests">): number {
+  return isSoloType(type) ? Math.max(1, type.maxGuests) : 1;
+}
+
 /** False once the option's "available until" time has passed. */
 export function isOnSale(type: Pick<AccessTicketType, "availableUntil">, now = Date.now()): boolean {
   return !type.availableUntil || new Date(type.availableUntil).getTime() > now;

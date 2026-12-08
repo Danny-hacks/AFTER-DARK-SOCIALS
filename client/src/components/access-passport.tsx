@@ -14,7 +14,7 @@ import {
   accessTicketTypeFullLabel,
   accessTicketTypeTotal,
   isOnSale,
-  isSoloType,
+  isSoloType, soloPassCount,
   type AccessTicketTypeWithAvailability,
 } from "@shared/accessTickets";
 import { queryClient } from "@/lib/queryClient";
@@ -295,6 +295,10 @@ export function AccessPassport() {
       toast({ title: "Solo Entry is sold out", variant: "destructive" });
       return;
     }
+    if (selectedSolo && soloPassCount(selectedSolo) > 1 && gePhone.replace(/\D/g, "").length < 7) {
+      toast({ title: "Please add your WhatsApp number", description: "We send your group's passes to it once payment is confirmed.", variant: "destructive" });
+      return;
+    }
     const waWindow = window.open("", "_blank");
 
     setSendingGeneral(true);
@@ -323,8 +327,10 @@ export function AccessPassport() {
     const tierLabel = selectedSolo
       ? `${selectedSolo.label} — MUR ${selectedSolo.price.toLocaleString()}`
       : earlyBird ? `Solo Entry (Early Bird) MUR ${earlyBirdPrice}` : `Solo Entry MUR ${regularPrice}`;
+    const people = selectedSolo ? soloPassCount(selectedSolo) : 1;
+    const ticketName = people > 1 ? `a group ticket for ${people} people` : "a Solo Entry ticket";
     const msg =
-      `Hi, I'd like to reserve a Solo Entry ticket for ACCESS on ${eventDate} at ${eventVenue}.\n\n` +
+      `Hi, I'd like to reserve ${ticketName} for ACCESS on ${eventDate} at ${eventVenue}.\n\n` +
       `Ticket: ${tierLabel}\n` +
       `Name: ${geName.trim()}\n` +
       `Phone: ${gePhone.trim() || "—"}\n\n` +
@@ -337,7 +343,9 @@ export function AccessPassport() {
     }
 
     setSendingGeneral(false);
-    toast({ title: "Request received", description: "We'll confirm your Solo Entry pass via WhatsApp once payment is complete." });
+    toast({ title: "Request received", description: people > 1
+      ? `We'll confirm your ${people} passes via WhatsApp once payment is complete.`
+      : "We'll confirm your Solo Entry pass via WhatsApp once payment is complete." });
   }
 
   async function sendAllPasses() {
@@ -559,7 +567,7 @@ export function AccessPassport() {
                 {/* Left: badge, title, price, notes */}
                 {soloOptions.length > 0 ? (
                 <div>
-                  <span className="text-white/30 text-[9px] uppercase tracking-[0.25em]">Just you · pick your entry</span>
+                  <span className="text-white/30 text-[9px] uppercase tracking-[0.25em]">Pick your entry</span>
                   <p className="text-white leading-none mt-2 mb-5" style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: "clamp(28px,5vw,42px)" }}>
                     Solo Entry
                   </p>
@@ -588,6 +596,9 @@ export function AccessPassport() {
                                 <p className="text-white text-sm font-medium leading-snug">{opt.label}</p>
                                 {opt.description && (
                                   <p className="text-white/45 text-[12px] leading-relaxed mt-1.5 whitespace-pre-line">{opt.description}</p>
+                                )}
+                                {soloPassCount(opt) > 1 && (
+                                  <p className="text-[#c9962a] text-[9px] uppercase tracking-[0.15em] mt-2">Includes {soloPassCount(opt)} passes</p>
                                 )}
                                 {opt.availableUntil && !soldOut && (
                                   <p className="text-white/25 text-[9px] uppercase tracking-[0.15em] mt-2">
@@ -649,7 +660,9 @@ export function AccessPassport() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="ge-phone" className={labelCls}>WhatsApp Number (Optional)</label>
+                    <label htmlFor="ge-phone" className={labelCls}>
+                      WhatsApp Number {selectedSolo && soloPassCount(selectedSolo) > 1 ? "*" : "(Optional)"}
+                    </label>
                     <input
                       id="ge-phone"
                       type="tel"

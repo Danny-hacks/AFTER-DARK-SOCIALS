@@ -8,12 +8,14 @@ import { generatePassPDF, buildPassPDF, passFileName } from "@/lib/generatePassC
 import { shareFilesToWhatsApp, shareOutcomeToast, type ShareOutcome } from "@/lib/shareFiles";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { waNumber } from "@/lib/utils";
 import { ACCESS_AREAS, ACCESS_AREA_LABELS, ACCESS_SOLO_AREA, type AccessTableInventory, type AccessEvent } from "@shared/schema";
 import {
   accessAreaLabel,
   accessPassPrefix,
   accessTicketTypeFullLabel,
   accessTicketTypeTotal,
+  soloPassCount,
   type AccessTicketTypeWithAvailability,
 } from "@shared/accessTickets";
 
@@ -64,6 +66,13 @@ function parseGuests(json: string): Guest[] {
 // first guest who left a number.
 function bookerOf(guests: Guest[]): Guest | undefined {
   return guests[0]?.phone?.trim() ? guests[0] : guests.find((g) => g.phone?.trim()) ?? guests[0];
+}
+
+// What a booking is called in customer messages: solo and group options go by
+// their own name ("Group of 5"), and only tables are called "Table".
+function bookingLine(tableLabel: string) {
+  const key = tableLabel.startsWith("Solo Entry") ? "Ticket" : "Table";
+  return { key, name: tableLabel.replace(/^Solo Entry — /, "") };
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -287,29 +296,41 @@ export default function AdminAccessPage() {
     if (!singleName.trim()) { toast({ title: "Name required", variant: "destructive" }); return; }
     const raw = await singleMutation.mutateAsync(singleBody());
     const res = await (raw as Response).json();
-    const passId: string = res.passId;
+    const guests: Guest[] = res.guests;
     const tableLabel: string = res.tableLabel ?? computedTableLabel;
-    console.log("[handleDownloadPass] passId:", passId, "tableLabel:", tableLabel);
-    await generatePassPDF({ name: singleName, table: tableLabel, date: currentEventDate, venue: currentEventVenue, passId, photoUrl: singlePhoto || undefined });
+    for (const g of guests) {
+      await generatePassPDF({ name: g.name, table: tableLabel, date: currentEventDate, venue: currentEventVenue, passId: g.passId, photoUrl: singlePhoto || undefined });
+    }
     resetSingleForm();
-    toast({ title: "Pass saved & downloaded", description: `ACCESS-PASS-${passId}.pdf` });
+    toast({
+      title: guests.length > 1 ? `${guests.length} passes saved & downloaded` : "Pass saved & downloaded",
+      description: guests.length > 1 ? undefined : `ACCESS-PASS-${guests[0].passId}.pdf`,
+    });
   }
 
   async function handleSendWhatsApp() {
     if (!singleName.trim()) { toast({ title: "Name required", variant: "destructive" }); return; }
     const raw = await singleMutation.mutateAsync(singleBody());
     const res = await (raw as Response).json();
-    const passId: string = res.passId;
+    const guests: Guest[] = res.guests;
     const tableLabel: string = res.tableLabel ?? computedTableLabel;
-    const blob = await buildPassPDF({ name: singleName, table: tableLabel, date: currentEventDate, venue: currentEventVenue, passId, photoUrl: singlePhoto || undefined });
+    const files: { blob: Blob; name: string }[] = [];
+    for (const g of guests) {
+      files.push({
+        blob: await buildPassPDF({ name: g.name, table: tableLabel, date: currentEventDate, venue: currentEventVenue, passId: g.passId, photoUrl: singlePhoto || undefined }),
+        name: passFileName(g.passId),
+      });
+    }
     const outcome = await shareFilesToWhatsApp({
-      files: [{ blob, name: passFileName(passId) }],
+      files,
       title: `ACCESS Pass - ${singleName}`,
       phone: singlePhone,
-      message: passMessage({ name: singleName, passId }, tableLabel, currentEventDate, currentEventVenue),
+      message: guests.length > 1
+        ? allPassesMessage(guests, tableLabel, currentEventDate, currentEventVenue)
+        : passMessage(guests[0], tableLabel, currentEventDate, currentEventVenue),
     });
     resetSingleForm();
-    toast(shareToast(outcome, 1));
+    toast(shareToast(outcome, files.length));
   }
 
   // Per-guest download / send
@@ -323,13 +344,39 @@ export default function AdminAccessPage() {
     return (
       `Your ACCESS pass is confirmed.\n\n` +
       `Name: ${guest.name.toUpperCase()}\n` +
-      `Table: ${tableLabel.toUpperCase()}\n` +
+      `${bookingLine(tableLabel).key}: ${bookingLine(tableLabel).name.toUpperCase()}\n` +
       `Date: ${date}\n` +
       `Venue: ${venue}\n` +
       `Pass ID: ${guest.passId}\n\n` +
       `Present this pass at the door.\n` +
       `After Dark Socials · @afterdarksocials.mu`
     );
+  }
+
+  function allPassesMessage(guests: Guest[], tableLabel: string, date: string, venue: string) {
+    return (
+      `Your ACCESS passes are confirmed.\n\n` +
+      `${bookingLine(tableLabel).key}: ${bookingLine(tableLabel).name.toUpperCase()}\n` +
+      `Date: ${date}\n` +
+      `Venue: ${venue}\n\n` +
+      `Passes (${guests.length}):\n` +
+      guests.map((g, i) => `${i + 1}. ${g.name.toUpperCase()} — ${g.passId}`).join("\n") +
+      `\n\nEach guest presents their own pass at the door, so please forward the passes to your group.\n` +
+      `After Dark Socials · @afterdarksocials.mu`
+    );
+  }
+
+  // Pre-filled nudge for a request that hasn't been paid yet.
+  function followUpUrl(r: Reservation, booker: Guest) {
+    const { date, venue } = eventInfoFor(r);
+    const type = r.ticketTypeId ? ticketTypeById[r.ticketTypeId] : undefined;
+    const total = type ? ` (total MUR ${accessTicketTypeTotal(type, parseGuests(r.guestsJson).length).toLocaleString()})` : "";
+    const first = booker.name.trim().split(/\s+/)[0] || booker.name;
+    const several = (type ? soloPassCount(type) : 1) > 1 || parseGuests(r.guestsJson).length > 1;
+    const msg =
+      `Hi ${first}, this is After Dark Socials about your ACCESS request for ${bookingLine(r.tableLabel).name}${total} on ${date} at ${venue}.\n\n` +
+      `Your booking is still pending payment. Do you still want it? If so, please send your payment and share the proof here so we can approve your ${several ? "passes" : "pass"}.`;
+    return `https://wa.me/${waNumber(booker.phone ?? "")}?text=${encodeURIComponent(msg)}`;
   }
 
   function shareToast(outcome: ShareOutcome, count: number) {
@@ -372,15 +419,7 @@ export default function AdminAccessPage() {
           name: passFileName(g.passId),
         });
       }
-      const message =
-        `Your ACCESS table is confirmed.\n\n` +
-        `Table: ${r.tableLabel.toUpperCase()}\n` +
-        `Date: ${date}\n` +
-        `Venue: ${venue}\n\n` +
-        `Passes (${guests.length}):\n` +
-        guests.map((g, i) => `${i + 1}. ${g.name.toUpperCase()} — ${g.passId}`).join("\n") +
-        `\n\nEach guest presents their own pass at the door — forward them to your group.\n` +
-        `After Dark Socials · @afterdarksocials.mu`;
+      const message = allPassesMessage(guests, r.tableLabel, date, venue);
       const outcome = await shareFilesToWhatsApp({
         files,
         title: `ACCESS Passes - ${r.tableLabel}`,
@@ -1049,6 +1088,10 @@ export default function AdminAccessPage() {
                   const isPending  = r.status === "pending_payment";
                   const isApproved = r.status === "approved";
                   const isAdminIssued = r.source === "admin_single";
+                  const booker = bookerOf(guests);
+                  const type = r.ticketTypeId ? ticketTypeById[r.ticketTypeId] : undefined;
+                  const passCount = type ? soloPassCount(type) : 1;
+                  const needsPasses = passCount > 1 && guests.length === 1;
 
                   return (
                     <div
@@ -1150,6 +1193,23 @@ export default function AdminAccessPage() {
                         ))}
                       </div>
 
+                      {/* ── Group booking still holding a single pass ── */}
+                      {isPending && needsPasses && (
+                        <p className="text-[#c9962a] text-[10px] mb-3">Group ticket — approving generates {passCount} passes.</p>
+                      )}
+                      {isApproved && needsPasses && (
+                        <div className="pt-3 mb-3 border-t border-white/5">
+                          <button
+                            onClick={() => approveMutation.mutate(r.id)}
+                            disabled={approveMutation.isPending}
+                            className="flex items-center gap-1.5 border border-[#c9962a] text-[#c9962a] text-[8px] uppercase tracking-[0.2em] font-bold px-4 py-2 disabled:opacity-40"
+                          >
+                            <Plus className="w-3 h-3" />
+                            Generate all {passCount} passes
+                          </button>
+                        </div>
+                      )}
+
                       {/* ── Send every pass to the booker ── */}
                       {isApproved && guests.length > 1 && (
                         <div className="flex items-center gap-3 flex-wrap pt-3 border-t border-white/5">
@@ -1170,7 +1230,7 @@ export default function AdminAccessPage() {
 
                       {/* ── Approve / reject actions on pending rows ── */}
                       {isPending && (
-                        <div className="flex items-center gap-2 pt-3 border-t border-white/5">
+                        <div className="flex items-center gap-2 flex-wrap pt-3 border-t border-white/5">
                           <button
                             onClick={() => approveMutation.mutate(r.id)}
                             disabled={approveMutation.isPending}
@@ -1188,6 +1248,20 @@ export default function AdminAccessPage() {
                             <X className="w-3 h-3" />
                             Reject
                           </button>
+                          {booker?.phone?.trim() ? (
+                            <a
+                              href={followUpUrl(r, booker)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex items-center gap-1.5 border border-green-400/40 hover:border-green-400 text-green-400 text-[8px] uppercase tracking-[0.2em] font-bold px-4 py-2 transition-colors"
+                              title={`Follow up with ${booker.name} on WhatsApp`}
+                            >
+                              <MessageSquare className="w-3 h-3" />
+                              Message
+                            </a>
+                          ) : (
+                            <span className="text-white/25 text-[9px]">No number — can't message</span>
+                          )}
                         </div>
                       )}
                     </div>

@@ -76,8 +76,9 @@ function draftToPayload(d: Draft, area: OptionArea) {
   return {
     area,
     label: d.label,
-    minGuests: solo ? "1" : d.minGuests,
-    maxGuests: solo ? "1" : d.maxGuests,
+    // Solo options keep "people per ticket" in maxGuests
+    minGuests: solo ? d.maxGuests : d.minGuests,
+    maxGuests: d.maxGuests,
     pricingMode: solo ? "flat" : d.pricingMode,
     price: d.price,
     capacity: d.capacity,
@@ -102,7 +103,7 @@ function DraftFields({ draft, setDraft, solo }: { draft: Draft; setDraft: (d: Dr
           <input value={draft.label} onChange={(e) => setDraft({ ...draft, label: e.target.value })} placeholder="Early Bird — Bring Your Own Mask" className={inputCls} />
         </div>
         <div>
-          <label className={smallLabel}>Rs / person</label>
+          <label className={smallLabel}>Rs / ticket</label>
           <input type="number" min={0} value={draft.price} onChange={(e) => setDraft({ ...draft, price: e.target.value })} className={inputCls} />
         </div>
         <div>
@@ -113,7 +114,11 @@ function DraftFields({ draft, setDraft, solo }: { draft: Draft; setDraft: (d: Dr
           <label className={smallLabel}>Used override</label>
           <input type="number" min={0} value={draft.manualUsed} onChange={(e) => setDraft({ ...draft, manualUsed: e.target.value })} placeholder="auto" className={inputCls} />
         </div>
-        <div className="col-span-2 sm:col-span-4">
+        <div>
+          <label className={smallLabel}>People per ticket</label>
+          <input type="number" min={1} value={draft.maxGuests} onChange={(e) => setDraft({ ...draft, maxGuests: e.target.value })} className={inputCls} />
+        </div>
+        <div className="col-span-2 sm:col-span-3">
           <label className={smallLabel}>Description</label>
           <textarea value={draft.description} onChange={(e) => setDraft({ ...draft, description: e.target.value })} rows={2} placeholder="Shown under the option on the booking page" className={`${inputCls} resize-none`} />
         </div>
@@ -347,7 +352,7 @@ export function AccessTicketTypesEditor({ eventId }: { eventId: string }) {
       <div className="space-y-2">
         <p className="text-white text-xs font-medium uppercase tracking-[0.15em]">Solo Entry options</p>
         <p className="text-white/20 text-[10px]">
-          One person each. Leave empty to use the edition's early-bird / regular price instead.
+          For a group ticket, set "People per ticket" (e.g. 5) — approving it generates that many passes. Leave empty to use the edition's early-bird / regular price instead.
         </p>
         {types.filter((t) => t.area === ACCESS_SOLO_AREA).map((t) => <TicketTypeRow key={t.id} type={t} />)}
         <AddTicketType eventId={eventId} area={ACCESS_SOLO_AREA} nextOrder={nextOrder} />

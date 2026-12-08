@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { AdminLayout } from "@/components/admin-layout";
+import { waNumber } from "@/lib/utils";
 import { TicketGenerator } from "@/components/ticket-generator";
 import { SendAllTickets } from "@/components/send-all-tickets";
 import { TicketClassFilter, matchesTicketClass, type TicketClass } from "@/components/ticket-class-filter";
@@ -18,13 +19,6 @@ const ALL_SCOPE = "__all__";
 // Prices are stored as strings like "Rs 1,000".
 function priceOf(s: string | null | undefined): number {
   return parseInt((s ?? "").replace(/\D/g, ""), 10) || 0;
-}
-
-// wa.me needs the full international number, digits only. Customers often
-// type a local 8-digit Mauritius number, so add the 230 country code then.
-function waNumber(phone: string): string {
-  const digits = phone.replace(/\D/g, "");
-  return digits.length === 8 ? `230${digits}` : digits;
 }
 
 // Pre-filled follow-up to the customer, worded for their order status and

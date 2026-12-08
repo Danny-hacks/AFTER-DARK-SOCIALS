@@ -81,6 +81,7 @@ export interface IStorage {
   getAllAccessReservations(): Promise<AccessReservation[]>;
   getAccessReservation(id: string): Promise<AccessReservation | undefined>;
   approveAccessReservation(id: string): Promise<AccessReservation | undefined>;
+  updateAccessReservationGuests(id: string, guestsJson: string): Promise<AccessReservation | undefined>;
   rejectAccessReservation(id: string): Promise<AccessReservation | undefined>;
   getAccessReservationCounts(eventId?: string): Promise<Record<string, { confirmed: number; pending: number }>>;
   getReservationCountByType(tableType: string): Promise<number>;
@@ -445,6 +446,15 @@ export class DatabaseStorage implements IStorage {
 
   async getAccessReservation(id: string): Promise<AccessReservation | undefined> {
     const [row] = await db.select().from(accessReservations).where(eq(accessReservations.id, id));
+    return row || undefined;
+  }
+
+  async updateAccessReservationGuests(id: string, guestsJson: string): Promise<AccessReservation | undefined> {
+    const [row] = await db
+      .update(accessReservations)
+      .set({ guestsJson })
+      .where(eq(accessReservations.id, id))
+      .returning();
     return row || undefined;
   }
 

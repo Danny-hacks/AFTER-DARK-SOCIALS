@@ -20,7 +20,7 @@ import nodemailer from "nodemailer";
 import { appendTicketToSheet, initializeSheetHeaders } from "./googleSheets";
 import { pool } from "./db";
 import { ticketRefPrefix, generateTicketRef } from "./ticketRef";
-import { accessPassPrefix, accessTicketTypeFullLabel, isOnSale, isSoloType, withAvailability } from "@shared/accessTickets";
+import { accessPassPrefix, accessTicketTypeFullLabel, isOnSale, isSoloType, soloPassCount, withAvailability } from "@shared/accessTickets";
 
 // Simple admin credentials - in production, use proper authentication
 const ADMIN_USERNAME = "aftr_admin";
@@ -1091,7 +1091,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         if (!type || !currentEvent || type.eventId !== currentEvent.id || !isOnSale(type)) {
           return res.status(400).json({ error: "This option is no longer available" });
         }
-        if (guests.length < type.minGuests || guests.length > type.maxGuests) {
+        // Solo options (groups included) take just the booker's details — a
+        // group's passes are generated on approval.
+        if (isSoloType(type)) {
+          if (guests.length !== 1) return res.status(400).json({ error: "Enter the booker's details only" });
+        } else if (guests.length < type.minGuests || guests.length > type.maxGuests) {
           return res.status(400).json({ error: `This option is for ${type.minGuests}–${type.maxGuests} guests` });
         }
         const counts = await storage.getAccessTicketTypeCounts(currentEvent.id);
@@ -1188,12 +1192,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const pending = await storage.getAccessReservation(req.params.id);
       if (!pending) return res.status(404).json({ error: "Reservation not found" });
 
+      // An already-approved group booking can be approved again to generate
+      // its missing passes; it already holds its slot.
+      const alreadyApproved = pending.status === "approved";
+      const type = pending.ticketTypeId ? await storage.getAccessTicketType(pending.ticketTypeId) : undefined;
+
       // Re-check capacity at approval time — the apply-time check only
       // guards against overbooking at submission, not at approval, so two
       // pending reservations for the last slot could otherwise both get
       // approved.
-      if (pending.ticketTypeId) {
-        const type = await storage.getAccessTicketType(pending.ticketTypeId);
+      if (alreadyApproved) {
+        // no capacity check
+      } else if (pending.ticketTypeId) {
         if (type && pending.eventId) {
           const counts = await storage.getAccessTicketTypeCounts(pending.eventId);
           if (withAvailability(type, counts[type.id]).available <= 0) {
@@ -1210,7 +1220,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       }
 
-      const reservation = await storage.approveAccessReservation(req.params.id);
+      // Group option: turn the booker into one numbered pass per person.
+      const passCount = type ? soloPassCount(type) : 1;
+      const booked: { name: string; phone?: string; passId: string }[] = (() => {
+        try { return JSON.parse(pending.guestsJson); } catch { return []; }
+      })();
+      if (type && passCount > 1 && booked.length === 1) {
+        const [booker] = booked;
+        const used = await usedPassIds();
+        const base = booker.passId.slice(0, -3);
+        let seat = 1;
+        const group = Array.from({ length: passCount }, (_, i) => {
+          const name = `${booker.name} ${i + 1}`;
+          if (i === 0) return { ...booker, name };
+          let passId: string;
+          do { passId = `${base}${String(++seat).padStart(3, "0")}`; } while (used.has(passId));
+          return { name, phone: "", passId };
+        });
+        await storage.updateAccessReservationGuests(pending.id, JSON.stringify(group));
+      }
+
+      const reservation = alreadyApproved
+        ? await storage.getAccessReservation(req.params.id)
+        : await storage.approveAccessReservation(req.params.id);
       if (!reservation) return res.status(404).json({ error: "Reservation not found" });
 
       // Date/venue come from the edition this reservation was made for.
@@ -1256,7 +1288,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     const { name, phone, tableType, ticketTypeId, tableNumber, notes } = req.body;
     if (!name?.trim()) return res.status(400).json({ error: "Name required" });
 
-    let passId: string;
+    let passIds: string[];
     let tableLabel: string;
     let reservationTableType: string;
     let accessEvent: Awaited<ReturnType<typeof storage.getAccessEvent>>;
@@ -1267,10 +1299,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       accessEvent = await storage.getAccessEvent(type.eventId);
       if (isSoloType(type)) {
         // Solo option (e.g. "Entry + Free Mask"): no table — same pass ID
-        // format as public solo bookings, next free number.
-        const makeId = (n: number) => `ACC-${accessPassPrefix(type)}-${n}001`;
-        const n = freeTableNumber(await usedPassIds(), (await storage.countReservationsByTicketType(type.id)) + 1, 1, (t) => makeId(t));
-        passId = makeId(n);
+        // format as public solo bookings, next free number. Group options
+        // get one pass per person.
+        const count = soloPassCount(type);
+        const makeId = (n: number, guest: number) => `ACC-${accessPassPrefix(type)}-${n}${String(guest).padStart(3, "0")}`;
+        const n = freeTableNumber(await usedPassIds(), (await storage.countReservationsByTicketType(type.id)) + 1, count, makeId);
+        passIds = Array.from({ length: count }, (_, i) => makeId(n, i + 1));
         tableLabel = accessTicketTypeFullLabel(type);
         reservationTableType = type.area;
       } else {
@@ -1283,7 +1317,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const used = await usedPassIds();
       let seat = 1;
       while (used.has(`ACC-${accessPassPrefix(type)}-${tNum}${String(seat).padStart(3, "0")}`)) seat++;
-      passId = `ACC-${accessPassPrefix(type)}-${tNum}${String(seat).padStart(3, "0")}`;
+      passIds = [`ACC-${accessPassPrefix(type)}-${tNum}${String(seat).padStart(3, "0")}`];
       tableLabel = `${accessTicketTypeFullLabel(type)} #${tNum}`;
       reservationTableType = type.area;
       }
@@ -1294,24 +1328,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const used = await usedPassIds();
       let n = (await storage.countAdminSinglePassesByType("single_entry")) + 1;
       while (used.has(`ACC-SE${n.toString().padStart(3, "0")}`)) n++;
-      passId = `ACC-SE${n.toString().padStart(3, "0")}`;
+      passIds = [`ACC-SE${n.toString().padStart(3, "0")}`];
       tableLabel = "Solo Entry";
       reservationTableType = "single_entry";
     } else {
       return res.status(400).json({ error: "Pick Solo Entry or a table option" });
     }
 
-    const guest = {
-      name: (name as string).trim(),
-      phone: phone?.trim() ?? "",
-      passId,
+    const passId = passIds[0];
+    const guests = passIds.map((id, i) => ({
+      name: passIds.length > 1 ? `${(name as string).trim()} ${i + 1}` : (name as string).trim(),
+      phone: i === 0 ? phone?.trim() ?? "" : "",
+      passId: id,
       notes: notes?.trim() ?? "",
-    };
+    }));
     try {
       const reservation = await storage.createAdminSinglePass({
         tableType: reservationTableType,
         tableLabel,
-        guestsJson: JSON.stringify([guest]),
+        guestsJson: JSON.stringify(guests),
         eventId: accessEvent?.id ?? null,
         ticketTypeId: ticketTypeId || null,
       });
@@ -1331,7 +1366,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           `After Dark Socials · @afterdarksocials.mu`;
         whatsappUrl = `https://wa.me/${clean}?text=${encodeURIComponent(msg)}`;
       }
-      res.json({ success: true, reservation, passId, tableLabel, whatsappUrl });
+      res.json({ success: true, reservation, passId, guests, tableLabel, whatsappUrl });
     } catch (error) {
       console.error("Error creating single pass:", error);
       res.status(500).json({ error: "Failed to create pass" });
