@@ -1091,10 +1091,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         if (!type || !currentEvent || type.eventId !== currentEvent.id || !isOnSale(type)) {
           return res.status(400).json({ error: "This option is no longer available" });
         }
-        // Solo options (groups included) take just the booker's details — a
-        // group's passes are generated on approval.
+        // A group option takes every member's name. Just the booker is still
+        // accepted (a page left open from before), and approval fills the rest.
         if (isSoloType(type)) {
-          if (guests.length !== 1) return res.status(400).json({ error: "Enter the booker's details only" });
+          const named = (guests as { name?: string }[]).every((g) => g.name?.trim());
+          if (!named || (guests.length !== 1 && guests.length !== soloPassCount(type))) {
+            return res.status(400).json({ error: "Please enter a name for everyone on this ticket" });
+          }
         } else if (guests.length < type.minGuests || guests.length > type.maxGuests) {
           return res.status(400).json({ error: `This option is for ${type.minGuests}–${type.maxGuests} guests` });
         }
@@ -1370,6 +1373,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error creating single pass:", error);
       res.status(500).json({ error: "Failed to create pass" });
+    }
+  });
+
+  // Rename the people on a booking. Pass IDs and phone numbers stay as they are.
+  app.patch("/api/admin/access/:id/guests", requireAuth, async (req, res) => {
+    try {
+      const reservation = await storage.getAccessReservation(req.params.id);
+      if (!reservation) return res.status(404).json({ error: "Reservation not found" });
+      const guests: { name: string }[] = JSON.parse(reservation.guestsJson);
+      const { names } = req.body;
+      if (!Array.isArray(names) || names.length !== guests.length || !names.every((n) => typeof n === "string" && n.trim())) {
+        return res.status(400).json({ error: "Every guest needs a name" });
+      }
+      const renamed = guests.map((g, i) => ({ ...g, name: names[i].trim() }));
+      await storage.updateAccessReservationGuests(reservation.id, JSON.stringify(renamed));
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error updating guest names:", error);
+      res.status(500).json({ error: "Failed to update names" });
     }
   });
 

@@ -234,6 +234,13 @@ export function AccessPassport() {
     soloOptions.find((t) => t.id === soloOptionId && t.available > 0) ?? soloOptions.find((t) => t.available > 0) ?? null;
   const entryNote = currentEvent?.entryNote?.trim() || "";
 
+  // Group option: guest 1 is the booker (name field above), the rest are here.
+  const groupSize = selectedSolo ? soloPassCount(selectedSolo) : 1;
+  const [groupNames, setGroupNames] = useState<string[]>([]);
+  const [activeGroupGuest, setActiveGroupGuest] = useState(0);
+  const groupGuestName = (i: number) => (i === 0 ? geName : groupNames[i - 1] ?? "");
+  const previewGuest = Math.min(activeGroupGuest, groupSize - 1);
+
   const areasWithTables = ACCESS_AREAS.filter((a) => tableTypes.some((t) => t.area === a));
   const activeArea: AccessArea | null =
     selectedArea && areasWithTables.includes(selectedArea) ? selectedArea : areasWithTables[0] ?? null;
@@ -295,14 +302,21 @@ export function AccessPassport() {
       toast({ title: "Solo Entry is sold out", variant: "destructive" });
       return;
     }
-    if (selectedSolo && soloPassCount(selectedSolo) > 1 && gePhone.replace(/\D/g, "").length < 7) {
+    const names = Array.from({ length: groupSize }, (_, i) => groupGuestName(i).trim());
+    const unnamed = names.findIndex((n) => !n);
+    if (unnamed !== -1) {
+      setActiveGroupGuest(unnamed);
+      toast({ title: `Please fill in the name for Guest ${unnamed + 1}`, variant: "destructive" });
+      return;
+    }
+    if (groupSize > 1 && gePhone.replace(/\D/g, "").length < 7) {
       toast({ title: "Please add your WhatsApp number", description: "We send your group's passes to it once payment is confirmed.", variant: "destructive" });
       return;
     }
     const waWindow = window.open("", "_blank");
 
     setSendingGeneral(true);
-    const guestsBody = [{ name: geName.trim(), phone: gePhone.trim() }];
+    const guestsBody = names.map((name, i) => ({ name, phone: i === 0 ? gePhone.trim() : "" }));
     try {
       const res = await fetch("/api/access/apply", {
         method: "POST",
@@ -327,12 +341,15 @@ export function AccessPassport() {
     const tierLabel = selectedSolo
       ? `${selectedSolo.label} — MUR ${selectedSolo.price.toLocaleString()}`
       : earlyBird ? `Solo Entry (Early Bird) MUR ${earlyBirdPrice}` : `Solo Entry MUR ${regularPrice}`;
-    const people = selectedSolo ? soloPassCount(selectedSolo) : 1;
+    const people = groupSize;
     const ticketName = people > 1 ? `a group ticket for ${people} people` : "a Solo Entry ticket";
+    const nameLines = people > 1
+      ? `Guests:\n${names.map((n, i) => `${i + 1}. ${n}`).join("\n")}`
+      : `Name: ${names[0]}`;
     const msg =
       `Hi, I'd like to reserve ${ticketName} for ACCESS on ${eventDate} at ${eventVenue}.\n\n` +
       `Ticket: ${tierLabel}\n` +
-      `Name: ${geName.trim()}\n` +
+      `${nameLines}\n` +
       `Phone: ${gePhone.trim() || "—"}\n\n` +
       `Looking forward to hearing from you.`;
     const waUrl = `https://wa.me/${ADMIN_PHONE}?text=${encodeURIComponent(msg)}`;
@@ -649,13 +666,15 @@ export function AccessPassport() {
                 {/* Right: name, phone, button */}
                 <div className="flex flex-col justify-center space-y-4">
                   <div>
-                    <label htmlFor="ge-name" className={labelCls}>Your Name *</label>
+                    <label htmlFor="ge-name" className={labelCls}>{groupSize > 1 ? "Guest 1 · You (booking) *" : "Your Name *"}</label>
                     <input
                       id="ge-name"
                       type="text"
                       value={geName}
                       onChange={(e) => setGeName(e.target.value)}
+                      onFocus={() => setActiveGroupGuest(0)}
                       placeholder="Full name"
+                      maxLength={groupSize > 1 ? 24 : undefined}
                       className={inputCls}
                     />
                   </div>
@@ -671,7 +690,32 @@ export function AccessPassport() {
                       placeholder="+230 5XXX XXXX"
                       className={inputCls}
                     />
+                    {groupSize > 1 && (
+                      <p className="text-white/20 text-[9px] mt-1.5 uppercase tracking-[0.15em]">All your group's passes are sent here</p>
+                    )}
                   </div>
+                  {Array.from({ length: groupSize - 1 }, (_, i) => (
+                    <div key={i}>
+                      <label htmlFor={`group-name-${i}`} className={labelCls}>Guest {i + 2} · Full Name *</label>
+                      <input
+                        id={`group-name-${i}`}
+                        type="text"
+                        value={groupNames[i] ?? ""}
+                        onFocus={() => setActiveGroupGuest(i + 1)}
+                        onChange={(e) => {
+                          const value = e.target.value;
+                          setGroupNames((prev) => {
+                            const next = Array.from({ length: Math.max(prev.length, i + 1) }, (_, j) => prev[j] ?? "");
+                            next[i] = value;
+                            return next;
+                          });
+                        }}
+                        placeholder="Full name"
+                        maxLength={24}
+                        className={inputCls}
+                      />
+                    </div>
+                  ))}
                   {selectedSolo && (
                     <p className="text-white/50 text-[11px]">
                       Selected: <span className="text-white">{selectedSolo.label}</span>{" "}
@@ -688,6 +732,28 @@ export function AccessPassport() {
                   </button>
                 </div>
               </div>
+
+              {/* Live pass preview for group tickets */}
+              {selectedSolo && groupSize > 1 && (
+                <div className="border-t border-white/10 mt-8 pt-8">
+                  <p className="text-white/20 text-[9px] uppercase tracking-[0.25em] mb-5 text-center">
+                    Guest {previewGuest + 1} Pass · Updates Live
+                  </p>
+                  <div style={{ display: "flex", justifyContent: "center", overflow: "hidden" }}>
+                    <div style={{ flexShrink: 0, transformOrigin: "top center", transform: "scale(min(1, calc((100vw - 90px) / 323)))" }}>
+                      <PassportCard
+                        pass={{
+                          name: groupGuestName(previewGuest),
+                          tableLabel: accessTicketTypeFullLabel(selectedSolo),
+                          photo: "",
+                          id: `ACC-S-#00${previewGuest + 1}`,
+                          date: eventDate,
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* ── Step 1: Table selection ── */}

@@ -215,6 +215,19 @@ export default function AdminAccessPage() {
     onError: () => toast({ title: "Failed to reject", variant: "destructive" }),
   });
 
+  // ── Renaming guests on a booking ──
+  const [nameEdit, setNameEdit] = useState<{ id: string; names: string[] } | null>(null);
+  const renameMutation = useMutation({
+    mutationFn: ({ id, names }: { id: string; names: string[] }) =>
+      apiRequest("PATCH", `/api/admin/access/${id}/guests`, { names }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/access/reservations"] });
+      setNameEdit(null);
+      toast({ title: "Names saved", description: "Resend any passes you've already sent." });
+    },
+    onError: () => toast({ title: "Failed to save names", variant: "destructive" }),
+  });
+
   // ── Single pass form ──
   const [showIssueForm, setShowIssueForm]     = useState(false);
   const [singleName, setSingleName]           = useState("");
@@ -1157,7 +1170,18 @@ export default function AdminAccessPage() {
                             {/* Guest info */}
                             <div className="flex items-center gap-3 min-w-0 text-[10px] font-mono">
                               <span className="text-white/20">{i + 1}.</span>
-                              <span className="text-white/70">{g.name || "—"}</span>
+                              {nameEdit?.id === r.id ? (
+                                <input
+                                  type="text"
+                                  value={nameEdit.names[i] ?? ""}
+                                  onChange={(e) => setNameEdit({ id: r.id, names: nameEdit.names.map((n, j) => (j === i ? e.target.value : n)) })}
+                                  maxLength={30}
+                                  aria-label={`Name for guest ${i + 1}`}
+                                  className="w-48 bg-black border border-white/20 text-white text-xs px-2 py-1.5 focus:outline-none focus:border-[#c9962a]"
+                                />
+                              ) : (
+                                <span className="text-white/70">{g.name || "—"}</span>
+                              )}
                               {g.phone && <span className="text-white/25">{g.phone}</span>}
                               {guests.length > 1 && bookerOf(guests) === g && (
                                 <span className="text-[8px] uppercase tracking-[0.2em] font-bold px-1.5 py-0.5 bg-white/10 text-white/50">Booker</span>
@@ -1192,6 +1216,35 @@ export default function AdminAccessPage() {
                           </div>
                         ))}
                       </div>
+
+                      {/* ── Edit names ── */}
+                      {(isPending || isApproved) && (
+                        <div className="flex items-center gap-3 mb-3">
+                          {nameEdit?.id === r.id ? (
+                            <>
+                              <button
+                                onClick={() => renameMutation.mutate(nameEdit)}
+                                disabled={renameMutation.isPending || nameEdit.names.some((n) => !n.trim())}
+                                className="flex items-center gap-1.5 bg-[#c9962a] text-black text-[8px] uppercase tracking-[0.2em] font-bold px-4 py-2 disabled:opacity-40"
+                              >
+                                <Save className="w-3 h-3" />
+                                Save names
+                              </button>
+                              <button onClick={() => setNameEdit(null)} className="text-white/40 hover:text-white text-[8px] uppercase tracking-[0.2em]">
+                                Cancel
+                              </button>
+                            </>
+                          ) : (
+                            <button
+                              onClick={() => setNameEdit({ id: r.id, names: guests.map((g) => g.name) })}
+                              className="flex items-center gap-1.5 text-white/40 hover:text-white text-[8px] uppercase tracking-[0.2em] font-bold"
+                            >
+                              <Pencil className="w-3 h-3" />
+                              {guests.length > 1 ? "Edit names" : "Edit name"}
+                            </button>
+                          )}
+                        </div>
+                      )}
 
                       {/* ── Group booking still holding a single pass ── */}
                       {isPending && needsPasses && (
