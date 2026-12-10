@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import { Loader2, Play } from "lucide-react";
 import { usePageTitle } from "@/hooks/use-page-title";
+import { CamGalleryLinks } from "@/components/cam-gallery-links";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { MediaLightbox } from "@/components/media-lightbox";
@@ -90,6 +91,8 @@ export default function GalleryPage() {
           <p className="text-white/30 text-sm max-w-md mb-12">
             Moments from every edition — the crowd, the DJs, the energy, all captured.
           </p>
+
+          <CamGalleryLinks className="mb-8" />
 
           {/* Photos / Videos tab */}
           <div className="flex gap-0 border border-white/10 w-fit mb-4" data-testid="gallery-media-tabs">

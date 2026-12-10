@@ -9,7 +9,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import {
   LayoutDashboard, Calendar, ShoppingBag, Crown, Image, LogOut,
-  Menu, X, Loader2, Film, QrCode, Search, Ticket as TicketIcon, ShieldCheck,
+  Menu, X, Loader2, Film, QrCode, Search, Ticket as TicketIcon, ShieldCheck, Camera,
 } from "lucide-react";
 import logoImage from "@assets/ChatGPT_Image_Jan_4,_2026,_09_11_18_AM_1767514346359.png";
 
@@ -77,6 +77,7 @@ const sideLinks = [
   { label: "ACCESS",     href: "/admin/access",    icon: Crown },
   { label: "ACCESS Events", href: "/admin/access/events", icon: Calendar },
   { label: "ACCESS Gallery", href: "/admin/access/gallery", icon: Image },
+  { label: "ACCESS Cam", href: "/admin/cam", icon: Camera },
   { label: "Gallery",    href: "/admin/gallery",   icon: Image },
   { label: "Hero",       href: "/admin/hero",      icon: Film },
 ];

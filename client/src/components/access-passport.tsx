@@ -9,6 +9,7 @@ import { CountdownTimer } from "@/components/countdown-timer";
 import { eventStartTime } from "@shared/eventTime";
 import type { PassFields } from "@/components/passport-card";
 import { MediaLightbox } from "@/components/media-lightbox";
+import { CamGalleryLinks } from "@/components/cam-gallery-links";
 import { ACCESS_AREAS, ACCESS_AREA_LABELS, type AccessArea, type AccessEvent, type GalleryPhoto } from "@shared/schema";
 import {
   accessTicketTypeFullLabel,
@@ -1008,6 +1009,8 @@ export function AccessPassport() {
             THE NIGHTS SO FAR.
           </h2>
           <p style={{ fontSize: "13px", color: "rgba(255,255,255,0.4)" }} className="mb-8">A glimpse into what ACCESS looks like.</p>
+
+          <CamGalleryLinks className="mb-8" />
 
           {pastAccessEvents.length > 0 && (
             <div className="mb-10 space-y-0 border border-white/10 max-w-xl">

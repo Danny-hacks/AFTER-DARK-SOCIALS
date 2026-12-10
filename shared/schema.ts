@@ -325,3 +325,40 @@ export const insertAccessTicketTypeSchema = createInsertSchema(accessTicketTypes
 
 export type InsertAccessTicketType = z.infer<typeof insertAccessTicketTypeSchema>;
 export type AccessTicketType = typeof accessTicketTypes.$inferSelect;
+
+// ─── ACCESS CAM ─────────────────────────────────────────────────────────────
+// One row per ACCESS edition that has the guest camera set up. These two
+// tables are also created at server startup (server/cam.ts) — keep in step.
+export const camSettings = pgTable("cam_settings", {
+  eventId: varchar("event_id").primaryKey(), // access_events.id
+  slug: text("slug").notNull().unique(),
+  enabled: boolean("enabled").notNull().default(false),
+  secret: text("secret").notNull(),
+  opensAt: timestamp("opens_at", { withTimezone: true }),
+  closesAt: timestamp("closes_at", { withTimezone: true }),
+  autoApprovePhotos: boolean("auto_approve_photos").notNull().default(true),
+  // Replacement frames (object paths); null = the built-in frames
+  frame9x16Path: text("frame_9x16_path"),
+  frame3x4Path: text("frame_3x4_path"),
+});
+
+export const camMedia = pgTable("cam_media", {
+  id: varchar("id").primaryKey(),
+  eventId: varchar("event_id").notNull(),
+  type: text("type").notNull().default("photo"),
+  originalPath: text("original_path").notNull(), // no frame — admin only
+  displayPath: text("display_path").notNull(), // framed
+  thumbPath: text("thumb_path").notNull(), // framed, small
+  width: integer("width").notNull(), // of the original
+  height: integer("height").notNull(),
+  ratio: text("ratio").notNull(), // "9x16" | "3x4"
+  displayName: text("display_name"),
+  caption: text("caption"),
+  status: text("status").notNull().default("pending"), // pending | approved | hidden
+  deviceId: text("device_id").notNull(),
+  ip: text("ip"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("cam_media_event_idx").on(t.eventId, t.status, t.createdAt)]);
+
+export type CamSettings = typeof camSettings.$inferSelect;
+export type CamMedia = typeof camMedia.$inferSelect;

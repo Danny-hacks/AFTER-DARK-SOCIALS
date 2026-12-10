@@ -25,6 +25,10 @@ import AdminAccessGalleryPage from "@/pages/admin-access-gallery";
 import AdminGalleryPage from "@/pages/admin-gallery";
 import AdminHeroPage from "@/pages/admin-hero";
 import NotFound from "@/pages/not-found";
+import CamPage from "@/pages/cam";
+import CamWallPage from "@/pages/cam-wall";
+import CamGalleryPage from "@/pages/cam-gallery";
+import AdminCamPage from "@/pages/admin-cam";
 
 function Router() {
   return (
@@ -39,6 +43,10 @@ function Router() {
       <Route path="/events/:id" component={EventDetailPage} />
       <Route path="/gallery" component={GalleryPage} />
       <Route path="/access" component={AccessPage} />
+      {/* ACCESS CAM */}
+      <Route path="/cam/:slug" component={CamPage} />
+      <Route path="/wall/:slug" component={CamWallPage} />
+      <Route path="/gallery/:slug" component={CamGalleryPage} />
       {/* Legal */}
       <Route path="/terms" component={LegalPage} />
       <Route path="/privacy" component={LegalPage} />
@@ -54,6 +62,8 @@ function Router() {
       <Route path="/admin/access/gallery" component={AdminAccessGalleryPage} />
       <Route path="/admin/access" component={AdminAccessPage} />
       <Route path="/admin/gallery" component={AdminGalleryPage} />
+      <Route path="/admin/cam" component={AdminCamPage} />
+      <Route path="/admin/cam/:eventId" component={AdminCamPage} />
       <Route path="/admin/hero" component={AdminHeroPage} />
       <Route path="/admin" component={AdminDashboardPage} />
       <Route component={NotFound} />

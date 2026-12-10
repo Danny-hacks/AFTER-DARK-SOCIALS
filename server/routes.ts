@@ -2,6 +2,7 @@ import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { ObjectStorageService, ObjectNotFoundError } from "./objectStorage";
+import { registerCamRoutes } from "./cam";
 import {
   insertTicketSchema,
   insertEventSchema,
@@ -318,8 +319,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  await registerCamRoutes(app, requireAuth);
+
   // Serve private objects (uploaded files)
   app.get("/objects/:objectPath(*)", async (req, res) => {
+    // ACCESS CAM files only go out through /api/cam, which checks who's asking
+    if (/^\/objects\/cam(-originals|-incoming)?\//i.test(req.path)) return res.sendStatus(404);
     const objectStorageService = new ObjectStorageService();
     try {
       const objectFile = await objectStorageService.getObjectEntityFile(

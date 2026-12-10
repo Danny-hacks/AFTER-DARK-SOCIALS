@@ -195,6 +195,19 @@ export class ObjectStorageService {
     };
   }
 
+  /** A file in private storage by its path below the private dir, whether or not it exists yet. */
+  privateFile(entityId: string): File {
+    const dir = this.getPrivateObjectDir().replace(/\/$/, "");
+    const { bucketName, objectName } = parseObjectPath(`${dir}/${entityId}`);
+    return objectStorageClient.bucket(bucketName).file(objectName);
+  }
+
+  /** Signed URL the browser can PUT one file to, at a path we choose. */
+  async getPrivateUploadURL(entityId: string): Promise<string> {
+    const file = this.privateFile(entityId);
+    return signObjectURL({ bucketName: file.bucket.name, objectName: file.name, method: "PUT", ttlSec: 900 });
+  }
+
   async getObjectEntityFile(objectPath: string): Promise<File> {
     if (!objectPath.startsWith("/objects/")) {
       throw new ObjectNotFoundError();

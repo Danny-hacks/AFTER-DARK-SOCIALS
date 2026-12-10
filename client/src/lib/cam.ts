@@ -1,0 +1,58 @@
+// Helpers shared by the ACCESS CAM pages.
+
+export const CAM_FONT = "'Bebas Neue', Impact, sans-serif";
+/** The poster colours that run around the frame. */
+export const CAM_GRADIENT = "linear-gradient(90deg,#d62828,#22b24c,#f4cf2f,#2f9be0)";
+
+export function randomId(): string {
+  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  // Older browsers, and plain-http testing on a LAN address
+  return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) =>
+    (Number(c) ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (Number(c) / 4)))).toString(16),
+  );
+}
+
+// Private browsing can make localStorage throw — the camera must still work.
+export const remember = {
+  get(key: string): string | null {
+    try { return localStorage.getItem(key); } catch { return null; }
+  },
+  set(key: string, value: string) {
+    try { localStorage.setItem(key, value); } catch {}
+  },
+};
+
+export function timeAgo(iso: string, now = Date.now()): string {
+  const mins = Math.floor((now - new Date(iso).getTime()) / 60000);
+  if (mins < 1) return "just now";
+  if (mins < 60) return `${mins} min ago`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `${hours} h ago`;
+  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+}
+
+/**
+ * Save an image on a phone or computer. Phones get the share sheet (which has
+ * "Save Image"); everything else gets a normal download.
+ */
+export async function saveImage(url: string, fileName: string) {
+  const isTouch = window.matchMedia?.("(pointer: coarse)").matches;
+  if (isTouch && navigator.canShare) {
+    try {
+      const blob = await (await fetch(url)).blob();
+      const file = new File([blob], fileName, { type: "image/jpeg" });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file] });
+        return;
+      }
+    } catch (e) {
+      if ((e as Error).name === "AbortError") return;
+    }
+  }
+  const a = document.createElement("a");
+  a.href = `${url}?download=1`;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
