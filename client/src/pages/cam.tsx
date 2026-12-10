@@ -13,11 +13,12 @@ import { usePageTitle } from "@/hooks/use-page-title";
 import { LegalNote } from "@/components/legal-note";
 import { PosterName } from "@/components/cam-poster-name";
 import { CamTip, useCamTips } from "@/components/cam-tips";
+import { FilmPreview } from "@/components/cam-film-preview";
 
 const HOLD_MS = 350; // shorter than this is a photo, longer starts a video
 
-// A close on-screen likeness of the film look; the server applies the real one
-const FILM_PREVIEW = "contrast(1.07) saturate(0.9) sepia(0.07) hue-rotate(4deg)";
+// A rough likeness, only for phones that can't draw the real filter on screen
+const FILM_FALLBACK = "contrast(1.07) saturate(0.9) sepia(0.07) hue-rotate(4deg)";
 
 interface Shot {
   kind: CamKind;
@@ -194,6 +195,8 @@ function Camera({ slug, camKey, name, onNameChange }: { slug: string; camKey: st
   const recorderRef = useRef<MediaRecorder | null>(null);
   const holding = useRef(false);
   const [filterOn, setFilterOn] = useState(true);
+  const shotRef = useRef<HTMLElement | null>(null);
+  const [exactPreview, setExactPreview] = useState(true);
   const tips = useCamTips();
   // A short message confirming what a button just did
   const [notice, setNotice] = useState("");
@@ -397,7 +400,7 @@ function Camera({ slug, camKey, name, onNameChange }: { slug: string; camKey: st
 
   const { width, height } = CAM_RATIOS[RATIO];
   const showTips = cameraState === "ready" && !shot && !recording;
-  const look = filterOn ? FILM_PREVIEW : "none";
+  const look = filterOn && !exactPreview ? FILM_FALLBACK : "none";
 
   function toggleFilter() {
     setFilterOn(!filterOn);
@@ -453,9 +456,10 @@ function Camera({ slug, camKey, name, onNameChange }: { slug: string; camKey: st
             className="absolute inset-0 w-full h-full object-cover"
             style={{ filter: look, transform: facing === "user" ? "scaleX(-1)" : undefined }}
           />
-          {shot?.kind === "photo" && <img src={shot.url} alt="Your photo" className="absolute inset-0 w-full h-full object-cover" style={{ filter: look }} />}
+          {shot?.kind === "photo" && <img ref={(el) => (shotRef.current = el)} src={shot.url} alt="Your photo" className="absolute inset-0 w-full h-full object-cover" style={{ filter: look }} />}
           {shot?.kind === "video" && (
             <video
+              ref={(el) => (shotRef.current = el)}
               src={shot.url}
               autoPlay
               loop
@@ -490,7 +494,15 @@ function Camera({ slug, camKey, name, onNameChange }: { slug: string; camKey: st
               )}
             </div>
           )}
-          {filterOn && (shot || cameraState === "ready") && (
+          {filterOn && exactPreview && (shot || cameraState === "ready") && (
+            <FilmPreview
+              source={shot ? shotRef : videoRef}
+              mirrored={shot ? !!shot.mirrored : facing === "user"}
+              still={shot?.kind === "photo" ? shot.url : undefined}
+              onUnavailable={() => setExactPreview(false)}
+            />
+          )}
+          {filterOn && !exactPreview && (shot || cameraState === "ready") && (
             <>
               {/* Green-tinted shadows and darker corners, like the film */}
               <div className="absolute inset-0 pointer-events-none mix-blend-screen" style={{ background: "rgb(8,16,17)" }} />
