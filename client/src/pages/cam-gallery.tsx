@@ -1,10 +1,10 @@
 // ACCESS CAM gallery — live during the night, the recap album afterwards.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useParams, useSearch } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronLeft, ChevronRight, Download, Loader2, Play, Share2, X } from "lucide-react";
+import { Camera, ChevronLeft, ChevronRight, Download, Loader2, Play, Share2, VolumeX, X } from "lucide-react";
 import { camImage, type CamInfo, type CamItem } from "@shared/cam";
-import { CAM_FONT, CAM_GRADIENT, getDeviceId, saveMedia, timeAgo } from "@/lib/cam";
+import { CAM_FONT, CAM_GRADIENT, getDeviceId, remember, saveMedia, timeAgo } from "@/lib/cam";
 import { usePageTitle } from "@/hooks/use-page-title";
 import { useToast } from "@/hooks/use-toast";
 
@@ -37,15 +37,66 @@ const noSave = {
   style: { WebkitTouchCallout: "none", WebkitUserSelect: "none", userSelect: "none" } as React.CSSProperties,
 };
 
+const NO_SHARING = "Screenshotting another person's post and sharing it without their consent is prohibited.";
+
+/** Plays silently while it's on screen, like a social feed; tapping opens it with sound. */
+function GridVideo({ id, paused }: { id: string; paused: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [onScreen, setOnScreen] = useState(false);
+  const [playing, setPlaying] = useState(false);
+
+  // Only videos in view play, to spare the guest's data and battery
+  useEffect(() => {
+    const watcher = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { threshold: 0.25 });
+    watcher.observe(ref.current!);
+    return () => watcher.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const video = ref.current!;
+    video.muted = true; // phones only autoplay silent video
+    if (onScreen && !paused) video.play().catch(() => {}); // battery saver: the still picture stays
+    else video.pause();
+  }, [onScreen, paused]);
+
+  return (
+    <>
+      <video
+        ref={ref}
+        src={camImage(id, "display")}
+        poster={camImage(id, "thumb")}
+        muted
+        loop
+        playsInline
+        preload="none"
+        onPlaying={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        className="w-full h-full object-contain pointer-events-none"
+      />
+      {playing ? (
+        <span className="absolute left-2 bottom-2 w-7 h-7 rounded-full bg-black/65 flex items-center justify-center">
+          <VolumeX className="w-3.5 h-3.5" />
+        </span>
+      ) : (
+        <span className="absolute inset-0 m-auto w-11 h-11 rounded-full bg-black/55 flex items-center justify-center">
+          <Play className="w-5 h-5 fill-white ml-0.5" />
+        </span>
+      )}
+    </>
+  );
+}
+
 export default function CamGalleryPage() {
   const { slug = "" } = useParams<{ slug: string }>();
   const sharedId = new URLSearchParams(useSearch()).get("photo");
   usePageTitle("ACCESS CAM Gallery");
 
+  // Set if this phone has scanned the venue QR code
+  const key = remember.get(`cam-key-${slug}`) ?? "";
   const { data: info } = useQuery<CamInfo>({
-    queryKey: ["cam-info", slug, ""],
+    queryKey: ["cam-info", slug, key],
     queryFn: async () => {
-      const res = await fetch(`/api/cam/${encodeURIComponent(slug)}`);
+      const res = await fetch(`/api/cam/${encodeURIComponent(slug)}?k=${encodeURIComponent(key)}`);
       if (!res.ok) throw new Error("not found");
       return res.json();
     },
@@ -60,6 +111,8 @@ export default function CamGalleryPage() {
     },
     refetchInterval: 8000,
   });
+
+  const cameraLink = info?.open && info.validKey ? `/cam/${slug}?k=${encodeURIComponent(key)}` : null;
 
   const all = useShuffled(data?.items ?? []);
   const total = data?.total ?? 0;
@@ -88,7 +141,11 @@ export default function CamGalleryPage() {
   return (
     <div className="min-h-screen bg-black text-white px-3 sm:px-6 pb-16">
       <header className="pt-8 pb-6 max-w-7xl mx-auto">
-        <Link href="/access" className="text-white/70 hover:text-white text-[11px] uppercase tracking-[0.25em]">← ACCESS</Link>
+        {cameraLink ? (
+          <Link href={cameraLink} className="inline-block rounded-full bg-white/10 px-4 py-2.5 text-white text-xs font-bold uppercase tracking-[0.2em]">← Camera</Link>
+        ) : (
+          <Link href="/access" className="text-white/70 hover:text-white text-[11px] uppercase tracking-[0.25em]">← ACCESS</Link>
+        )}
         <div className="flex items-end justify-between gap-4 mt-4">
           <div>
             <h1 className="text-5xl sm:text-7xl leading-none" style={{ fontFamily: CAM_FONT }}>ACCESS CAM</h1>
@@ -99,8 +156,13 @@ export default function CamGalleryPage() {
           {info?.open && <span className="text-[#ff3b30] text-xs font-bold tracking-[0.3em]">● LIVE</span>}
         </div>
         <div className="h-0.5 w-40 mt-3" style={{ background: CAM_GRADIENT }} />
-        {info?.open && <p className="text-white text-sm mt-4">Scan the QR code at the venue to add your own shots.</p>}
+        {info?.open && !cameraLink && <p className="text-white text-sm mt-4">Scan the QR code at the venue to add your own shots.</p>}
         {total > 0 && <p className="text-white/70 text-sm mt-4">{total} {total === 1 ? "shot" : "shots"}</p>}
+        {total > 0 && (
+          <p className="mt-3 inline-block rounded-lg border border-[#e6bf5c]/50 bg-[#e6bf5c]/10 px-3 py-2 text-xs text-[#f3d98c]">
+            {NO_SHARING}
+          </p>
+        )}
 
         {myShots.length > 0 && (
           <div className="mt-4">
@@ -132,18 +194,19 @@ export default function CamGalleryPage() {
                 className={`group relative block aspect-[3/4] overflow-hidden rounded-lg bg-white/5 ${items.length > 4 && i % 7 === 0 ? "col-span-2 row-span-2" : ""}`}
                 aria-label={`Open ${item.type}${item.displayName ? ` by ${item.displayName}` : ""}`}
               >
-                <img
-                  {...(mine.has(item.id) ? {} : noSave)}
-                  // The big tiles need the sharper picture
-                  src={camImage(item.id, items.length > 4 && i % 7 === 0 && item.type === "photo" ? "display" : "thumb")}
-                  alt={item.caption ?? ""}
-                  loading="lazy"
-                  className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
-                />
-                {item.type === "video" && (
-                  <span className="absolute inset-0 m-auto w-11 h-11 rounded-full bg-black/55 flex items-center justify-center">
-                    <Play className="w-5 h-5 fill-white ml-0.5" />
+                {item.type === "video" ? (
+                  <span className="block w-full h-full" onContextMenu={mine.has(item.id) ? undefined : noSave.onContextMenu}>
+                    <GridVideo id={item.id} paused={!!openId} />
                   </span>
+                ) : (
+                  <img
+                    {...(mine.has(item.id) ? {} : noSave)}
+                    // The big tiles need the sharper picture
+                    src={camImage(item.id, items.length > 4 && i % 7 === 0 && item.type === "photo" ? "display" : "thumb")}
+                    alt={item.caption ?? ""}
+                    loading="lazy"
+                    className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+                  />
                 )}
                 {item.displayName && (
                   <span className="absolute left-2 top-2 right-2 flex justify-end">
@@ -155,11 +218,24 @@ export default function CamGalleryPage() {
           </div>
         )}
       </div>
-      <p className="mt-10 text-center text-xs text-white/70">
+      <p className={`mt-10 text-center text-xs text-white/70 ${cameraLink ? "pb-20" : ""}`}>
         Removal requests: afterdarksocials@gmail.com ·{" "}
         <Link href="/privacy" className="underline">Privacy Policy</Link> ·{" "}
         <Link href="/terms" className="underline">Terms</Link>
       </p>
+
+      {/* Stays in reach however far down they've scrolled */}
+      {cameraLink && (
+        <div className="fixed inset-x-0 bottom-0 z-40 flex justify-center p-4 pb-[max(1rem,env(safe-area-inset-bottom))] pointer-events-none">
+          <Link
+            href={cameraLink}
+            className="pointer-events-auto flex items-center gap-2 rounded-full px-7 py-4 text-sm font-bold uppercase tracking-[0.15em] text-black shadow-2xl"
+            style={{ background: CAM_GRADIENT }}
+          >
+            <Camera className="w-5 h-5" /> Add your shot
+          </Link>
+        </div>
+      )}
 
       {openId && <Lightbox slug={slug} items={items} mine={mine} openId={openId} onChange={setOpenId} />}
     </div>
@@ -191,6 +267,19 @@ function Lightbox({ slug, items, mine, openId, onChange }: { slug: string; items
   // A shared link may point past the first page; if it won't load as a photo, it's a video
   const [brokenId, setBrokenId] = useState("");
   const isVideo = item ? item.type === "video" : brokenId === openId;
+
+  // Opening a video plays it with sound. Runs straight off the tap, which
+  // phones require; if one still refuses, play silently with the controls showing.
+  const player = useRef<HTMLVideoElement>(null);
+  useLayoutEffect(() => {
+    const video = player.current;
+    if (!video) return;
+    video.muted = false;
+    video.play().catch(() => {
+      video.muted = true;
+      video.play().catch(() => {});
+    });
+  }, [openId, isVideo]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -244,10 +333,10 @@ function Lightbox({ slug, items, mine, openId, onChange }: { slug: string; items
         {isVideo ? (
           <video
             key={openId}
+            ref={player}
             src={camImage(openId, "display")}
             poster={camImage(openId, "thumb")}
             controls
-            autoPlay
             loop
             playsInline
             controlsList={isMine ? undefined : "nodownload noremoteplayback"}
@@ -276,7 +365,7 @@ function Lightbox({ slug, items, mine, openId, onChange }: { slug: string; items
           </p>
         )}
         {!isMine ? (
-          <p className="text-white/60 text-xs">Only the person who posted this can save or share it.</p>
+          <p className="text-[#f3d98c] text-xs max-w-sm mx-auto">Only the person who posted this can save or share it. {NO_SHARING}</p>
         ) : (
         <div className="flex gap-3 justify-center">
           <button

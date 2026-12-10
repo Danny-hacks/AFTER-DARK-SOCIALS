@@ -32,7 +32,7 @@ const legalContent: Record<string, { title: string; sections: { heading: string;
       },
       {
         heading: "7. ACCESS CAM",
-        body: "Only post photos and videos you took yourself, and ask the people in them first. You are responsible for what you post and confirm that you have their permission. Do not post anything that is illegal, sexually explicit, violent, hateful, harassing, or that features anyone under 18. We may hide or delete any post, and block further posting, at our discretion. The gallery lets you save and share your own posts from the phone and browser you used to post them.",
+        body: "Only post photos and videos you took yourself, and ask the people in them first. You are responsible for what you post and confirm that you have their permission. Do not post anything that is illegal, sexually explicit, violent, hateful, harassing, or that features anyone under 18. We may hide or delete any post, and block further posting, at our discretion. The gallery lets you save and share your own posts from the phone and browser you used to post them. Screenshotting, copying or sharing another person's post without their consent is prohibited.",
       },
       {
         heading: "8. Rights to What You Post",
@@ -65,7 +65,7 @@ const legalContent: Record<string, { title: string; sections: { heading: string;
       },
       {
         heading: "4. Where Your Photos & Videos Appear",
-        body: "Approved posts can be shown on the screens at the venue, in the public gallery on our website, and on After Dark Socials' social media pages, with the name and caption you added. Anyone who can see the gallery can view them; our Save and Share buttons are only offered to the person who posted, although we can't stop others taking screenshots. The original versions, without our frame or filter, are only available to our team.",
+        body: "Approved posts can be shown on the screens at the venue, in the public gallery on our website, and on After Dark Socials' social media pages, with the name and caption you added. Anyone who can see the gallery can view them; our Save and Share buttons are only offered to the person who posted, and screenshotting another person's post and sharing it without their consent is prohibited, although we can't technically prevent it. The original versions, without our frame or filter, are only available to our team.",
       },
       {
         heading: "5. How We Use Your Data",
