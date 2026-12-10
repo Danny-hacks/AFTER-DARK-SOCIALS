@@ -268,18 +268,39 @@ export async function registerCamRoutes(app: Express, requireAuth: RequestHandle
     });
   }));
 
+  // Which gallery shots this phone posted. The phone's random id is never in any
+  // public list, so only that phone can claim them.
+  app.get("/api/cam/:slug/mine", handle(async (req, res) => {
+    const settings = await settingsBySlug(req.params.slug);
+    if (!settings) return res.status(404).json({ error: "Not found" });
+    const deviceId = String(req.headers["x-cam-device"] ?? "");
+    const rows = DEVICE_ID.test(deviceId)
+      ? await db
+          .select({ id: camMedia.id })
+          .from(camMedia)
+          .where(and(eq(camMedia.eventId, settings.eventId), eq(camMedia.deviceId, deviceId)))
+      : [];
+    res.set("Cache-Control", "no-store").json({ ids: rows.map((r) => r.id) });
+  }));
+
   // Framed photos and videos. Anything not approved is only visible to admins.
+  // Everyone can view; downloading is for whoever posted it, and admins.
   app.get("/api/cam/media/:id/:variant", handle(async (req, res) => {
     const { id, variant } = req.params;
     if (variant !== "display" && variant !== "thumb") return res.sendStatus(404);
     const [row] = await db.select().from(camMedia).where(eq(camMedia.id, id));
     if (!row || (row.status !== "approved" && !req.session?.isAdmin)) return res.sendStatus(404);
     const filePath = variant === "thumb" ? row.thumbPath : row.displayPath;
-    if (req.query.download) res.attachment(`access-cam-${row.id.slice(0, 8)}${path.extname(filePath)}`);
+    if (req.query.download) {
+      if (!req.session?.isAdmin && req.query.device !== row.deviceId) {
+        return res.status(403).json({ error: "Only the person who posted this can download it" });
+      }
+      res.attachment(`access-cam-${row.id.slice(0, 8)}${path.extname(filePath)}`);
+    }
     await objects.downloadObject(
       objects.privateFile(filePath),
       res,
-      row.status === "approved" ? 3600 : 0,
+      row.status === "approved" && !req.query.download ? 3600 : 0,
       req.headers.range, // iPhones only play video served in ranges
     );
   }));

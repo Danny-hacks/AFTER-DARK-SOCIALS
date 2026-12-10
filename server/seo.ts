@@ -126,14 +126,6 @@ const STATIC_PAGES: Record<string, { title: string; description: string }> = {
     title: "Privacy Policy — AFTR by After Dark Socials",
     description: "Privacy policy for After Dark Socials and AFTR event ticketing.",
   },
-  "/refund": {
-    title: "Refund Policy — AFTR by After Dark Socials",
-    description: "Refund policy for AFTR event tickets by After Dark Socials.",
-  },
-  "/age-requirements": {
-    title: "Age Requirements — AFTR by After Dark Socials",
-    description: "Age requirements and entry conditions for AFTR events by After Dark Socials.",
-  },
 };
 
 /** Best-effort ISO datetime from the event's free-text date/time fields —
@@ -224,7 +216,7 @@ async function buildEventHead(path: string, idOrSlug: string): Promise<{ html: s
 // than risking a false-positive 404 on a real page.
 const KNOWN_PATH_PATTERNS: RegExp[] = [
   /^\/$/,
-  /^\/(about|services|contact|events|gallery|access|terms|privacy|refund|age-requirements)$/,
+  /^\/(about|services|contact|events|gallery|access|terms|privacy)$/,
   /^\/events\/past$/,
   /^\/admin(\/.*)?$/,
 ];

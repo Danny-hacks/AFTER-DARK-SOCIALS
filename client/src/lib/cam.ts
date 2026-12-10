@@ -22,6 +22,15 @@ export const remember = {
   },
 };
 
+/** A random id kept on this phone; it's how we know which shots are yours. */
+export function getDeviceId(): string {
+  const saved = remember.get("cam-device-id");
+  if (saved) return saved;
+  const id = randomId();
+  remember.set("cam-device-id", id);
+  return id;
+}
+
 export function timeAgo(iso: string, now = Date.now()): string {
   const mins = Math.floor((now - new Date(iso).getTime()) / 60000);
   if (mins < 1) return "just now";
@@ -36,10 +45,13 @@ export function timeAgo(iso: string, now = Date.now()): string {
  * (which has "Save Image" / "Save Video"); everything else gets a download.
  */
 export async function saveMedia(url: string, fileName: string) {
+  const download = `${url}?download=1&device=${encodeURIComponent(getDeviceId())}`;
   const isTouch = window.matchMedia?.("(pointer: coarse)").matches;
   if (isTouch && navigator.canShare) {
     try {
-      const blob = await (await fetch(url)).blob();
+      const res = await fetch(download);
+      if (!res.ok) throw new Error("download refused");
+      const blob = await res.blob();
       const file = new File([blob], fileName, { type: fileName.endsWith(".mp4") ? "video/mp4" : "image/jpeg" });
       if (navigator.canShare({ files: [file] })) {
         await navigator.share({ files: [file] });
@@ -50,7 +62,7 @@ export async function saveMedia(url: string, fileName: string) {
     }
   }
   const a = document.createElement("a");
-  a.href = `${url}?download=1`;
+  a.href = download;
   a.download = fileName;
   document.body.appendChild(a);
   a.click();

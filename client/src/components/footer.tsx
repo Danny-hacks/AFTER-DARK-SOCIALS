@@ -94,8 +94,6 @@ export default function Footer() {
               {[
                 { label: "Terms & Conditions", href: "/terms" },
                 { label: "Privacy Policy", href: "/privacy" },
-                { label: "Refund Policy", href: "/refund" },
-                { label: "Age Requirements", href: "/age-requirements" },
               ].map((item) => (
                 <li key={item.label}>
                   <Link

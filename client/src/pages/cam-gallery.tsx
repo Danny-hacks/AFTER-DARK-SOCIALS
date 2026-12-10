@@ -2,9 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearch } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronLeft, ChevronRight, Download, Loader2, Play, Search, Share2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Loader2, Play, Share2, X } from "lucide-react";
 import { camImage, type CamInfo, type CamItem } from "@shared/cam";
-import { CAM_FONT, CAM_GRADIENT, saveMedia, timeAgo } from "@/lib/cam";
+import { CAM_FONT, CAM_GRADIENT, getDeviceId, saveMedia, timeAgo } from "@/lib/cam";
 import { usePageTitle } from "@/hooks/use-page-title";
 import { useToast } from "@/hooks/use-toast";
 
@@ -29,6 +29,13 @@ function useShuffled(items: CamItem[]) {
   if (items.length) loaded.current = true;
   return [...items].sort((a, b) => rank.current.get(a.id)! - rank.current.get(b.id)!);
 }
+
+// Stops the long-press "Save image" menu on other people's shots
+const noSave = {
+  onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
+  draggable: false,
+  style: { WebkitTouchCallout: "none", WebkitUserSelect: "none", userSelect: "none" } as React.CSSProperties,
+};
 
 export default function CamGalleryPage() {
   const { slug = "" } = useParams<{ slug: string }>();
@@ -57,21 +64,24 @@ export default function CamGalleryPage() {
   const all = useShuffled(data?.items ?? []);
   const total = data?.total ?? 0;
 
-  // Everyone who put a name on a shot, busiest first
-  const people = new Map<string, { name: string; count: number }>();
-  for (const { displayName } of all) {
-    if (!displayName) continue;
-    const key = displayName.toLowerCase();
-    const person = people.get(key) ?? { name: displayName, count: 0 };
-    person.count++;
-    people.set(key, person);
-  }
-  const names = Array.from(people.values()).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  // The shots posted from this phone
+  const [deviceId] = useState(getDeviceId);
+  const { data: owned } = useQuery<{ ids: string[] }>({
+    queryKey: ["cam-mine", slug, deviceId],
+    queryFn: async () => {
+      const res = await fetch(`/api/cam/${encodeURIComponent(slug)}/mine`, { headers: { "x-cam-device": deviceId } });
+      if (!res.ok) throw new Error("not found");
+      return res.json();
+    },
+    refetchInterval: 8000,
+  });
+  const mine = new Set(owned?.ids);
+  const myShots = all.filter((i) => mine.has(i.id));
+  // Labelled with the name they posted under, if they gave one
+  const myName = [...myShots].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).find((i) => i.displayName)?.displayName;
 
-  const [search, setSearch] = useState("");
-  const wanted = search.trim().toLowerCase().replace(/^@/, "");
-  const items = wanted ? all.filter((i) => i.displayName?.toLowerCase().includes(wanted)) : all;
-  const suggestions = wanted ? names.filter((p) => p.name.toLowerCase().includes(wanted)) : names;
+  const [onlyMine, setOnlyMine] = useState(false);
+  const items = onlyMine && myShots.length ? myShots : all;
 
   const [openId, setOpenId] = useState<string | null>(sharedId);
 
@@ -92,31 +102,15 @@ export default function CamGalleryPage() {
         {info?.open && <p className="text-white text-sm mt-4">Scan the QR code at the venue to add your own shots.</p>}
         {total > 0 && <p className="text-white/70 text-sm mt-4">{total} {total === 1 ? "shot" : "shots"}</p>}
 
-        {names.length > 0 && (
+        {myShots.length > 0 && (
           <div className="mt-4">
-            <div className="relative max-w-sm">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/60" aria-hidden="true" />
-              <input
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Find shots by name or @handle"
-                aria-label="Find shots by name"
-                className="w-full bg-white/10 rounded-full pl-11 pr-11 py-3 text-base placeholder:text-white/50 focus:outline-none focus:ring-1 focus:ring-[#e6bf5c]"
-              />
-              {search && (
-                <button onClick={() => setSearch("")} aria-label="Clear name filter" className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center">
-                  <X className="w-4 h-4" />
-                </button>
-              )}
+            <div className="flex flex-wrap gap-2">
+              <Chip active={!onlyMine} onClick={() => setOnlyMine(false)}>Everyone</Chip>
+              <Chip active={onlyMine} onClick={() => setOnlyMine(true)}>
+                {myName ? `My shots (${myName})` : "My shots"} · {myShots.length}
+              </Chip>
             </div>
-            <div className="flex gap-2 overflow-x-auto pt-3 pb-1">
-              <Chip active={!wanted} onClick={() => setSearch("")}>Everyone</Chip>
-              {suggestions.map((p) => (
-                <Chip key={p.name} active={wanted === p.name.toLowerCase().replace(/^@/, "")} onClick={() => setSearch(p.name)}>
-                  {p.name} · {p.count}
-                </Chip>
-              ))}
-            </div>
+            <p className="text-white/70 text-xs mt-2">You can save and share the shots posted from this phone.</p>
           </div>
         )}
       </header>
@@ -128,8 +122,6 @@ export default function CamGalleryPage() {
           <p className="text-white/70 text-sm py-16 text-center">This gallery isn't available.</p>
         ) : !all.length ? (
           <p className="text-white/70 text-sm py-16 text-center">Nothing yet. Shots appear here on the night.</p>
-        ) : !items.length ? (
-          <p className="text-white/70 text-sm py-16 text-center">No shots under that name.</p>
         ) : (
           // Every tile is 3:4; every seventh is shown double size to break up the grid
           <div className="grid grid-flow-dense grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3">
@@ -141,6 +133,7 @@ export default function CamGalleryPage() {
                 aria-label={`Open ${item.type}${item.displayName ? ` by ${item.displayName}` : ""}`}
               >
                 <img
+                  {...(mine.has(item.id) ? {} : noSave)}
                   // The big tiles need the sharper picture
                   src={camImage(item.id, items.length > 4 && i % 7 === 0 && item.type === "photo" ? "display" : "thumb")}
                   alt={item.caption ?? ""}
@@ -168,7 +161,7 @@ export default function CamGalleryPage() {
         <Link href="/terms" className="underline">Terms</Link>
       </p>
 
-      {openId && <Lightbox slug={slug} items={items} openId={openId} onChange={setOpenId} />}
+      {openId && <Lightbox slug={slug} items={items} mine={mine} openId={openId} onChange={setOpenId} />}
     </div>
   );
 }
@@ -185,7 +178,8 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
   );
 }
 
-function Lightbox({ slug, items, openId, onChange }: { slug: string; items: CamItem[]; openId: string; onChange: (id: string | null) => void }) {
+function Lightbox({ slug, items, mine, openId, onChange }: { slug: string; items: CamItem[]; mine: Set<string>; openId: string; onChange: (id: string | null) => void }) {
+  const isMine = mine.has(openId);
   const { toast } = useToast();
   const index = items.findIndex((i) => i.id === openId);
   const item = index >= 0 ? items[index] : undefined;
@@ -256,10 +250,14 @@ function Lightbox({ slug, items, openId, onChange }: { slug: string; items: CamI
             autoPlay
             loop
             playsInline
+            controlsList={isMine ? undefined : "nodownload noremoteplayback"}
+            disablePictureInPicture={!isMine}
+            onContextMenu={isMine ? undefined : noSave.onContextMenu}
             className="min-h-0 max-h-full max-w-full"
           />
         ) : (
           <img
+            {...(isMine ? {} : noSave)}
             src={camImage(openId, "display")}
             alt={item?.caption ?? ""}
             onError={() => setBrokenId(openId)}
@@ -277,6 +275,9 @@ function Lightbox({ slug, items, openId, onChange }: { slug: string; items: CamI
             <span className="block text-white/70 text-xs mt-1">{timeAgo(item.createdAt)}</span>
           </p>
         )}
+        {!isMine ? (
+          <p className="text-white/60 text-xs">Only the person who posted this can save or share it.</p>
+        ) : (
         <div className="flex gap-3 justify-center">
           <button
             onClick={() => saveMedia(camImage(openId, "display"), `access-cam-${openId.slice(0, 8)}.${isVideo ? "mp4" : "jpg"}`)}
@@ -288,6 +289,7 @@ function Lightbox({ slug, items, openId, onChange }: { slug: string; items: CamI
             <Share2 className="w-4 h-4" /> Share
           </button>
         </div>
+        )}
       </div>
     </div>
   );

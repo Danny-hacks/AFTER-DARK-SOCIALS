@@ -7,7 +7,7 @@ import {
   CAM_CAPTION_MAX, CAM_MAX_BYTES, CAM_MAX_VIDEO_BYTES, CAM_MAX_VIDEO_SECONDS, CAM_RATIOS,
   type CamInfo, type CamKind, type CamRatio,
 } from "@shared/cam";
-import { CAM_FONT, CAM_GRADIENT, randomId, remember } from "@/lib/cam";
+import { CAM_FONT, CAM_GRADIENT, remember, getDeviceId } from "@/lib/cam";
 import { useCamUploads, type CamUpload } from "@/hooks/use-cam-uploads";
 import { usePageTitle } from "@/hooks/use-page-title";
 import { LegalNote } from "@/components/legal-note";
@@ -25,14 +25,6 @@ interface Shot {
   blob: Blob;
   url: string;
   ratio: CamRatio;
-}
-
-function getDeviceId(): string {
-  const saved = remember.get("cam-device-id");
-  if (saved) return saved;
-  const id = randomId();
-  remember.set("cam-device-id", id);
-  return id;
 }
 
 /** Every shot is 3:4 — a phone camera's own shape, and the same on the wall and gallery. */

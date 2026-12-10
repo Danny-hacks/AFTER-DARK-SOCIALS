@@ -103,8 +103,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
         { loc: "/contact", priority: "0.6" },
         { loc: "/terms", priority: "0.2" },
         { loc: "/privacy", priority: "0.2" },
-        { loc: "/refund", priority: "0.2" },
-        { loc: "/age-requirements", priority: "0.2" },
       ];
 
       const events = await storage.getAllEvents();

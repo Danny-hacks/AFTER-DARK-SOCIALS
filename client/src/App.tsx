@@ -52,8 +52,6 @@ function Router() {
       {/* Legal */}
       <Route path="/terms" component={LegalPage} />
       <Route path="/privacy" component={LegalPage} />
-      <Route path="/refund" component={LegalPage} />
-      <Route path="/age-requirements" component={LegalPage} />
       {/* Admin — specific sub-routes before catch-all */}
       <Route path="/admin/events/new" component={AdminEventsNewPage} />
       <Route path="/admin/events/:id" component={AdminEventDetailPage} />
