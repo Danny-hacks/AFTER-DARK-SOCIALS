@@ -91,7 +91,7 @@ export const AftrTicketCard = forwardRef<HTMLDivElement, { ticket: Ticket; event
         <div className="flex">
           {/* Main info */}
           <div className="relative flex-1 min-w-0 p-6 sm:p-7 flex flex-col justify-center gap-3">
-            <p className="text-[10px] font-bold text-white/40 uppercase tracking-[0.35em] m-0">E-Ticket</p>
+            <p className="text-[10px] font-bold text-white/70 uppercase tracking-[0.35em] m-0">E-Ticket</p>
             <h1
               className="leading-none truncate"
               style={{
@@ -109,7 +109,7 @@ export const AftrTicketCard = forwardRef<HTMLDivElement, { ticket: Ticket; event
               {eventName}
             </h1>
             {(eventDateVenue || event?.time) && (
-              <p className="text-[11px] font-semibold text-white/65 uppercase tracking-[0.06em] truncate">
+              <p className="text-[11px] font-semibold text-white/85 uppercase tracking-[0.06em] truncate">
                 {[eventDateVenue, event?.time].filter(Boolean).join(" · ")}
               </p>
             )}
@@ -119,7 +119,7 @@ export const AftrTicketCard = forwardRef<HTMLDivElement, { ticket: Ticket; event
                 {ticket.ticketType}
               </span>
             </div>
-            <p className="font-mono text-[11px] text-white/40 tracking-wide m-0">
+            <p className="font-mono text-[11px] text-white/70 tracking-wide m-0">
               {ticket.referenceCode} &nbsp;&bull;&nbsp; {displayPrice}
             </p>
           </div>
@@ -153,7 +153,7 @@ export const AftrTicketCard = forwardRef<HTMLDivElement, { ticket: Ticket; event
                 }}
               />
             </div>
-            <p className="text-white/30 text-[9px] uppercase tracking-[0.15em] text-center m-0">To be scanned at the gate</p>
+            <p className="text-white/65 text-[9px] uppercase tracking-[0.15em] text-center m-0">To be scanned at the gate</p>
           </div>
         </div>
       </div>

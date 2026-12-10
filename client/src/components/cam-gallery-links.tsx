@@ -19,7 +19,7 @@ export function CamGalleryLinks({ className = "" }: { className?: string }) {
             <Camera className="w-5 h-5 text-[#c9962a] shrink-0" />
             <div>
               <p className="text-white text-2xl leading-none" style={{ fontFamily: CAM_FONT }}>ACCESS CAM</p>
-              <p className="text-white/50 text-[11px] mt-1">{g.date} · {g.count} {g.count === 1 ? "photo" : "photos"}</p>
+              <p className="text-white/75 text-[11px] mt-1">{g.date} · {g.count} {g.count === 1 ? "photo" : "photos"}</p>
             </div>
           </div>
         </Link>

@@ -31,7 +31,7 @@ function MarqueeTicker() {
             className="text-white text-xs font-bold uppercase tracking-[0.3em] flex-shrink-0 flex items-center gap-12"
           >
             {item}
-            <span className="text-white/40 text-[8px]">◆</span>
+            <span className="text-white/70 text-[8px]">◆</span>
           </span>
         ))}
       </div>

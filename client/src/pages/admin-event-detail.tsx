@@ -313,8 +313,8 @@ export default function AdminEventDetailPage() {
     onError: () => toast({ title: "Check-in failed — try scanning again", variant: "destructive" }),
   });
 
-  const inputCls = "w-full bg-transparent border border-white/15 text-white placeholder:text-white/25 text-sm px-4 py-3 focus:outline-none focus:border-white/40 transition-colors";
-  const labelCls = "block text-[10px] text-white/40 uppercase tracking-[0.2em] mb-2";
+  const inputCls = "w-full bg-transparent border border-white/15 text-white placeholder:text-white/45 text-sm px-4 py-3 focus:outline-none focus:border-white/40 transition-colors";
+  const labelCls = "block text-[10px] text-white/70 uppercase tracking-[0.2em] mb-2";
 
   const tabs: { key: Tab; label: string; icon: typeof Edit2 }[] = [
     { key: "overview", label: "Overview",  icon: Edit2 },
@@ -329,7 +329,7 @@ export default function AdminEventDetailPage() {
     return (
       <AdminLayout title="Event">
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-5 h-5 text-white/30 animate-spin" />
+          <Loader2 className="w-5 h-5 text-white/65 animate-spin" />
         </div>
       </AdminLayout>
     );
@@ -338,14 +338,14 @@ export default function AdminEventDetailPage() {
   if (!event) {
     return (
       <AdminLayout title="Event">
-        <p className="text-white/30 text-sm">Event not found.</p>
+        <p className="text-white/65 text-sm">Event not found.</p>
       </AdminLayout>
     );
   }
 
   return (
     <AdminLayout title={event.name}>
-      <Link href="/admin/events" className="inline-flex items-center gap-2 text-white/30 hover:text-white text-[10px] uppercase tracking-[0.2em] transition-colors mb-6 group">
+      <Link href="/admin/events" className="inline-flex items-center gap-2 text-white/65 hover:text-white text-[10px] uppercase tracking-[0.2em] transition-colors mb-6 group">
         <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
         All Events
       </Link>
@@ -357,7 +357,7 @@ export default function AdminEventDetailPage() {
             key={key}
             onClick={() => setTab(key)}
             className={`flex items-center gap-2 px-5 py-3 text-[10px] uppercase tracking-[0.2em] font-bold whitespace-nowrap transition-colors border-b-2 -mb-px ${
-              tab === key ? "text-white border-[#c72d28]" : "text-white/30 border-transparent hover:text-white/60"
+              tab === key ? "text-white border-[#c72d28]" : "text-white/65 border-transparent hover:text-white/80"
             }`}
           >
             <Icon className="w-3 h-3" />
@@ -399,7 +399,7 @@ export default function AdminEventDetailPage() {
           <div>
             <label className={labelCls}>Volume Tag</label>
             <input {...register("volume")} placeholder="e.g. VOL. 4" className={inputCls} />
-            <p className="text-white/20 text-[10px] mt-1.5">
+            <p className="text-white/60 text-[10px] mt-1.5">
               Links this event's gallery photos — must match a Volume used in Gallery uploads.
             </p>
           </div>
@@ -410,7 +410,7 @@ export default function AdminEventDetailPage() {
           <div>
             <label className={labelCls}>Collaborators / Sponsors</label>
             <input {...register("collaborators")} placeholder="e.g. Kultur'M" className={inputCls} />
-            <p className="text-white/20 text-[10px] mt-1.5">Shown as "In collaboration with ..." — leave blank to hide.</p>
+            <p className="text-white/60 text-[10px] mt-1.5">Shown as "In collaboration with ..." — leave blank to hide.</p>
           </div>
           <div>
             <label className={labelCls}>Cover Image</label>
@@ -429,7 +429,7 @@ export default function AdminEventDetailPage() {
                 <button
                   type="button"
                   onClick={() => setValue("imageUrl", "")}
-                  className="flex items-center gap-1.5 border border-white/15 text-white/40 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
+                  className="flex items-center gap-1.5 border border-white/15 text-white/70 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
                 >
                   <X className="w-3.5 h-3.5" />
                   Remove
@@ -439,7 +439,7 @@ export default function AdminEventDetailPage() {
           </div>
           <div>
             <label className={labelCls}>Banner Slider</label>
-            <p className="text-white/20 text-[10px] mb-3">
+            <p className="text-white/60 text-[10px] mb-3">
               Extra banners that auto-slide on the event page, below the event info. Separate from the Cover Image above. Saved as soon as you add or remove one.
             </p>
             {banners.length > 0 && (
@@ -451,7 +451,7 @@ export default function AdminEventDetailPage() {
                       type="button"
                       onClick={() => bannersMutation.mutate(banners.filter((_, idx) => idx !== i))}
                       disabled={bannersMutation.isPending}
-                      className="absolute -top-2 -right-2 bg-black border border-white/20 rounded-full p-1 text-white/60 hover:text-white disabled:opacity-40"
+                      className="absolute -top-2 -right-2 bg-black border border-white/20 rounded-full p-1 text-white/80 hover:text-white disabled:opacity-40"
                       aria-label="Remove banner"
                     >
                       <X className="w-3 h-3" />
@@ -473,7 +473,7 @@ export default function AdminEventDetailPage() {
           <div>
             <label className={labelCls}>Event Video</label>
             <div className="flex items-center gap-4">
-              {editVideoUrl && <span className="text-white/30 text-xs">Video attached</span>}
+              {editVideoUrl && <span className="text-white/65 text-xs">Video attached</span>}
               <ObjectUploader
                 maxFileSize={500 * 1024 * 1024}
                 allowedFileTypes={["video/mp4"]}
@@ -487,18 +487,18 @@ export default function AdminEventDetailPage() {
                 <button
                   type="button"
                   onClick={() => setValue("videoUrl", "")}
-                  className="flex items-center gap-1.5 border border-white/15 text-white/40 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
+                  className="flex items-center gap-1.5 border border-white/15 text-white/70 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
                 >
                   <X className="w-3.5 h-3.5" />
                   Remove
                 </button>
               )}
             </div>
-            <p className="text-white/20 text-[10px] mt-1.5">MP4 only — other formats often won't play in browsers. Remember to click Save Changes.</p>
+            <p className="text-white/60 text-[10px] mt-1.5">MP4 only — other formats often won't play in browsers. Remember to click Save Changes.</p>
           </div>
           <div className="flex items-center gap-3">
             <input {...register("isPast")} type="checkbox" id="isPast2" className="accent-[#c72d28] w-4 h-4" />
-            <label htmlFor="isPast2" className="text-white/40 text-xs uppercase tracking-[0.15em] cursor-pointer">Mark as past event</label>
+            <label htmlFor="isPast2" className="text-white/70 text-xs uppercase tracking-[0.15em] cursor-pointer">Mark as past event</label>
           </div>
           <button
             type="submit"
@@ -514,13 +514,13 @@ export default function AdminEventDetailPage() {
       {/* ── Pricing / Ticket Tiers ── */}
       {tab === "pricing" && (
         <div className="max-w-xl space-y-6">
-          <p className="text-white/30 text-xs">
+          <p className="text-white/65 text-xs">
             Add as many ticket tiers as this event needs — Early Bird, Phase 1, Phase 2, VIP, etc.
             These appear as the ticket-type options on the public order form.
           </p>
 
           {tiers.length === 0 ? (
-            <p className="text-white/20 text-sm">No tiers yet — add one below.</p>
+            <p className="text-white/60 text-sm">No tiers yet — add one below.</p>
           ) : (
             <div className="space-y-px">
               {tiers.map((t) => {
@@ -534,7 +534,7 @@ export default function AdminEventDetailPage() {
                         {!isEditing && (
                           <>
                             <p className="text-[#c9962a] text-xs font-mono mt-0.5">Rs {t.price.toLocaleString()}</p>
-                            <p className={`text-[10px] mt-0.5 ${expired ? "text-red-400" : "text-white/30"}`}>
+                            <p className={`text-[10px] mt-0.5 ${expired ? "text-red-400" : "text-white/65"}`}>
                               {t.deadline
                                 ? `${expired ? "Closed" : "Closes"} ${new Date(t.deadline).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`
                                 : "No deadline — always available"}
@@ -545,14 +545,14 @@ export default function AdminEventDetailPage() {
                       <div className="flex items-center gap-2 shrink-0">
                         <button
                           onClick={() => { if (isEditing) { setEditingTierId(null); } else { startEditingTier(t); } }}
-                          className="flex items-center gap-1.5 border border-white/15 text-white/40 hover:border-white/40 hover:text-white text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
+                          className="flex items-center gap-1.5 border border-white/15 text-white/70 hover:border-white/40 hover:text-white text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
                         >
                           {isEditing ? "Close" : "Edit"}
                         </button>
                         <button
                           onClick={() => deleteTierMutation.mutate(t.id)}
                           disabled={deleteTierMutation.isPending}
-                          className="flex items-center gap-1.5 border border-white/15 text-white/40 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
+                          className="flex items-center gap-1.5 border border-white/15 text-white/70 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
                         >
                           <Trash2 className="w-3 h-3" />
                           Remove
@@ -563,11 +563,11 @@ export default function AdminEventDetailPage() {
                     {isEditing && (
                       <div className="mt-4 pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-[9px] text-white/30 uppercase tracking-[0.15em] mb-1.5">Price (Rs)</label>
+                          <label className="block text-[9px] text-white/65 uppercase tracking-[0.15em] mb-1.5">Price (Rs)</label>
                           <input type="number" value={editTierPrice} onChange={(e) => setEditTierPrice(e.target.value)} className={inputCls} />
                         </div>
                         <div>
-                          <label className="block text-[9px] text-white/30 uppercase tracking-[0.15em] mb-1.5">Deadline (blank = never expires)</label>
+                          <label className="block text-[9px] text-white/65 uppercase tracking-[0.15em] mb-1.5">Deadline (blank = never expires)</label>
                           <input type="datetime-local" value={editTierDeadline} onChange={(e) => setEditTierDeadline(e.target.value)} className={inputCls} />
                         </div>
                         <button
@@ -598,7 +598,7 @@ export default function AdminEventDetailPage() {
           )}
 
           <div className="border border-white/10 p-5">
-            <p className="text-[10px] text-white/30 uppercase tracking-[0.2em] mb-4">Add Tier</p>
+            <p className="text-[10px] text-white/65 uppercase tracking-[0.2em] mb-4">Add Tier</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
               <input
                 value={newTierName}
@@ -615,7 +615,7 @@ export default function AdminEventDetailPage() {
               />
             </div>
             <div className="mb-4">
-              <label className="block text-[9px] text-white/30 uppercase tracking-[0.15em] mb-1.5">Deadline (optional — blank means it never expires on its own)</label>
+              <label className="block text-[9px] text-white/65 uppercase tracking-[0.15em] mb-1.5">Deadline (optional — blank means it never expires on its own)</label>
               <input type="datetime-local" value={newTierDeadline} onChange={(e) => setNewTierDeadline(e.target.value)} className={inputCls} />
             </div>
             <button
@@ -647,31 +647,31 @@ export default function AdminEventDetailPage() {
         <div className="space-y-3">
           {eventPurchases.length > 0 && (
             <div className="relative max-w-sm mb-4">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/30" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/65" />
               <input
                 type="text"
                 value={orderSearch}
                 onChange={(e) => setOrderSearch(e.target.value)}
                 placeholder="Search by name, phone, email, ticket type..."
-                className="w-full bg-[#0a0a0a] border border-white/15 text-white placeholder:text-white/20 text-sm pl-9 pr-3 py-2.5 focus:outline-none focus:border-white/40 transition-colors"
+                className="w-full bg-[#0a0a0a] border border-white/15 text-white placeholder:text-white/45 text-sm pl-9 pr-3 py-2.5 focus:outline-none focus:border-white/40 transition-colors"
               />
             </div>
           )}
-          <p className="text-white/30 text-xs mb-6">
+          <p className="text-white/65 text-xs mb-6">
             {filteredEventPurchases.length} purchase request{filteredEventPurchases.length !== 1 ? "s" : ""}
             {orderSearch.trim() && ` of ${eventPurchases.length}`}
           </p>
           {filteredEventPurchases.length === 0 ? (
-            <p className="text-white/20 text-sm">{orderSearch.trim() ? "No matching orders." : "No orders yet."}</p>
+            <p className="text-white/60 text-sm">{orderSearch.trim() ? "No matching orders." : "No orders yet."}</p>
           ) : (
             filteredEventPurchases.map((p) => (
               <div key={p.id} className="bg-[#0a0a0a] border border-white/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <p className="text-white text-sm font-medium">{p.customerName}</p>
-                  <p className="text-white/40 text-xs mt-0.5">{p.ticketType} · {p.paymentMethod} · {p.quantity}x</p>
-                  <p className="text-white/25 text-xs">{p.customerPhone}</p>
+                  <p className="text-white/70 text-xs mt-0.5">{p.ticketType} · {p.paymentMethod} · {p.quantity}x</p>
+                  <p className="text-white/65 text-xs">{p.customerPhone}</p>
                   {p.guestNamesJson && (
-                    <p className="text-white/20 text-[10px] mt-0.5">Also for: {parseGuestNames(p.guestNamesJson).join(", ")}</p>
+                    <p className="text-white/60 text-[10px] mt-0.5">Also for: {parseGuestNames(p.guestNamesJson).join(", ")}</p>
                   )}
                 </div>
                 <div className="flex items-center gap-3">
@@ -694,7 +694,7 @@ export default function AdminEventDetailPage() {
                     onClick={() => { if (confirm(`Delete this ${p.status} request from ${p.customerName}? This also removes any tickets it generated and cannot be undone.`)) deletePurchaseMutation.mutate(p.id); }}
                     disabled={deletePurchaseMutation.isPending}
                     title="Delete this request"
-                    className="flex items-center gap-1.5 border border-white/15 text-white/30 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors disabled:opacity-40"
+                    className="flex items-center gap-1.5 border border-white/15 text-white/65 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors disabled:opacity-40"
                   >
                     <Trash2 className="w-3 h-3" />
                   </button>
@@ -714,15 +714,15 @@ export default function AdminEventDetailPage() {
               onClick={() => setShowCreateTicket((v) => !v)}
               className="w-full flex items-center justify-between px-5 py-3 text-left hover:bg-white/[0.02] transition-colors"
             >
-              <span className="flex items-center gap-2 text-white/60 text-[10px] uppercase tracking-[0.2em] font-bold">
+              <span className="flex items-center gap-2 text-white/80 text-[10px] uppercase tracking-[0.2em] font-bold">
                 <Plus className="w-3 h-3" />
                 Create Ticket Manually
               </span>
-              {showCreateTicket ? <ChevronUp className="w-3.5 h-3.5 text-white/30" /> : <ChevronDown className="w-3.5 h-3.5 text-white/30" />}
+              {showCreateTicket ? <ChevronUp className="w-3.5 h-3.5 text-white/65" /> : <ChevronDown className="w-3.5 h-3.5 text-white/65" />}
             </button>
             {showCreateTicket && (
               <div className="border-t border-white/10 p-5">
-                <p className="text-white/20 text-[10px] mb-5">
+                <p className="text-white/60 text-[10px] mb-5">
                   For walk-ins, manual sales, or anything outside the normal purchase flow.
                   The reference number and QR code are generated automatically — each ticket is unique.
                 </p>
@@ -789,45 +789,45 @@ export default function AdminEventDetailPage() {
           )}
           {eventTickets.length > 0 && (
             <div className="relative max-w-sm mb-4">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/30" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/65" />
               <input
                 type="text"
                 value={ticketSearch}
                 onChange={(e) => setTicketSearch(e.target.value)}
                 placeholder="Search by name, phone, email, reference code..."
-                className="w-full bg-[#0a0a0a] border border-white/15 text-white placeholder:text-white/20 text-sm pl-9 pr-3 py-2.5 focus:outline-none focus:border-white/40 transition-colors"
+                className="w-full bg-[#0a0a0a] border border-white/15 text-white placeholder:text-white/45 text-sm pl-9 pr-3 py-2.5 focus:outline-none focus:border-white/40 transition-colors"
               />
             </div>
           )}
-          <p className="text-white/30 text-xs mb-1">
+          <p className="text-white/65 text-xs mb-1">
             {filteredEventTickets.length} ticket{filteredEventTickets.length !== 1 ? "s" : ""} issued
             {(ticketSearch.trim() || ticketClass !== "all") && ` of ${eventTickets.length}`}
           </p>
-          <p className="text-white/15 text-[10px] mb-6">
+          <p className="text-white/50 text-[10px] mb-6">
             View/Share Ticket opens the ticket preview to send it the first time. Mark Sent just tracks delivery status — once sent, Resend fires the WhatsApp share again directly.
           </p>
           {filteredEventTickets.length === 0 ? (
-            <p className="text-white/20 text-sm">{ticketSearch.trim() ? "No matching tickets." : "No tickets issued yet."}</p>
+            <p className="text-white/60 text-sm">{ticketSearch.trim() ? "No matching tickets." : "No tickets issued yet."}</p>
           ) : (
             filteredEventTickets.map((t) => (
               <div key={t.id} className="bg-[#0a0a0a] border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2 flex-wrap mb-0.5">
                     <p className="text-white text-sm font-medium font-mono">{t.referenceCode}</p>
-                    <span className={`text-[9px] uppercase tracking-[0.2em] px-2 py-0.5 border ${t.isUsed ? "border-white/10 text-white/20" : "border-green-500/30 text-green-400"}`}>
+                    <span className={`text-[9px] uppercase tracking-[0.2em] px-2 py-0.5 border ${t.isUsed ? "border-white/10 text-white/60" : "border-green-500/30 text-green-400"}`}>
                       {t.isUsed ? "Used" : "Valid"}
                     </span>
                     <span className={`text-[9px] uppercase tracking-[0.2em] px-2 py-0.5 border ${t.isDelivered ? "border-[#25D366]/30 text-[#25D366]" : "border-yellow-500/30 text-yellow-400"}`}>
                       {t.isDelivered ? "Sent" : "Not Sent"}
                     </span>
                   </div>
-                  <p className="text-white/40 text-xs mt-0.5">{t.customerName} · {t.ticketType} · {t.price}</p>
-                  {t.customerPhone && <p className="text-white/25 text-xs">{t.customerPhone}</p>}
+                  <p className="text-white/70 text-xs mt-0.5">{t.customerName} · {t.ticketType} · {t.price}</p>
+                  {t.customerPhone && <p className="text-white/65 text-xs">{t.customerPhone}</p>}
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     onClick={() => { setViewingTicket(t); setAutoShareTicket(false); }}
-                    className="flex items-center gap-1.5 border border-white/15 text-white/50 hover:border-white/40 hover:text-white text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
+                    className="flex items-center gap-1.5 border border-white/15 text-white/75 hover:border-white/40 hover:text-white text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
                   >
                     <Eye className="w-3 h-3" />
                     View/Share Ticket
@@ -856,7 +856,7 @@ export default function AdminEventDetailPage() {
                     onClick={() => { if (confirm(`Delete ticket ${t.referenceCode}? This cannot be undone.`)) deleteTicketMutation.mutate(t.id); }}
                     disabled={deleteTicketMutation.isPending}
                     title="Delete this ticket"
-                    className="flex items-center gap-1.5 border border-white/15 text-white/30 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors disabled:opacity-40"
+                    className="flex items-center gap-1.5 border border-white/15 text-white/65 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors disabled:opacity-40"
                   >
                     <Trash2 className="w-3 h-3" />
                   </button>
@@ -885,17 +885,17 @@ export default function AdminEventDetailPage() {
               <TicketClassFilter value={ticketClass} onChange={setTicketClass} ticketTypes={eventTickets.map((t) => t.ticketType)} />
             </div>
           )}
-          <p className="text-white/30 text-xs mb-6">
+          <p className="text-white/65 text-xs mb-6">
             {ticketClass === "vip" ? "VIP check-in" : ticketClass === "standard" ? "Standard check-in" : "Guest check-in"} — {classTickets.filter((t) => t.isUsed).length}/{classTickets.length} checked in
           </p>
           {classTickets.length === 0 ? (
-            <p className="text-white/20 text-sm">{eventTickets.length === 0 ? "No tickets to check in." : "No tickets in this category."}</p>
+            <p className="text-white/60 text-sm">{eventTickets.length === 0 ? "No tickets to check in." : "No tickets in this category."}</p>
           ) : (
             classTickets.map((t) => (
               <div key={t.id} className="bg-[#0a0a0a] border border-white/10 p-4 flex items-center justify-between gap-4">
                 <div>
                   <p className="text-white text-sm font-medium">{t.customerName}</p>
-                  <p className="text-white/30 text-xs font-mono mt-0.5">{t.referenceCode}</p>
+                  <p className="text-white/65 text-xs font-mono mt-0.5">{t.referenceCode}</p>
                 </div>
                 <div className="flex items-center gap-3">
                   {t.isUsed ? (
@@ -905,7 +905,7 @@ export default function AdminEventDetailPage() {
                   ) : (
                     <button
                       onClick={() => useMutation2.mutate(t.id)}
-                      className="flex items-center gap-1.5 border border-white/15 text-white/50 hover:border-green-500/40 hover:text-green-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
+                      className="flex items-center gap-1.5 border border-white/15 text-white/75 hover:border-green-500/40 hover:text-green-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
                     >
                       <Users className="w-3 h-3" />
                       Check In
@@ -940,7 +940,7 @@ export default function AdminEventDetailPage() {
 
           {recentlyCheckedIn.length > 0 && (
             <div>
-              <p className="text-white/30 text-[10px] uppercase tracking-[0.2em] mb-3">Recently Checked In</p>
+              <p className="text-white/65 text-[10px] uppercase tracking-[0.2em] mb-3">Recently Checked In</p>
               <div className="space-y-px">
                 {recentlyCheckedIn.map((t) => (
                   <div
@@ -949,10 +949,10 @@ export default function AdminEventDetailPage() {
                   >
                     <div className="min-w-0">
                       <p className="text-white text-sm truncate">{t.customerName}</p>
-                      <p className="text-white/30 text-xs font-mono mt-0.5">{t.referenceCode}</p>
+                      <p className="text-white/65 text-xs font-mono mt-0.5">{t.referenceCode}</p>
                     </div>
                     <div className="flex items-center gap-3 shrink-0">
-                      <span className="flex items-center gap-1 text-white/20 text-[10px]">
+                      <span className="flex items-center gap-1 text-white/60 text-[10px]">
                         <Clock className="w-3 h-3" />
                         {new Date(t.usedAt!).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}
                       </span>

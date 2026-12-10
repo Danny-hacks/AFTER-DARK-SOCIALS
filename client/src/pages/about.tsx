@@ -102,27 +102,27 @@ export default function AboutPage() {
         <Reveal className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 py-20 sm:py-28">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
             <div className="space-y-5">
-              <p className="text-white/60 text-base leading-[1.9]">
+              <p className="text-white/80 text-base leading-[1.9]">
                 After Dark Socials was founded on a single belief — that Mauritius deserves better nights out.
               </p>
-              <p className="text-white/40 text-sm leading-[1.9]">
+              <p className="text-white/70 text-sm leading-[1.9]">
                 Not another beach bar playlist. Not another predictable lineup. Something real — with curated music, serious production, and a crowd that shows up because they care.
               </p>
-              <p className="text-white/40 text-sm leading-[1.9]">
+              <p className="text-white/70 text-sm leading-[1.9]">
                 We started in September 2025 with Vol. 1, a sold-out night at Shotz that drew over 500 people and left everyone asking when the next one was.
               </p>
-              <p className="text-white/40 text-sm leading-[1.9]">
+              <p className="text-white/70 text-sm leading-[1.9]">
                 Three editions later, AFTR has become synonymous with quality nightlife in Mauritius. We are not the biggest event on the island. We are the one people talk about.
               </p>
             </div>
             <div className="space-y-5">
-              <p className="text-white/40 text-sm leading-[1.9]">
+              <p className="text-white/70 text-sm leading-[1.9]">
                 Our events span multiple genres — Afrobeats, Tech House, Amapiano, R&B — because we believe great nights do not have a single sound. They have energy.
               </p>
-              <p className="text-white/40 text-sm leading-[1.9]">
+              <p className="text-white/70 text-sm leading-[1.9]">
                 Beyond the events, AFTR runs ACCESS — a private social night for the people who want more than raves. It is a community built around the most passionate nightlife enthusiasts on the island.
               </p>
-              <p className="text-white/40 text-sm leading-[1.9]">
+              <p className="text-white/70 text-sm leading-[1.9]">
                 We also work with brands, corporates, and private clients who want to tap into the energy and audience we have built. If you want Mauritius to know your name, a night with AFTR is the fastest way to get there.
               </p>
             </div>
@@ -152,7 +152,7 @@ export default function AboutPage() {
           {/* Column headers */}
           <div className="grid grid-cols-[40px_80px_1fr_2fr_200px] gap-6 pb-3 border-b border-white/10 mb-0">
             {["#", "Vol.", "Date / Venue", "Description", ""].map((h) => (
-              <span key={h} className="text-[9px] text-white/20 uppercase tracking-[0.3em]">{h}</span>
+              <span key={h} className="text-[9px] text-white/60 uppercase tracking-[0.3em]">{h}</span>
             ))}
           </div>
           {timeline.map((ev, i) => (
@@ -162,7 +162,7 @@ export default function AboutPage() {
             >
               {/* Number */}
               <span
-                className="text-white/15 font-black py-8"
+                className="text-white/50 font-black py-8"
                 style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: "22px" }}
               >
                 {ev.number}
@@ -177,10 +177,10 @@ export default function AboutPage() {
               {/* Date + venue */}
               <div>
                 <p className="text-white text-sm font-medium mb-1">{ev.date}</p>
-                <p className="text-white/30 text-xs">{ev.venue}</p>
+                <p className="text-white/65 text-xs">{ev.venue}</p>
               </div>
               {/* Description */}
-              <p className="text-white/30 text-sm leading-relaxed">{ev.description}</p>
+              <p className="text-white/65 text-sm leading-relaxed">{ev.description}</p>
               {/* Photo */}
               <div className="relative h-24 overflow-hidden my-4">
                 <img
@@ -201,7 +201,7 @@ export default function AboutPage() {
             <div key={ev.number} className="border-t border-white/10 py-8 grid grid-cols-1 gap-4">
               <div className="flex items-center gap-4">
                 <span className="text-[#c72d28] text-[9px] uppercase tracking-[0.35em]">{ev.edition}</span>
-                <span className="text-white/20 text-xs">{ev.date}</span>
+                <span className="text-white/60 text-xs">{ev.date}</span>
               </div>
               <div className="relative h-40 overflow-hidden">
                 <img
@@ -213,8 +213,8 @@ export default function AboutPage() {
                 <div className="absolute inset-0 bg-black/40" />
               </div>
               <div>
-                <p className="text-white/30 text-xs mb-1">{ev.venue}</p>
-                <p className="text-white/40 text-sm leading-relaxed">{ev.description}</p>
+                <p className="text-white/65 text-xs mb-1">{ev.venue}</p>
+                <p className="text-white/70 text-sm leading-relaxed">{ev.description}</p>
               </div>
             </div>
           ))}
@@ -253,7 +253,7 @@ export default function AboutPage() {
                 >
                   {v.title.toUpperCase()}
                 </h3>
-                <p className="text-white/35 text-sm leading-relaxed">{v.desc}</p>
+                <p className="text-white/70 text-sm leading-relaxed">{v.desc}</p>
               </div>
             ))}
           </div>

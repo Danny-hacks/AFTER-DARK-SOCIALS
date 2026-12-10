@@ -8,7 +8,7 @@ const legalContent: Record<string, { title: string; sections: { heading: string;
     sections: [
       {
         heading: "1. Agreement",
-        body: "By purchasing tickets or attending any After Dark Socials event, you agree to these terms and conditions in full. After Dark Socials reserves the right to update these terms at any time without prior notice.",
+        body: "By purchasing tickets, making a reservation, posting with the ACCESS CAM or attending any After Dark Socials event, you agree to these terms and conditions in full. After Dark Socials reserves the right to update these terms at any time without prior notice.",
       },
       {
         heading: "2. Ticket Purchase",
@@ -32,10 +32,22 @@ const legalContent: Record<string, { title: string; sections: { heading: string;
       },
       {
         heading: "7. Photography & Media",
-        body: "By attending an After Dark Socials event, you consent to being photographed or filmed for promotional purposes. Images and footage may be used on our website and social media platforms.",
+        body: "By attending an After Dark Socials event, you agree to being photographed and filmed, and to After Dark Socials using that media on venue screens, our website, our social media pages and in event recaps, without payment. We will ask for your permission before featuring you in a paid advertisement or direct marketing campaign.",
       },
       {
-        heading: "8. Contact",
+        heading: "8. ACCESS CAM",
+        body: "Only post photos and videos you took yourself, and ask the people in them first. You are responsible for what you post and confirm that you have their permission. Do not post anything that is illegal, sexually explicit, violent, hateful, harassing, or that features anyone under 18. We may hide or delete any post, and block further posting, at our discretion.",
+      },
+      {
+        heading: "9. Rights to What You Post",
+        body: "You keep ownership of your photos and videos. By posting them, you give After Dark Socials permission, free of charge and without time limit, to store, edit (for example by adding a frame or colour effect), display and share them on venue screens, our website, our social media pages and in event recaps. We will ask for your permission before using them in a paid advertisement or direct marketing campaign. You can ask us to remove a photo or video, and we will decide whether to do so, except where the law requires us to remove it.",
+      },
+      {
+        heading: "10. Privacy",
+        body: "Our Privacy Policy, at aftr.events/privacy, explains how we handle your personal information.",
+      },
+      {
+        heading: "11. Contact",
         body: "For any queries regarding these terms, please contact us at afterdarksocials@gmail.com or via WhatsApp at +230 5820 5220.",
       },
     ],
@@ -44,31 +56,47 @@ const legalContent: Record<string, { title: string; sections: { heading: string;
     title: "Privacy Policy",
     sections: [
       {
-        heading: "1. Data We Collect",
-        body: "When you purchase tickets, make a booking enquiry, or contact us, we may collect your name, email address, phone number, and payment details. We also collect basic analytics data from our website.",
+        heading: "1. Who We Are",
+        body: "After Dark Socials organises events in Mauritius, including AFTR and ACCESS. This policy explains what personal information we collect through our website, our ticket and reservation forms and the ACCESS CAM, and what we do with it.",
       },
       {
-        heading: "2. How We Use Your Data",
-        body: "Your data is used solely to process bookings, send event updates, and respond to enquiries. We do not sell, rent, or share your personal information with third parties for marketing purposes.",
+        heading: "2. Tickets, Reservations & Enquiries",
+        body: "When you request a ticket or reserve a table, we collect the names of the people attending, your phone or WhatsApp number, your email address if you give it, your ticket choice and payment method, and any proof of payment or pass photo you add. When you send an enquiry, we receive what you write to us.",
       },
       {
-        heading: "3. Data Storage",
-        body: "Your data is stored securely and retained only for as long as necessary to fulfil the purposes outlined in this policy. Payment data is processed through secure third-party payment providers and is not stored on our servers.",
+        heading: "3. ACCESS CAM",
+        body: "When you post with the ACCESS CAM, we collect your photo or video (including sound), and the name, Instagram handle and caption if you add them. To limit posts and prevent abuse, we also record a random identifier saved in your browser and your internet (IP) address. We remove location data from what you post. Your camera and microphone are only used while the camera page is open, and nothing is sent to us until you tap Post.",
       },
       {
-        heading: "4. Communications",
-        body: "By providing your contact details, you consent to receiving event updates and communications from After Dark Socials. You may opt out at any time by contacting us directly.",
+        heading: "4. Where Your Photos & Videos Appear",
+        body: "Approved posts can be shown on the screens at the venue, in the public gallery on our website, and on After Dark Socials' social media pages, with the name and caption you added. Anyone who can see the gallery can view, save and share them. The versions without our frame are only available to our team.",
       },
       {
-        heading: "5. Your Rights",
-        body: "You have the right to request access to, correction of, or deletion of your personal data at any time. To exercise these rights, contact us at afterdarksocials@gmail.com.",
+        heading: "5. How We Use Your Data",
+        body: "We use your information to process bookings, issue and check tickets and passes, contact you about your booking and our events, run the event photo wall and gallery, and respond to enquiries. We do not sell or rent your personal information.",
       },
       {
-        heading: "6. Cookies",
-        body: "Our website uses cookies to improve your browsing experience. By continuing to use the site, you consent to the use of cookies in accordance with this policy.",
+        heading: "6. Who Handles Your Data",
+        body: "We use third-party services to run our website and bookings, including website hosting and file storage, spreadsheet and email services, and WhatsApp. They handle your information on our behalf or under their own privacy terms, and may store it outside Mauritius.",
       },
       {
-        heading: "7. Contact",
+        heading: "7. How Long We Keep It",
+        body: "We keep your information only for as long as we need it for the purposes above. Event photos and videos stay in our gallery as a record of the night unless we decide to remove them or the law requires us to.",
+      },
+      {
+        heading: "8. Removal Requests",
+        body: "If you posted or appear in a photo or video and would like it taken down, email afterdarksocials@gmail.com with the event, a link or screenshot, and your reason. We review each request and decide whether to remove it, except where the law requires us to. We will promptly remove anything that shows a person under 18, is intimate or degrading, or puts someone's safety at risk. Copies already saved or shared by others are outside our control.",
+      },
+      {
+        heading: "9. Your Rights",
+        body: "Under the Mauritius Data Protection Act 2017, you may ask to see, correct or delete your personal data, object to how it is used, or withdraw your consent, subject to the conditions and exceptions in that Act. Contact us at afterdarksocials@gmail.com. You may also complain to the Data Protection Office of Mauritius.",
+      },
+      {
+        heading: "10. Cookies & Browser Storage",
+        body: "Our website uses a cookie to keep our staff signed in, and your browser's storage to remember things such as your ACCESS CAM name. You can clear these in your browser settings.",
+      },
+      {
+        heading: "11. Contact",
         body: "For any privacy-related queries, please contact us at afterdarksocials@gmail.com.",
       },
     ],
@@ -153,7 +181,7 @@ export default function LegalPage() {
         <div className="max-w-4xl mx-auto px-6 lg:px-12 py-6 flex items-center justify-between">
           <a
             href="/"
-            className="inline-flex items-center gap-3 text-white/40 hover:text-white text-xs uppercase tracking-[0.2em] transition-colors"
+            className="inline-flex items-center gap-3 text-white/70 hover:text-white text-xs uppercase tracking-[0.2em] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Back
@@ -174,8 +202,8 @@ export default function LegalPage() {
           >
             {content.title}
           </h1>
-          <p className="text-white/30 text-sm mt-6">
-            Last updated: May 2026 · After Dark Socials, Mauritius
+          <p className="text-white/65 text-sm mt-6">
+            Last updated: December 2026 · After Dark Socials, Mauritius
           </p>
         </div>
 
@@ -184,12 +212,12 @@ export default function LegalPage() {
           {content.sections.map((section) => (
             <div key={section.heading} className="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-12">
               <div>
-                <h2 className="text-white/40 text-xs uppercase tracking-[0.2em] leading-relaxed">
+                <h2 className="text-white/70 text-xs uppercase tracking-[0.2em] leading-relaxed">
                   {section.heading}
                 </h2>
               </div>
               <div className="md:col-span-3">
-                <p className="text-white/60 text-sm leading-relaxed">{section.body}</p>
+                <p className="text-white/80 text-sm leading-relaxed">{section.body}</p>
               </div>
             </div>
           ))}
@@ -197,7 +225,7 @@ export default function LegalPage() {
 
         {/* Footer note */}
         <div className="mt-20 pt-12 border-t border-white/10">
-          <p className="text-white/20 text-xs uppercase tracking-[0.2em]">
+          <p className="text-white/60 text-xs uppercase tracking-[0.2em]">
             © 2026 After Dark Socials. All rights reserved. · afterdarksocials@gmail.com
           </p>
         </div>

@@ -516,7 +516,7 @@ export default function AdminAccessPage() {
     <AdminLayout title="ACCESS">
 
       <div className="mb-8">
-        <p className="text-white/40 text-xs uppercase tracking-[0.2em]">
+        <p className="text-white/70 text-xs uppercase tracking-[0.2em]">
           Reservations · confirm payment to approve and issue passes
         </p>
       </div>
@@ -540,8 +540,8 @@ export default function AdminAccessPage() {
             </span>
           </div>
           {showIssueForm
-            ? <ChevronUp className="w-3.5 h-3.5 text-white/30" />
-            : <ChevronDown className="w-3.5 h-3.5 text-white/30" />
+            ? <ChevronUp className="w-3.5 h-3.5 text-white/65" />
+            : <ChevronDown className="w-3.5 h-3.5 text-white/65" />
           }
         </button>
 
@@ -554,7 +554,7 @@ export default function AdminAccessPage() {
               <div className="lg:col-span-5 space-y-5">
                 {/* Name */}
                 <div>
-                  <label className="block text-[9px] text-[#c9962a]/60 uppercase tracking-[0.3em] mb-2">
+                  <label className="block text-[9px] text-[#c9962a]/90 uppercase tracking-[0.3em] mb-2">
                     Full Name *
                   </label>
                   <input
@@ -569,7 +569,7 @@ export default function AdminAccessPage() {
 
                 {/* WhatsApp */}
                 <div>
-                  <label className="block text-[9px] text-[#c9962a]/60 uppercase tracking-[0.3em] mb-2">
+                  <label className="block text-[9px] text-[#c9962a]/90 uppercase tracking-[0.3em] mb-2">
                     WhatsApp Number (Optional)
                   </label>
                   <input
@@ -583,7 +583,7 @@ export default function AdminAccessPage() {
 
                 {/* Pass Type */}
                 <div>
-                  <label className="block text-[9px] text-[#c9962a]/60 uppercase tracking-[0.3em] mb-2">
+                  <label className="block text-[9px] text-[#c9962a]/90 uppercase tracking-[0.3em] mb-2">
                     Pass Type
                   </label>
                   <select
@@ -614,7 +614,7 @@ export default function AdminAccessPage() {
                     })}
                   </select>
                   {currentTicketTypes.length === 0 && (
-                    <p className="text-white/20 text-[9px] mt-1.5">
+                    <p className="text-white/60 text-[9px] mt-1.5">
                       No table options set up for the current edition — add them under ACCESS Events → Tables.
                     </p>
                   )}
@@ -623,7 +623,7 @@ export default function AdminAccessPage() {
                 {/* Table / Section Number — tables only */}
                 {needsTableNumber && (
                   <div>
-                    <label className="block text-[9px] text-[#c9962a]/60 uppercase tracking-[0.3em] mb-2">
+                    <label className="block text-[9px] text-[#c9962a]/90 uppercase tracking-[0.3em] mb-2">
                       {`Table Number (1–${singleMaxTable})`}
                     </label>
                     <input
@@ -634,20 +634,20 @@ export default function AdminAccessPage() {
                       onChange={(e) => setSingleTableNum(Math.max(1, Math.min(singleMaxTable, parseInt(e.target.value) || 1)))}
                       className="w-full bg-transparent border border-white/15 text-white text-sm px-4 py-3 focus:outline-none focus:border-[#c9962a]/50"
                     />
-                    <p className="text-white/20 text-[9px] mt-1.5 uppercase tracking-[0.15em]">
+                    <p className="text-white/60 text-[9px] mt-1.5 uppercase tracking-[0.15em]">
                       Pass ID: {livePassId} (next free number, assigned on save)
                     </p>
                   </div>
                 )}
                 {!needsTableNumber && (
-                  <p className="text-white/20 text-[9px] uppercase tracking-[0.15em]">
+                  <p className="text-white/60 text-[9px] uppercase tracking-[0.15em]">
                     Pass ID will be: {livePassId} (assigned on save)
                   </p>
                 )}
 
                 {/* Notes */}
                 <div>
-                  <label className="block text-[9px] text-[#c9962a]/60 uppercase tracking-[0.3em] mb-2">
+                  <label className="block text-[9px] text-[#c9962a]/90 uppercase tracking-[0.3em] mb-2">
                     Notes (Internal Only)
                   </label>
                   <textarea
@@ -661,7 +661,7 @@ export default function AdminAccessPage() {
 
                 {/* Photo upload */}
                 <div>
-                  <label className="block text-[9px] text-[#c9962a]/60 uppercase tracking-[0.3em] mb-2">
+                  <label className="block text-[9px] text-[#c9962a]/90 uppercase tracking-[0.3em] mb-2">
                     Member Photo (Optional)
                   </label>
                   <input
@@ -683,14 +683,14 @@ export default function AdminAccessPage() {
                         <div className="flex flex-col gap-2">
                           <label
                             htmlFor="photo-upload"
-                            className="cursor-pointer border border-white/15 hover:border-white/40 text-white/50 hover:text-white text-[8px] uppercase tracking-[0.2em] font-bold px-3 py-2 transition-colors text-center"
+                            className="cursor-pointer border border-white/15 hover:border-white/40 text-white/75 hover:text-white text-[8px] uppercase tracking-[0.2em] font-bold px-3 py-2 transition-colors text-center"
                           >
                             Replace Photo
                           </label>
                           <button
                             type="button"
                             onClick={() => { setSinglePhoto(""); if (photoInputRef.current) photoInputRef.current.value = ""; }}
-                            className="border border-[#c72d28]/30 hover:border-[#c72d28] text-[#c72d28]/60 hover:text-[#c72d28] text-[8px] uppercase tracking-[0.2em] font-bold px-3 py-2 transition-colors"
+                            className="border border-[#c72d28]/30 hover:border-[#c72d28] text-[#c72d28]/90 hover:text-[#c72d28] text-[8px] uppercase tracking-[0.2em] font-bold px-3 py-2 transition-colors"
                           >
                             Remove
                           </button>
@@ -699,7 +699,7 @@ export default function AdminAccessPage() {
                     ) : (
                       <label
                         htmlFor="photo-upload"
-                        className="cursor-pointer flex items-center gap-2 border border-white/15 hover:border-[#c9962a]/50 text-white/40 hover:text-[#c9962a] text-[8px] uppercase tracking-[0.2em] font-bold px-4 py-3 transition-colors w-full justify-center"
+                        className="cursor-pointer flex items-center gap-2 border border-white/15 hover:border-[#c9962a]/50 text-white/70 hover:text-[#c9962a] text-[8px] uppercase tracking-[0.2em] font-bold px-4 py-3 transition-colors w-full justify-center"
                       >
                         <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -715,7 +715,7 @@ export default function AdminAccessPage() {
                   <button
                     onClick={handleSaveOnly}
                     disabled={isBusy}
-                    className="flex items-center gap-1.5 border border-white/20 hover:border-white/40 text-white/60 hover:text-white text-[8px] uppercase tracking-[0.2em] font-bold px-4 py-2.5 transition-colors disabled:opacity-40"
+                    className="flex items-center gap-1.5 border border-white/20 hover:border-white/40 text-white/80 hover:text-white text-[8px] uppercase tracking-[0.2em] font-bold px-4 py-2.5 transition-colors disabled:opacity-40"
                   >
                     {isBusy ? <Loader2 className="w-3 h-3 animate-spin" /> : null}
                     Save Only
@@ -742,7 +742,7 @@ export default function AdminAccessPage() {
 
               {/* ── Live preview (right) — FIX 5: natural 323×204 size, centered, mobile scale ── */}
               <div className="lg:col-span-7 lg:sticky lg:top-8">
-                <p className="text-white/20 text-[9px] uppercase tracking-[0.25em] mb-5">
+                <p className="text-white/60 text-[9px] uppercase tracking-[0.25em] mb-5">
                   Live Pass Preview · Updates as you type
                 </p>
                 <div style={{ display: "flex", justifyContent: "center", overflow: "hidden" }}>
@@ -758,13 +758,13 @@ export default function AdminAccessPage() {
 
       {isLoading ? (
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-5 h-5 text-white/30 animate-spin" />
+          <Loader2 className="w-5 h-5 text-white/65 animate-spin" />
         </div>
       ) : (
         <>
           {/* ── Edition picker ── */}
           <div className="flex items-center gap-3 flex-wrap mb-8">
-            <span className="text-[9px] text-white/30 uppercase tracking-[0.3em]">Showing</span>
+            <span className="text-[9px] text-white/65 uppercase tracking-[0.3em]">Showing</span>
             <select
               value={edition}
               onChange={(e) => { setEdition(e.target.value); setKindFilter("all"); }}
@@ -779,7 +779,7 @@ export default function AdminAccessPage() {
               ))}
             </select>
             {edition === "current" && !currentEvent && (
-              <span className="text-white/25 text-[10px]">
+              <span className="text-white/65 text-[10px]">
                 Nothing upcoming — stats reset until the next edition is added. Pick "All time" or a past edition to look back.
               </span>
             )}
@@ -789,15 +789,15 @@ export default function AdminAccessPage() {
           {selectedEventId && (
             <div className="mb-10">
               <div className="flex items-center justify-between gap-4 flex-wrap mb-4">
-                <p className="text-[9px] text-white/25 uppercase tracking-[0.3em]">
+                <p className="text-[9px] text-white/65 uppercase tracking-[0.3em]">
                   Tables · {selectedEdition?.name ?? "Edition"}
                 </p>
-                <p className="text-[9px] text-white/25 uppercase tracking-[0.2em]">
+                <p className="text-[9px] text-white/65 uppercase tracking-[0.2em]">
                   Confirmed table revenue (shown filter): <span className="text-[#c9962a]">MUR {confirmedTableRevenue.toLocaleString()}</span>
                 </p>
               </div>
               {editionTicketTypes.length === 0 ? (
-                <p className="text-white/20 text-xs">No table options for this edition — set them up under ACCESS Events → Tables.</p>
+                <p className="text-white/60 text-xs">No table options for this edition — set them up under ACCESS Events → Tables.</p>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {[ACCESS_SOLO_AREA, ...ACCESS_AREAS].map((area) => {
@@ -817,8 +817,8 @@ export default function AdminAccessPage() {
                             return (
                               <div key={t.id}>
                                 <div className="flex items-center justify-between text-[10px] mb-1">
-                                  <span className="text-white/70">{t.label}</span>
-                                  <span className={t.available <= 0 ? "text-[#c72d28] font-bold" : "text-white/30"}>
+                                  <span className="text-white/85">{t.label}</span>
+                                  <span className={t.available <= 0 ? "text-[#c72d28] font-bold" : "text-white/65"}>
                                     {t.available <= 0 ? "Full" : `${t.available} left`}
                                   </span>
                                 </div>
@@ -828,7 +828,7 @@ export default function AdminAccessPage() {
                                     style={{ width: `${Math.min(100, pct)}%` }}
                                   />
                                 </div>
-                                <p className="text-[9px] text-white/25">
+                                <p className="text-[9px] text-white/65">
                                   <span className="text-green-400">{t.confirmed} confirmed</span> · <span className="text-yellow-400">{t.pending} pending</span> · {t.capacity} total
                                   {t.manualUsed !== null && <span className="text-[#c9962a]"> · override {t.manualUsed}</span>}
                                   {" · "}MUR {t.price.toLocaleString()}{t.pricingMode === "per_person" ? "/person" : ""}
@@ -864,7 +864,7 @@ export default function AdminAccessPage() {
                     {isEditing ? (
                       <div className="flex flex-col gap-1.5 text-[#c9962a] text-[11px]">
                         <div className="flex items-center gap-1">
-                          <span className="text-white/30 text-[9px] uppercase tracking-[0.15em] w-14 shrink-0">Total</span>
+                          <span className="text-white/65 text-[9px] uppercase tracking-[0.15em] w-14 shrink-0">Total</span>
                           MUR
                           <input
                             type="number"
@@ -874,7 +874,7 @@ export default function AdminAccessPage() {
                           />
                         </div>
                         <div className="flex items-center gap-1">
-                          <span className="text-white/30 text-[9px] uppercase tracking-[0.15em] w-14 shrink-0">Per person</span>
+                          <span className="text-white/65 text-[9px] uppercase tracking-[0.15em] w-14 shrink-0">Per person</span>
                           MUR
                           <input
                             type="number"
@@ -886,7 +886,7 @@ export default function AdminAccessPage() {
                       </div>
                     ) : (
                       <p className="text-[#c9962a] text-[9px] uppercase tracking-[0.3em]">
-                        MUR {config.price.toLocaleString()} <span className="text-white/20 normal-case">&middot; MUR {config.pricePerPerson}/person</span>
+                        MUR {config.price.toLocaleString()} <span className="text-white/60 normal-case">&middot; MUR {config.pricePerPerson}/person</span>
                       </p>
                     )}
                     {isEditing ? (
@@ -909,7 +909,7 @@ export default function AdminAccessPage() {
                     ) : (
                       <button
                         onClick={() => startEditing(config)}
-                        className="text-white/20 hover:text-white/60"
+                        className="text-white/60 hover:text-white/80"
                         title="Edit pricing & capacity"
                       >
                         <Pencil className="w-3.5 h-3.5" />
@@ -931,14 +931,14 @@ export default function AdminAccessPage() {
                   <div className="space-y-1">
                     <div className="flex items-center justify-between">
                       <span className="text-green-400 text-[9px] uppercase tracking-[0.2em]">{confirmed} confirmed</span>
-                      <span className={`text-[9px] uppercase tracking-[0.2em] font-bold ${remaining <= 0 ? "text-[#c72d28]" : "text-white/30"}`}>
+                      <span className={`text-[9px] uppercase tracking-[0.2em] font-bold ${remaining <= 0 ? "text-[#c72d28]" : "text-white/65"}`}>
                         {remaining <= 0 ? "Full" : `${remaining} left`}
                       </span>
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-yellow-400 text-[9px] uppercase tracking-[0.2em]">{pendingCount} pending</span>
                       {isEditing ? (
-                        <div className="flex items-center gap-1 text-white/40 text-[9px]">
+                        <div className="flex items-center gap-1 text-white/70 text-[9px]">
                           capacity
                           <input
                             type="number"
@@ -948,12 +948,12 @@ export default function AdminAccessPage() {
                           />
                         </div>
                       ) : (
-                        <span className="text-white/20 text-[9px] uppercase tracking-[0.2em]">{config.capacity} total</span>
+                        <span className="text-white/60 text-[9px] uppercase tracking-[0.2em]">{config.capacity} total</span>
                       )}
                     </div>
                     {isEditing ? (
                       <div className="flex items-center justify-between pt-1">
-                        <span className="text-[#c9962a]/70 text-[9px] uppercase tracking-[0.2em]">Manual used override</span>
+                        <span className="text-[#c9962a]/90 text-[9px] uppercase tracking-[0.2em]">Manual used override</span>
                         <input
                           type="number"
                           placeholder="auto"
@@ -969,7 +969,7 @@ export default function AdminAccessPage() {
                           onClick={() => updateInventoryMutation.mutate({
                             tableType: key, price: config.price, pricePerPerson: config.pricePerPerson, capacity: config.capacity, manualUsed: null,
                           })}
-                          className="text-white/30 hover:text-white text-[9px] uppercase tracking-[0.15em] underline"
+                          className="text-white/65 hover:text-white text-[9px] uppercase tracking-[0.15em] underline"
                         >
                           Clear
                         </button>
@@ -1000,7 +1000,7 @@ export default function AdminAccessPage() {
                 <p className={`font-black leading-none mb-1 ${s.color}`} style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: "36px" }}>
                   {s.value}
                 </p>
-                <p className="text-white/25 text-[9px] uppercase tracking-[0.2em]">{s.label}</p>
+                <p className="text-white/65 text-[9px] uppercase tracking-[0.2em]">{s.label}</p>
               </button>
             ))}
           </div>
@@ -1021,10 +1021,10 @@ export default function AdminAccessPage() {
                     type="button"
                     onClick={() => setKindFilter(o.key)}
                     className={`px-4 py-2 text-[9px] uppercase tracking-[0.2em] font-bold transition-colors border-r border-white/15 last:border-r-0 ${
-                      active ? "bg-[#c9962a] text-black" : "text-white/40 hover:text-white"
+                      active ? "bg-[#c9962a] text-black" : "text-white/70 hover:text-white"
                     }`}
                   >
-                    {o.label} <span className={active ? "text-black/60" : "text-white/25"}>{count}</span>
+                    {o.label} <span className={active ? "text-black/60" : "text-white/65"}>{count}</span>
                   </button>
                 );
               })}
@@ -1041,11 +1041,11 @@ export default function AdminAccessPage() {
                       type="button"
                       onClick={() => setKindFilter(active ? `area:${activeArea}` : key)}
                       className={`border px-3 py-1.5 text-[9px] uppercase tracking-[0.15em] transition-colors ${
-                        active ? "border-[#c9962a] text-[#c9962a]" : "border-white/15 text-white/40 hover:text-white"
+                        active ? "border-[#c9962a] text-[#c9962a]" : "border-white/15 text-white/70 hover:text-white"
                       }`}
                     >
                       {t.label}
-                      {edition === "all" && editionById[t.eventId] ? ` · ${editionById[t.eventId].date}` : ""} <span className="text-white/25">{count}</span>
+                      {edition === "all" && editionById[t.eventId] ? ` · ${editionById[t.eventId].date}` : ""} <span className="text-white/65">{count}</span>
                     </button>
                   );
                 })}
@@ -1056,7 +1056,7 @@ export default function AdminAccessPage() {
           {/* ── Reservations list ── */}
           <div className="border-t border-white/10 pt-8">
             <div className="flex items-center justify-between mb-6 gap-4 flex-wrap">
-              <p className="text-[9px] text-white/25 uppercase tracking-[0.3em]">
+              <p className="text-[9px] text-white/65 uppercase tracking-[0.3em]">
                 {reservationSearch.trim() || statusFilter !== "all"
                   ? `${visibleReservations.length} Reservation${visibleReservations.length !== 1 ? "s" : ""}`
                   : "All Reservations"}
@@ -1069,7 +1069,7 @@ export default function AdminAccessPage() {
                     }
                   }}
                   disabled={clearReservationsMutation.isPending}
-                  className="flex items-center gap-1.5 border border-white/15 text-white/40 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors disabled:opacity-40"
+                  className="flex items-center gap-1.5 border border-white/15 text-white/70 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors disabled:opacity-40"
                 >
                   <Trash2 className="w-3 h-3" />
                   Clear All Reservations
@@ -1079,19 +1079,19 @@ export default function AdminAccessPage() {
 
             {reservations.length > 0 && (
               <div className="relative max-w-sm mb-6">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/30" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/65" />
                 <input
                   type="text"
                   value={reservationSearch}
                   onChange={(e) => setReservationSearch(e.target.value)}
                   placeholder="Search by guest name, phone, pass ID, table..."
-                  className="w-full bg-[#0a0a0a] border border-white/15 text-white placeholder:text-white/20 text-sm pl-9 pr-3 py-2.5 focus:outline-none focus:border-white/40 transition-colors"
+                  className="w-full bg-[#0a0a0a] border border-white/15 text-white placeholder:text-white/45 text-sm pl-9 pr-3 py-2.5 focus:outline-none focus:border-white/40 transition-colors"
                 />
               </div>
             )}
 
             {visibleReservations.length === 0 ? (
-              <p className="text-white/20 text-sm">
+              <p className="text-white/60 text-sm">
                 {reservationSearch.trim() ? "No matching reservations." : `No reservations${statusFilter !== "all" ? " in this category" : ""} yet.`}
               </p>
             ) : (
@@ -1129,7 +1129,7 @@ export default function AdminAccessPage() {
                             "text-[8px] uppercase tracking-[0.2em] font-bold px-2 py-0.5",
                             isPending  ? "bg-yellow-400/15 text-yellow-400"
                             : isApproved ? "bg-green-400/15 text-green-400"
-                            : "bg-white/5 text-white/30",
+                            : "bg-white/5 text-white/65",
                           ].join(" ")}>
                             {isPending ? "Pending Payment" : isApproved ? "Approved" : "Rejected"}
                           </span>
@@ -1139,14 +1139,14 @@ export default function AdminAccessPage() {
                             </span>
                           )}
                           {edition === "all" && (
-                            <span className="text-[8px] uppercase tracking-[0.2em] px-2 py-0.5 border border-white/10 text-white/30">
+                            <span className="text-[8px] uppercase tracking-[0.2em] px-2 py-0.5 border border-white/10 text-white/65">
                               {r.eventId && editionById[r.eventId] ? `${editionById[r.eventId].name} · ${editionById[r.eventId].date}` : "No edition"}
                             </span>
                           )}
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
-                          <Clock className="w-2.5 h-2.5 text-white/20" />
-                          <span className="text-white/25 text-[9px] uppercase tracking-[0.15em]">{fmtDate(r.createdAt)}</span>
+                          <Clock className="w-2.5 h-2.5 text-white/60" />
+                          <span className="text-white/65 text-[9px] uppercase tracking-[0.15em]">{fmtDate(r.createdAt)}</span>
                           <button
                             onClick={() => {
                               if (window.confirm(`Delete this pass? This cannot be undone.`)) {
@@ -1154,7 +1154,7 @@ export default function AdminAccessPage() {
                               }
                             }}
                             disabled={deleteMutation.isPending}
-                            className="ml-1 flex items-center gap-1 border border-[#c72d28]/30 hover:border-[#c72d28] text-[#c72d28]/40 hover:text-[#c72d28] text-[8px] uppercase tracking-[0.15em] font-bold px-2 py-1 transition-colors disabled:opacity-30"
+                            className="ml-1 flex items-center gap-1 border border-[#c72d28]/30 hover:border-[#c72d28] text-[#c72d28]/80 hover:text-[#c72d28] text-[8px] uppercase tracking-[0.15em] font-bold px-2 py-1 transition-colors disabled:opacity-30"
                             title="Delete this pass"
                           >
                             <Trash2 className="w-2.5 h-2.5" />
@@ -1169,7 +1169,7 @@ export default function AdminAccessPage() {
                           <div key={i} className="flex items-center justify-between gap-4 flex-wrap">
                             {/* Guest info */}
                             <div className="flex items-center gap-3 min-w-0 text-[10px] font-mono">
-                              <span className="text-white/20">{i + 1}.</span>
+                              <span className="text-white/60">{i + 1}.</span>
                               {nameEdit?.id === r.id ? (
                                 <input
                                   type="text"
@@ -1180,14 +1180,14 @@ export default function AdminAccessPage() {
                                   className="w-48 bg-black border border-white/20 text-white text-xs px-2 py-1.5 focus:outline-none focus:border-[#c9962a]"
                                 />
                               ) : (
-                                <span className="text-white/70">{g.name || "—"}</span>
+                                <span className="text-white/85">{g.name || "—"}</span>
                               )}
-                              {g.phone && <span className="text-white/25">{g.phone}</span>}
+                              {g.phone && <span className="text-white/65">{g.phone}</span>}
                               {guests.length > 1 && bookerOf(guests) === g && (
-                                <span className="text-[8px] uppercase tracking-[0.2em] font-bold px-1.5 py-0.5 bg-white/10 text-white/50">Booker</span>
+                                <span className="text-[8px] uppercase tracking-[0.2em] font-bold px-1.5 py-0.5 bg-white/10 text-white/75">Booker</span>
                               )}
                               {isApproved && g.passId && (
-                                <span className="text-[#c9962a]/80 tracking-wider">{g.passId}</span>
+                                <span className="text-[#c9962a]/95 tracking-wider">{g.passId}</span>
                               )}
                             </div>
 
@@ -1196,7 +1196,7 @@ export default function AdminAccessPage() {
                               <div className="flex items-center gap-1.5 shrink-0">
                                 <button
                                   onClick={() => downloadGuestPass(g, r)}
-                                  className="flex items-center gap-1 border border-white/15 hover:border-[#c9962a]/50 text-white/40 hover:text-[#c9962a] text-[8px] uppercase tracking-[0.15em] font-bold px-2.5 py-1.5 transition-colors"
+                                  className="flex items-center gap-1 border border-white/15 hover:border-[#c9962a]/50 text-white/70 hover:text-[#c9962a] text-[8px] uppercase tracking-[0.15em] font-bold px-2.5 py-1.5 transition-colors"
                                   title={`Download pass for ${g.name}`}
                                 >
                                   <Download className="w-2.5 h-2.5" />
@@ -1205,7 +1205,7 @@ export default function AdminAccessPage() {
                                 <button
                                   onClick={() => sendGuestPass(g, r)}
                                   disabled={sendingId !== null}
-                                  className="flex items-center gap-1 border border-[#c9962a]/30 hover:border-[#c9962a] text-[#c9962a]/60 hover:text-[#c9962a] text-[8px] uppercase tracking-[0.15em] font-bold px-2.5 py-1.5 transition-colors disabled:opacity-40"
+                                  className="flex items-center gap-1 border border-[#c9962a]/30 hover:border-[#c9962a] text-[#c9962a]/90 hover:text-[#c9962a] text-[8px] uppercase tracking-[0.15em] font-bold px-2.5 py-1.5 transition-colors disabled:opacity-40"
                                   title={`Send ${g.name}'s pass to the booker via WhatsApp`}
                                 >
                                   {sendingId === `${r.id}:${g.passId}` ? <Loader2 className="w-2.5 h-2.5 animate-spin" /> : <MessageSquare className="w-2.5 h-2.5" />}
@@ -1230,14 +1230,14 @@ export default function AdminAccessPage() {
                                 <Save className="w-3 h-3" />
                                 Save names
                               </button>
-                              <button onClick={() => setNameEdit(null)} className="text-white/40 hover:text-white text-[8px] uppercase tracking-[0.2em]">
+                              <button onClick={() => setNameEdit(null)} className="text-white/70 hover:text-white text-[8px] uppercase tracking-[0.2em]">
                                 Cancel
                               </button>
                             </>
                           ) : (
                             <button
                               onClick={() => setNameEdit({ id: r.id, names: guests.map((g) => g.name) })}
-                              className="flex items-center gap-1.5 text-white/40 hover:text-white text-[8px] uppercase tracking-[0.2em] font-bold"
+                              className="flex items-center gap-1.5 text-white/70 hover:text-white text-[8px] uppercase tracking-[0.2em] font-bold"
                             >
                               <Pencil className="w-3 h-3" />
                               {guests.length > 1 ? "Edit names" : "Edit name"}
@@ -1275,7 +1275,7 @@ export default function AdminAccessPage() {
                             {sendingId === `${r.id}:all` ? <Loader2 className="w-3 h-3 animate-spin" /> : <MessageSquare className="w-3 h-3" />}
                             Send all {guests.length} passes to booker
                           </button>
-                          <span className="text-white/25 text-[9px]">
+                          <span className="text-white/65 text-[9px]">
                             {bookerOf(guests)?.phone?.trim() ? `${bookerOf(guests)!.name} · ${bookerOf(guests)!.phone}` : "No number on this booking — pick the chat in WhatsApp"}
                           </span>
                         </div>
@@ -1313,7 +1313,7 @@ export default function AdminAccessPage() {
                               Message
                             </a>
                           ) : (
-                            <span className="text-white/25 text-[9px]">No number — can't message</span>
+                            <span className="text-white/65 text-[9px]">No number — can't message</span>
                           )}
                         </div>
                       )}

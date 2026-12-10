@@ -13,6 +13,7 @@ import { db, pool } from "./db";
 import { storage } from "./storage";
 import { ObjectStorageService } from "./objectStorage";
 import { processVideo, UnreadableVideo } from "./camVideo";
+import { filterPhoto } from "./camFilter";
 import { camMedia, camSettings, type CamMedia, type CamSettings } from "@shared/schema";
 import { CAM_RATIOS, CAM_MAX_BYTES, CAM_MAX_VIDEO_BYTES, CAM_MAX_PER_DEVICE, type CamRatio } from "@shared/cam";
 
@@ -127,7 +128,7 @@ const inProgress = new Map<string, Promise<void>>();
 
 class BadUpload extends Error {}
 
-async function processPhoto(input: Buffer, settings: CamSettings, ratio: CamRatio) {
+async function processPhoto(input: Buffer, settings: CamSettings, ratio: CamRatio, filtered: boolean) {
   const meta = await sharp(input).metadata().catch(() => null);
   if (!meta || !["jpeg", "png", "webp"].includes(meta.format ?? "")) {
     throw new BadUpload("That file isn't a photo we can read");
@@ -141,8 +142,9 @@ async function processPhoto(input: Buffer, settings: CamSettings, ratio: CamRati
 
   const { width, height } = CAM_RATIOS[ratio];
   const frame = await sharp(await frameFor(settings, ratio)).resize(width, height, { fit: "fill" }).png().toBuffer();
-  const display = await sharp(original.data)
-    .resize(width, height, { fit: "cover" })
+  // The film look goes on the shared copy only; the original stays as shot
+  const cropped = await sharp(original.data).resize(width, height, { fit: "cover" }).png().toBuffer();
+  const display = await sharp(filtered ? await filterPhoto(cropped) : cropped)
     .composite([{ input: frame }])
     .jpeg({ quality: 90 })
     .toBuffer();
@@ -195,6 +197,15 @@ export async function registerCamRoutes(app: Express, requireAuth: RequestHandle
 
   // ─── Public ───────────────────────────────────────────────────────────────
 
+  // Where the menu link goes: the upcoming edition's camera, else any that exists.
+  // Never includes the key — that is only in the venue QR code.
+  app.get("/api/cam-current", handle(async (_req, res) => {
+    const all = await db.select().from(camSettings);
+    const upcoming = await storage.getUpcomingAccessEvent();
+    const current = all.find((s) => s.eventId === upcoming?.id) ?? all.find((s) => s.enabled) ?? all[0];
+    res.json({ slug: current?.slug ?? null, open: current ? isOpen(current) : false });
+  }));
+
   // Editions with something in their gallery, newest first
   app.get("/api/cam-galleries", handle(async (_req, res) => {
     const rows = await db
@@ -238,7 +249,8 @@ export async function registerCamRoutes(app: Express, requireAuth: RequestHandle
   app.get("/api/cam/:slug/media", handle(async (req, res) => {
     const settings = await settingsBySlug(req.params.slug);
     if (!settings) return res.status(404).json({ error: "Not found" });
-    const limit = Math.min(100, Math.max(1, parseInt(String(req.query.limit), 10) || 30));
+    // The wall and gallery shuffle and filter, so they ask for everything at once
+    const limit = req.query.all ? 1000 : Math.min(100, Math.max(1, parseInt(String(req.query.limit), 10) || 30));
     const cursor = req.query.cursor ? new Date(String(req.query.cursor)) : null;
     const approved = and(eq(camMedia.eventId, settings.eventId), eq(camMedia.status, "approved"));
     const rows = await db
@@ -327,6 +339,7 @@ export async function registerCamRoutes(app: Express, requireAuth: RequestHandle
     const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) || null : null);
 
     const video = req.body.kind === "video";
+    const filtered = req.body.filter !== false; // on unless the guest turned it off
     const incoming = objects.privateFile(`cam-incoming/${uploadId}`);
     const status = (video ? settings.autoApproveVideos : settings.autoApprovePhotos) ? "approved" : "pending";
     const { deviceId, ip } = guest;
@@ -354,6 +367,7 @@ export async function registerCamRoutes(app: Express, requireAuth: RequestHandle
             frame: await frameFor(settings, ratio),
             ratio,
             mirrored: req.body.mirrored === true,
+            filtered,
           }).catch((e) => {
             throw e instanceof UnreadableVideo ? new BadUpload(e.message) : e;
           });
@@ -369,7 +383,7 @@ export async function registerCamRoutes(app: Express, requireAuth: RequestHandle
       } else {
         files = await photoSlot(async () => {
           const [input] = await incoming.download();
-          const photo = await processPhoto(input, settings, ratio);
+          const photo = await processPhoto(input, settings, ratio, filtered);
           const originalPath = `cam-originals/${base}.jpg`;
           const displayPath = `cam/${base}.jpg`;
           await Promise.all([

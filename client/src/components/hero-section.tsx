@@ -161,7 +161,7 @@ export default function HeroSection() {
         <>
           <button
             onClick={prevSlide}
-            className="absolute left-6 top-1/2 -translate-y-1/2 z-20 p-3 border border-white/20 text-white/60 hover:text-white hover:border-white/60 transition-all"
+            className="absolute left-6 top-1/2 -translate-y-1/2 z-20 p-3 border border-white/20 text-white/80 hover:text-white hover:border-white/60 transition-all"
             data-testid="prev-slide-button"
             aria-label="Previous slide"
           >
@@ -169,7 +169,7 @@ export default function HeroSection() {
           </button>
           <button
             onClick={nextSlide}
-            className="absolute right-6 top-1/2 -translate-y-1/2 z-20 p-3 border border-white/20 text-white/60 hover:text-white hover:border-white/60 transition-all"
+            className="absolute right-6 top-1/2 -translate-y-1/2 z-20 p-3 border border-white/20 text-white/80 hover:text-white hover:border-white/60 transition-all"
             data-testid="next-slide-button"
             aria-label="Next slide"
           >
@@ -196,7 +196,7 @@ export default function HeroSection() {
             >
               {activeSlide.upNext.name}
             </h1>
-            <p className="text-sm sm:text-base text-white/50 font-light tracking-[0.2em] uppercase mb-6">
+            <p className="text-sm sm:text-base text-white/75 font-light tracking-[0.2em] uppercase mb-6">
               {[activeSlide.upNext.date, activeSlide.upNext.venue].filter(Boolean).join(" · ")}
             </p>
             <Link
@@ -219,7 +219,7 @@ export default function HeroSection() {
             </h1>
 
             <p
-              className="text-sm sm:text-base text-white/50 font-light tracking-[0.3em] uppercase mb-8 max-w-sm"
+              className="text-sm sm:text-base text-white/75 font-light tracking-[0.3em] uppercase mb-8 max-w-sm"
               data-testid="brand-tagline"
             >
               The Rave That Keeps The City Awake
@@ -230,14 +230,14 @@ export default function HeroSection() {
         <div className="flex items-center gap-6 flex-wrap">
           <div className="inline-flex items-center gap-2">
             <span className="w-1.5 h-1.5 bg-[#c72d28] rounded-full animate-pulse" />
-            <span className="text-white/40 text-xs tracking-[0.2em] uppercase">Mauritius</span>
+            <span className="text-white/70 text-xs tracking-[0.2em] uppercase">Mauritius</span>
           </div>
 
           <a
             href="https://www.tiktok.com/@afterdarksocials.mu"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 border border-white/20 text-white/50 hover:text-white hover:border-white/40 text-[10px] uppercase tracking-[0.2em] font-bold px-5 py-2.5 transition-colors"
+            className="inline-flex items-center gap-3 border border-white/20 text-white/75 hover:text-white hover:border-white/40 text-[10px] uppercase tracking-[0.2em] font-bold px-5 py-2.5 transition-colors"
             data-testid="hero-tiktok-link"
           >
             <SiTiktok className="w-3 h-3" />
@@ -266,7 +266,7 @@ export default function HeroSection() {
       {/* Scroll cue */}
       <button
         onClick={scrollToAbout}
-        className="absolute bottom-8 right-8 z-10 flex flex-col items-center gap-2 text-white/30 hover:text-white/70 transition-colors"
+        className="absolute bottom-8 right-8 z-10 flex flex-col items-center gap-2 text-white/65 hover:text-white/85 transition-colors"
         data-testid="scroll-indicator"
       >
         <span className="text-[10px] tracking-[0.3em] uppercase rotate-90 mb-2">Scroll</span>

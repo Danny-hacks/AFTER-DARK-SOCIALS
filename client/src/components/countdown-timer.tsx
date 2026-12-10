@@ -57,7 +57,7 @@ export function CountdownTimer({ targetDate, accent }: { targetDate: Date; accen
               {String(value).padStart(2, "0")}
             </span>
           </div>
-          <span className={`text-[9px] uppercase tracking-[0.25em] mt-2 ${gold ? "text-[#c9962a]/50" : "text-white/30"}`}>{label}</span>
+          <span className={`text-[9px] uppercase tracking-[0.25em] mt-2 ${gold ? "text-[#c9962a]/85" : "text-white/65"}`}>{label}</span>
         </div>
       ))}
     </div>

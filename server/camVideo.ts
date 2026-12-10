@@ -6,6 +6,7 @@ import path from "path";
 import ffmpegPath from "ffmpeg-static";
 import sharp from "sharp";
 import { CAM_MAX_VIDEO_SECONDS, type CamRatio } from "@shared/cam";
+import { colourCast, filterCube, vignetteLayer } from "./camFilter";
 
 // 720 wide keeps a 30 s clip quick to process and light to watch on phones
 const OUTPUT = { "9x16": { width: 720, height: 1280 }, "3x4": { width: 720, height: 960 } };
@@ -16,9 +17,9 @@ const CONTAINERS: Record<string, { ext: string; type: string }> = {
   "video/webm": { ext: "webm", type: "video/webm" },
 };
 
-function ffmpeg(args: string[]): Promise<string> {
+function ffmpeg(args: string[], cwd?: string): Promise<string> {
   return new Promise((resolve, reject) => {
-    const child = spawn(ffmpegPath as unknown as string, ["-hide_banner", "-nostdin", "-y", ...args]);
+    const child = spawn(ffmpegPath as unknown as string, ["-hide_banner", "-nostdin", "-y", ...args], { cwd });
     let log = "";
     child.stderr.on("data", (chunk) => (log = (log + chunk).slice(-20_000)));
     const timer = setTimeout(() => child.kill("SIGKILL"), 4 * 60 * 1000);
@@ -42,6 +43,7 @@ export async function processVideo(opts: {
   frame: Buffer;
   ratio: CamRatio;
   mirrored: boolean;
+  filtered: boolean;
 }) {
   const container = CONTAINERS[opts.contentType.split(";")[0].trim()] ?? CONTAINERS["video/mp4"];
   const dir = await mkdtemp(path.join(tmpdir(), "cam-"));
@@ -51,12 +53,29 @@ export async function processVideo(opts: {
 
     const { width, height } = OUTPUT[opts.ratio];
     const framePath = path.join(dir, "frame.png");
-    await writeFile(framePath, await sharp(opts.frame).resize(width, height, { fit: "fill" }).png().toBuffer());
+    const frame = await sharp(opts.frame).resize(width, height, { fit: "fill" }).png().toBuffer();
+    // The film look: a colour table and grain on the footage, darkened corners under the frame
+    let look = "";
+    if (opts.filtered) {
+      const sample = path.join(dir, "sample.png");
+      await ffmpeg(["-i", input, "-frames:v", "1", "-vf", "scale=320:-2", sample]).catch(() => {
+        throw new UnreadableVideo("We couldn't read that video");
+      });
+      const pixels = await sharp(sample).removeAlpha().raw().toBuffer();
+      await writeFile(path.join(dir, "look.cube"), filterCube(colourCast(pixels)));
+      look = ",lut3d=file=look.cube,noise=alls=7:allf=t+u";
+    }
+    await writeFile(
+      framePath,
+      opts.filtered
+        ? await sharp(await vignetteLayer(width, height)).composite([{ input: frame }]).png().toBuffer()
+        : frame,
+    );
 
     const framed = path.join(dir, "framed.mp4");
     const filter =
       `[0:v]${opts.mirrored ? "hflip," : ""}scale=${width}:${height}:force_original_aspect_ratio=increase,` +
-      `crop=${width}:${height},setsar=1,fps=30[v];[v][1:v]overlay=0:0,format=yuv420p[out]`;
+      `crop=${width}:${height},setsar=1,fps=30${look}[v];[v][1:v]overlay=0:0,format=yuv420p[out]`;
     let log: string;
     try {
       log = await ffmpeg([
@@ -68,7 +87,7 @@ export async function processVideo(opts: {
         "-c:a", "aac", "-b:a", "128k",
         "-map_metadata", "-1", "-movflags", "+faststart",
         framed,
-      ]);
+      ], dir); // run inside the temp folder so the colour table needs no path
     } catch (e) {
       console.error("ACCESS CAM video conversion failed:", e);
       throw new UnreadableVideo("We couldn't read that video");

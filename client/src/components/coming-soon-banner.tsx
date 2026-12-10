@@ -47,7 +47,7 @@ function CountdownTimer({ targetDate }: { targetDate: Date }) {
           >
             {String(unit.value).padStart(2, '0')}
           </div>
-          <div className="text-[10px] text-white/30 uppercase tracking-[0.2em] mt-1">{unit.label}</div>
+          <div className="text-[10px] text-white/65 uppercase tracking-[0.2em] mt-1">{unit.label}</div>
         </div>
       ))}
     </div>
@@ -98,15 +98,15 @@ export default function ComingSoonBanner() {
               {/* Right side: details + countdown */}
               <div>
                 <div className="flex flex-wrap gap-6 mb-8">
-                  <div className="flex items-center gap-2 text-white/50" data-testid="coming-soon-date">
+                  <div className="flex items-center gap-2 text-white/75" data-testid="coming-soon-date">
                     <Calendar className="w-3.5 h-3.5 text-[#c72d28]" />
                     <span className="uppercase tracking-wider text-xs">18th April 2026</span>
                   </div>
-                  <div className="flex items-center gap-2 text-white/50" data-testid="coming-soon-time">
+                  <div className="flex items-center gap-2 text-white/75" data-testid="coming-soon-time">
                     <Clock className="w-3.5 h-3.5 text-[#c72d28]" />
                     <span className="uppercase tracking-wider text-xs">10PM — Until</span>
                   </div>
-                  <div className="flex items-center gap-2 text-white/50" data-testid="coming-soon-venue">
+                  <div className="flex items-center gap-2 text-white/75" data-testid="coming-soon-venue">
                     <MapPin className="w-3.5 h-3.5 text-[#c72d28]" />
                     <span className="uppercase tracking-wider text-xs">Shotz, Flic en Flac</span>
                   </div>
@@ -115,7 +115,7 @@ export default function ComingSoonBanner() {
                 <CountdownTimer targetDate={eventDate} />
 
                 <div className="mt-8">
-                  <p className="text-white/30 text-sm mb-6" data-testid="coming-soon-text">
+                  <p className="text-white/65 text-sm mb-6" data-testid="coming-soon-text">
                     The biggest night yet. Vol 3 is about one thing — full capacity. Every seat, every corner, every moment taken over.
                   </p>
                   <Link

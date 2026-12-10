@@ -28,6 +28,7 @@ import NotFound from "@/pages/not-found";
 import CamPage from "@/pages/cam";
 import CamWallPage from "@/pages/cam-wall";
 import CamGalleryPage from "@/pages/cam-gallery";
+import CamEntryPage from "@/pages/cam-entry";
 import AdminCamPage from "@/pages/admin-cam";
 
 function Router() {
@@ -44,6 +45,7 @@ function Router() {
       <Route path="/gallery" component={GalleryPage} />
       <Route path="/access" component={AccessPage} />
       {/* ACCESS CAM */}
+      <Route path="/cam" component={CamEntryPage} />
       <Route path="/cam/:slug" component={CamPage} />
       <Route path="/wall/:slug" component={CamWallPage} />
       <Route path="/gallery/:slug" component={CamGalleryPage} />

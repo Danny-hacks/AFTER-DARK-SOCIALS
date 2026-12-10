@@ -55,8 +55,8 @@ type EventFormData = z.infer<typeof eventSchema>;
 type TicketFormData = z.infer<typeof ticketSchema>;
 
 // ─── Shared style primitives ─────────────────────────────────────────────────
-const inputCls = "w-full bg-transparent border border-white/15 text-white placeholder:text-white/25 text-sm px-4 py-3 focus:outline-none focus:border-white/40 transition-colors rounded-none";
-const labelCls = "block text-[10px] text-white/40 uppercase tracking-[0.2em] mb-2";
+const inputCls = "w-full bg-transparent border border-white/15 text-white placeholder:text-white/45 text-sm px-4 py-3 focus:outline-none focus:border-white/40 transition-colors rounded-none";
+const labelCls = "block text-[10px] text-white/70 uppercase tracking-[0.2em] mb-2";
 
 function Btn({ children, onClick, disabled, variant = "primary", size = "md", className = "", type = "button", ...rest }: {
   children: React.ReactNode;
@@ -72,8 +72,8 @@ function Btn({ children, onClick, disabled, variant = "primary", size = "md", cl
   const sizes = { sm: "text-[10px] px-3 py-2", md: "text-xs px-5 py-3" };
   const variants = {
     primary: "bg-[#c72d28] text-white hover:bg-[#a82421]",
-    secondary: "border border-white/20 text-white/60 hover:border-white/50 hover:text-white",
-    ghost: "text-white/30 hover:text-white",
+    secondary: "border border-white/20 text-white/80 hover:border-white/50 hover:text-white",
+    ghost: "text-white/65 hover:text-white",
     danger: "border border-red-500/40 text-red-400 hover:bg-red-500/10",
     green: "bg-green-700 text-white hover:bg-green-600",
     whatsapp: "bg-[#25D366] text-white hover:bg-[#1da851]",
@@ -89,7 +89,7 @@ function StatBox({ label, value, accent = false }: { label: string; value: numbe
   return (
     <div className="border border-white/10 p-6 hover:border-white/20 transition-colors">
       <div className={`text-3xl font-black mb-1 ${accent ? 'text-[#c72d28]' : 'text-white'}`} style={{ fontFamily: "'Bebas Neue', Impact, sans-serif" }}>{value}</div>
-      <div className="text-[10px] text-white/30 uppercase tracking-[0.2em]">{label}</div>
+      <div className="text-[10px] text-white/65 uppercase tracking-[0.2em]">{label}</div>
     </div>
   );
 }
@@ -112,15 +112,15 @@ function StatusBadge({ status }: { status: string }) {
     verified: "border-green-500/40 text-green-400",
     rejected: "border-red-500/40 text-red-400",
     used: "border-green-500/40 text-green-400",
-    available: "border-white/20 text-white/40",
+    available: "border-white/20 text-white/70",
     sent: "border-green-500/40 text-green-400",
     "not sent": "border-orange-500/40 text-orange-400",
-    past: "border-white/20 text-white/30",
+    past: "border-white/20 text-white/65",
     upcoming: "border-[#c72d28]/40 text-[#c72d28]",
     video: "border-blue-500/40 text-blue-400",
     hidden: "border-yellow-500/40 text-yellow-400",
   };
-  const cls = map[status.toLowerCase()] ?? "border-white/20 text-white/40";
+  const cls = map[status.toLowerCase()] ?? "border-white/20 text-white/70";
   return <span className={`border text-[9px] uppercase tracking-[0.2em] px-2 py-0.5 font-bold ${cls}`}>{status}</span>;
 }
 
@@ -323,7 +323,7 @@ export default function AdminPanel() {
       <div className="min-h-screen bg-black flex items-center justify-center">
         <div className="text-center">
           <Loader2 className="h-8 w-8 animate-spin text-[#c72d28] mx-auto mb-4" />
-          <p className="text-white/30 text-xs uppercase tracking-[0.3em]">Loading...</p>
+          <p className="text-white/65 text-xs uppercase tracking-[0.3em]">Loading...</p>
         </div>
       </div>
     );
@@ -394,7 +394,7 @@ export default function AdminPanel() {
           <p className="text-[9px] text-[#c72d28] uppercase tracking-[0.3em] mb-1">Brand Manager</p>
           <h1 className="text-2xl font-black text-white" style={{ fontFamily: "'Bebas Neue', Impact, sans-serif" }}>AFTR</h1>
         </div>
-        <button className="md:hidden text-white/30 hover:text-white transition-colors" onClick={closeSidebar}>
+        <button className="md:hidden text-white/65 hover:text-white transition-colors" onClick={closeSidebar}>
           <X className="w-5 h-5" />
         </button>
       </div>
@@ -407,7 +407,7 @@ export default function AdminPanel() {
             className={`w-full flex items-center gap-3 px-6 py-3.5 text-xs uppercase tracking-[0.15em] font-bold transition-colors relative ${
               activeTab === item.key
                 ? 'text-white bg-white/5'
-                : 'text-white/30 hover:text-white/60 hover:bg-white/[0.02]'
+                : 'text-white/65 hover:text-white/80 hover:bg-white/[0.02]'
             }`}
             data-testid={`nav-${item.key}`}
           >
@@ -415,7 +415,7 @@ export default function AdminPanel() {
             {item.icon}
             {item.label}
             {item.badge !== null && item.badge !== undefined && (
-              <span className={`ml-auto text-[9px] px-2 py-0.5 font-bold border ${item.key === 'purchases' && pendingPurchases.length > 0 ? 'border-orange-500/50 text-orange-400' : 'border-white/15 text-white/30'}`}>
+              <span className={`ml-auto text-[9px] px-2 py-0.5 font-bold border ${item.key === 'purchases' && pendingPurchases.length > 0 ? 'border-orange-500/50 text-orange-400' : 'border-white/15 text-white/65'}`}>
                 {item.badge}
               </span>
             )}
@@ -426,7 +426,7 @@ export default function AdminPanel() {
       <div className="px-6 py-4 border-t border-white/10">
         <button
           onClick={() => logoutMutation.mutate()}
-          className="w-full flex items-center gap-3 text-white/30 hover:text-white text-xs uppercase tracking-[0.15em] transition-colors"
+          className="w-full flex items-center gap-3 text-white/65 hover:text-white text-xs uppercase tracking-[0.15em] transition-colors"
           data-testid="button-logout"
         >
           <LogOut className="w-4 h-4" />
@@ -450,10 +450,10 @@ export default function AdminPanel() {
 
       {/* Mobile top bar */}
       <div className="md:hidden fixed top-0 left-0 right-0 z-30 bg-black border-b border-white/10 flex items-center justify-between px-4 py-3">
-        <button onClick={() => setSidebarOpen(true)} className="text-white/50 hover:text-white transition-colors">
+        <button onClick={() => setSidebarOpen(true)} className="text-white/75 hover:text-white transition-colors">
           <Menu className="w-5 h-5" />
         </button>
-        <p className="text-[10px] text-white/40 uppercase tracking-[0.3em] font-bold">{navItems.find(n => n.key === activeTab)?.label}</p>
+        <p className="text-[10px] text-white/70 uppercase tracking-[0.3em] font-bold">{navItems.find(n => n.key === activeTab)?.label}</p>
         <div className="w-5" />
       </div>
 
@@ -474,7 +474,7 @@ export default function AdminPanel() {
 
             {/* Quick Actions */}
             <div className="border border-white/10 p-6 mb-8">
-              <p className="text-[10px] text-white/30 uppercase tracking-[0.2em] mb-5">Quick Actions</p>
+              <p className="text-[10px] text-white/65 uppercase tracking-[0.2em] mb-5">Quick Actions</p>
               <div className="flex flex-wrap gap-3">
                 <Btn onClick={() => { setActiveTab('events'); setShowCreateEvent(true); }} data-testid="quick-add-event">
                   <Plus className="w-3 h-3" /> Add Event
@@ -491,14 +491,14 @@ export default function AdminPanel() {
             {/* Recent Events */}
             <div className="border border-white/10">
               <div className="px-6 py-4 border-b border-white/10">
-                <p className="text-[10px] text-white/30 uppercase tracking-[0.2em]">Recent Events</p>
+                <p className="text-[10px] text-white/65 uppercase tracking-[0.2em]">Recent Events</p>
               </div>
               <div className="divide-y divide-white/5">
                 {eventsLoading ? (
-                  <div className="px-6 py-8 text-white/20 text-xs uppercase tracking-widest">Loading...</div>
+                  <div className="px-6 py-8 text-white/60 text-xs uppercase tracking-widest">Loading...</div>
                 ) : allEvents.length === 0 ? (
                   <div className="px-6 py-10 text-center">
-                    <p className="text-white/20 text-xs uppercase tracking-widest mb-4">No events yet</p>
+                    <p className="text-white/60 text-xs uppercase tracking-widest mb-4">No events yet</p>
                     <Btn onClick={() => { setActiveTab('events'); setShowCreateEvent(true); }}>
                       <Plus className="w-3 h-3" /> Create Event
                     </Btn>
@@ -507,7 +507,7 @@ export default function AdminPanel() {
                   <div key={event.id} className="flex items-center justify-between px-6 py-4 hover:bg-white/[0.02] transition-colors">
                     <div>
                       <p className="text-white text-sm font-medium">{event.name}</p>
-                      <p className="text-white/30 text-xs mt-0.5">{event.date}{event.time ? ` · ${event.time}` : ''}</p>
+                      <p className="text-white/65 text-xs mt-0.5">{event.date}{event.time ? ` · ${event.time}` : ''}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       {event.videoUrl && <StatusBadge status="video" />}
@@ -533,7 +533,7 @@ export default function AdminPanel() {
                 { key: 'vol3' as const, label: 'Vol. 3', count: vol2Tickets.length },
               ].map(f => (
                 <button key={f.key} onClick={() => setPurchasesSubTab(f.key)}
-                  className={`flex-1 px-3 md:px-5 py-2.5 text-[10px] uppercase tracking-[0.2em] font-bold border-r border-white/10 last:border-0 transition-colors whitespace-nowrap ${purchasesSubTab === f.key ? 'bg-[#c72d28] text-white' : 'text-white/40 hover:text-white hover:bg-white/5'}`}
+                  className={`flex-1 px-3 md:px-5 py-2.5 text-[10px] uppercase tracking-[0.2em] font-bold border-r border-white/10 last:border-0 transition-colors whitespace-nowrap ${purchasesSubTab === f.key ? 'bg-[#c72d28] text-white' : 'text-white/70 hover:text-white hover:bg-white/5'}`}
                   data-testid={`purchases-subtab-${f.key}`}
                 >
                   {f.label} <span className="ml-1 opacity-60">{f.count}</span>
@@ -553,7 +553,7 @@ export default function AdminPanel() {
 
                 <div className="flex flex-wrap gap-3">
                   <div className="flex-1 min-w-[200px] relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/20" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/60" />
                     <input placeholder="Search by name, email, or phone..." value={allPurchasesSearch} onChange={(e) => setAllPurchasesSearch(e.target.value)}
                       className={`${inputCls} pl-10`} data-testid="input-search-all-purchases" />
                   </div>
@@ -572,9 +572,9 @@ export default function AdminPanel() {
 
                 <div className="border border-white/10 divide-y divide-white/5">
                   {purchasesLoading ? (
-                    <div className="p-8 text-white/20 text-xs uppercase tracking-widest text-center">Loading...</div>
+                    <div className="p-8 text-white/60 text-xs uppercase tracking-widest text-center">Loading...</div>
                   ) : filteredAllPurchases.length === 0 ? (
-                    <div className="p-10 text-white/20 text-xs uppercase tracking-widest text-center">
+                    <div className="p-10 text-white/60 text-xs uppercase tracking-widest text-center">
                       {allPurchases.length === 0 ? "No purchases yet." : "No results found."}
                     </div>
                   ) : filteredAllPurchases.map((purchase) => (
@@ -588,20 +588,20 @@ export default function AdminPanel() {
                               <span className="text-[9px] uppercase tracking-[0.15em] px-2 py-0.5 font-bold" style={{ border: '1px solid #C9A84C', color: '#C9A84C' }}>★ Golden VIP</span>
                             )}
                           </div>
-                          <div className="flex items-center gap-4 text-white/30 text-xs">
+                          <div className="flex items-center gap-4 text-white/65 text-xs">
                             <span className="flex items-center gap-1"><Phone className="w-3 h-3" />{purchase.customerPhone}</span>
                             {purchase.customerEmail && <span className="flex items-center gap-1"><Mail className="w-3 h-3" />{purchase.customerEmail}</span>}
                           </div>
                         </div>
                         <div className="text-right shrink-0">
                           <div className="text-white font-bold">{purchase.price}</div>
-                          {(purchase.quantity ?? 1) > 1 && <div className="text-white/30 text-xs">{purchase.quantity} tickets</div>}
-                          <div className="text-white/20 text-xs mt-1">{purchase.createdAt ? new Date(purchase.createdAt).toLocaleDateString() : ''}</div>
+                          {(purchase.quantity ?? 1) > 1 && <div className="text-white/65 text-xs">{purchase.quantity} tickets</div>}
+                          <div className="text-white/60 text-xs mt-1">{purchase.createdAt ? new Date(purchase.createdAt).toLocaleDateString() : ''}</div>
                         </div>
                       </div>
                       <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="border border-white/10 text-white/30 text-[9px] uppercase tracking-[0.15em] px-2 py-1">{purchase.paymentMethod}</span>
+                          <span className="border border-white/10 text-white/65 text-[9px] uppercase tracking-[0.15em] px-2 py-1">{purchase.paymentMethod}</span>
                           <span className="flex items-center gap-1 text-[#25D366] text-[9px] uppercase tracking-[0.15em]"><SiWhatsapp className="w-3 h-3" />WhatsApp</span>
                         </div>
                         {purchase.status === 'pending' && (
@@ -627,7 +627,7 @@ export default function AdminPanel() {
               <div className="space-y-6">
                 <div className="flex flex-wrap gap-3">
                   <div className="flex-1 min-w-[200px] relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/20" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/60" />
                     <input placeholder="Search by name, phone, or reference..." value={readyToDeliverSearch} onChange={(e) => setReadyToDeliverSearch(e.target.value)}
                       className={`${inputCls} pl-10`} data-testid="input-search-ready-deliver" />
                   </div>
@@ -645,7 +645,7 @@ export default function AdminPanel() {
 
                 <div className="border border-white/10 divide-y divide-white/5">
                   {filteredReadyToDeliver.length === 0 ? (
-                    <div className="p-10 text-white/20 text-xs uppercase tracking-widest text-center">
+                    <div className="p-10 text-white/60 text-xs uppercase tracking-widest text-center">
                       {readyToDeliverTickets.length === 0 ? "No tickets ready. Verify purchases first." : "No results found."}
                     </div>
                   ) : filteredReadyToDeliver.map((ticket) => {
@@ -659,8 +659,8 @@ export default function AdminPanel() {
                             <span className="text-white font-semibold">{ticket.customerName}</span>
                             <StatusBadge status={isSent ? 'sent' : 'not sent'} />
                           </div>
-                          <div className="text-white/30 text-xs font-mono">{ticket.referenceCode}</div>
-                          <div className="text-white/20 text-xs mt-0.5">{ticket.customerPhone}</div>
+                          <div className="text-white/65 text-xs font-mono">{ticket.referenceCode}</div>
+                          <div className="text-white/60 text-xs mt-0.5">{ticket.customerPhone}</div>
                         </div>
                         <div className="flex items-center gap-2">
                           {isSent ? (
@@ -675,7 +675,7 @@ export default function AdminPanel() {
                           )}
                           <Dialog>
                             <DialogTrigger asChild>
-                              <button className="border border-white/15 text-white/40 hover:text-white p-2 transition-colors" data-testid={`view-ticket-${ticket.id}`}>
+                              <button className="border border-white/15 text-white/70 hover:text-white p-2 transition-colors" data-testid={`view-ticket-${ticket.id}`}>
                                 <Eye className="w-4 h-4" />
                               </button>
                             </DialogTrigger>
@@ -703,7 +703,7 @@ export default function AdminPanel() {
 
                 <div className="flex flex-wrap gap-3">
                   <div className="flex-1 min-w-[200px] relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/20" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/60" />
                     <input placeholder="Search by name, email, phone, or reference..." value={vol3SearchQuery} onChange={(e) => setVol3SearchQuery(e.target.value)}
                       className={`${inputCls} pl-10`} data-testid="input-search-vol3-tickets" />
                   </div>
@@ -721,9 +721,9 @@ export default function AdminPanel() {
 
                 <div className="border border-white/10 divide-y divide-white/5">
                   {ticketsLoading ? (
-                    <div className="p-8 text-white/20 text-xs uppercase tracking-widest text-center">Loading...</div>
+                    <div className="p-8 text-white/60 text-xs uppercase tracking-widest text-center">Loading...</div>
                   ) : filteredVol2Tickets.length === 0 ? (
-                    <div className="p-10 text-white/20 text-xs uppercase tracking-widest text-center">
+                    <div className="p-10 text-white/60 text-xs uppercase tracking-widest text-center">
                       {vol2Tickets.length === 0 ? "No Vol.3 tickets yet. Verify purchases to create tickets." : "No results found."}
                     </div>
                   ) : filteredVol2Tickets.map((ticket) => (
@@ -732,19 +732,19 @@ export default function AdminPanel() {
                         <div className={`w-2 h-2 ${ticket.isUsed ? 'bg-green-500' : 'bg-[#c72d28]'}`} />
                         <div>
                           <p className="text-white text-sm font-medium">{ticket.customerName}</p>
-                          <p className="text-white/30 text-xs font-mono">{ticket.referenceCode}</p>
-                          <div className="flex items-center gap-3 text-white/20 text-xs mt-0.5">
+                          <p className="text-white/65 text-xs font-mono">{ticket.referenceCode}</p>
+                          <div className="flex items-center gap-3 text-white/60 text-xs mt-0.5">
                             {ticket.customerPhone && <span className="flex items-center gap-1"><Phone className="w-3 h-3" />{ticket.customerPhone}</span>}
                             {ticket.customerEmail && <span className="flex items-center gap-1"><Mail className="w-3 h-3" />{ticket.customerEmail}</span>}
                           </div>
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-white/40 text-xs mr-2">{(ticket.ticketType === 'Golden VIP' && ticket.price === 'Rs 350') ? 'Rs 700' : ticket.price}</span>
+                        <span className="text-white/70 text-xs mr-2">{(ticket.ticketType === 'Golden VIP' && ticket.price === 'Rs 350') ? 'Rs 700' : ticket.price}</span>
                         <StatusBadge status={ticket.isUsed ? 'used' : 'available'} />
                         <Dialog>
                           <DialogTrigger asChild>
-                            <button className="border border-white/15 text-white/40 hover:text-white p-2 transition-colors" data-testid={`button-view-vol3-ticket-${ticket.id}`}>
+                            <button className="border border-white/15 text-white/70 hover:text-white p-2 transition-colors" data-testid={`button-view-vol3-ticket-${ticket.id}`}>
                               <Eye className="w-4 h-4" />
                             </button>
                           </DialogTrigger>
@@ -754,11 +754,11 @@ export default function AdminPanel() {
                           </DialogContent>
                         </Dialog>
                         {!ticket.isUsed && (
-                          <button className="border border-white/15 text-white/40 hover:text-green-400 p-2 transition-colors" onClick={() => markUsedMutation.mutate(ticket.id)} disabled={markUsedMutation.isPending} data-testid={`button-mark-vol3-used-${ticket.id}`}>
+                          <button className="border border-white/15 text-white/70 hover:text-green-400 p-2 transition-colors" onClick={() => markUsedMutation.mutate(ticket.id)} disabled={markUsedMutation.isPending} data-testid={`button-mark-vol3-used-${ticket.id}`}>
                             <CheckCircle className="w-4 h-4" />
                           </button>
                         )}
-                        <button className="text-white/20 hover:text-red-400 p-2 transition-colors" onClick={() => { if (confirm('Delete this ticket?')) deleteTicketMutation.mutate(ticket.id); }} data-testid={`button-delete-vol3-ticket-${ticket.id}`}>
+                        <button className="text-white/60 hover:text-red-400 p-2 transition-colors" onClick={() => { if (confirm('Delete this ticket?')) deleteTicketMutation.mutate(ticket.id); }} data-testid={`button-delete-vol3-ticket-${ticket.id}`}>
                           <Trash className="w-4 h-4" />
                         </button>
                       </div>
@@ -825,8 +825,8 @@ export default function AdminPanel() {
                     <FormField control={eventForm.control} name="isPast" render={({ field }) => (
                       <FormItem className="flex items-center justify-between border border-white/10 p-4">
                         <div>
-                          <FormLabel className="text-white/60 text-xs uppercase tracking-[0.15em]">Mark as Past Event</FormLabel>
-                          <p className="text-white/25 text-xs mt-0.5">Enable if this event has already happened</p>
+                          <FormLabel className="text-white/80 text-xs uppercase tracking-[0.15em]">Mark as Past Event</FormLabel>
+                          <p className="text-white/65 text-xs mt-0.5">Enable if this event has already happened</p>
                         </div>
                         <FormControl><Switch checked={field.value} onCheckedChange={field.onChange} data-testid="switch-is-past" /></FormControl>
                       </FormItem>
@@ -843,10 +843,10 @@ export default function AdminPanel() {
             </Dialog>
 
             {eventsLoading ? (
-              <div className="py-12 text-white/20 text-xs uppercase tracking-widest text-center">Loading events...</div>
+              <div className="py-12 text-white/60 text-xs uppercase tracking-widest text-center">Loading events...</div>
             ) : allEvents.length === 0 ? (
               <div className="border border-white/10 py-16 text-center">
-                <p className="text-white/20 text-xs uppercase tracking-widest mb-6">No events yet</p>
+                <p className="text-white/60 text-xs uppercase tracking-widest mb-6">No events yet</p>
                 <Btn onClick={() => setShowCreateEvent(true)}><Plus className="w-3 h-3" />Create First Event</Btn>
               </div>
             ) : (
@@ -890,8 +890,8 @@ export default function AdminPanel() {
                     </div>
                     <div className="flex items-center justify-between border border-white/10 p-4">
                       <div>
-                        <p className="text-white/60 text-xs uppercase tracking-[0.15em]">Past Event</p>
-                        <p className="text-white/25 text-xs mt-0.5">Has this event already happened?</p>
+                        <p className="text-white/80 text-xs uppercase tracking-[0.15em]">Past Event</p>
+                        <p className="text-white/65 text-xs mt-0.5">Has this event already happened?</p>
                       </div>
                       <Switch checked={editingEvent.isPast ?? false} onCheckedChange={(v) => setEditingEvent(prev => prev ? { ...prev, isPast: v } : null)} />
                     </div>
@@ -920,13 +920,13 @@ export default function AdminPanel() {
 
             {showQRScanner && (
               <div className="border border-white/10 p-6 mb-6">
-                <p className="text-[10px] text-white/30 uppercase tracking-[0.2em] mb-5 flex items-center gap-2"><QrCode className="w-3 h-3" />QR Code Scanner</p>
+                <p className="text-[10px] text-white/65 uppercase tracking-[0.2em] mb-5 flex items-center gap-2"><QrCode className="w-3 h-3" />QR Code Scanner</p>
                 <QRScanner onTicketFound={(ticket) => setScannedTicket(ticket)} onClose={() => setShowQRScanner(false)} />
                 {scannedTicket && (
                   <div className="mt-5 border border-white/10 p-4">
-                    <p className="text-[10px] text-white/30 uppercase tracking-[0.2em] mb-3">Scanned Ticket</p>
+                    <p className="text-[10px] text-white/65 uppercase tracking-[0.2em] mb-3">Scanned Ticket</p>
                     <p className="text-white text-sm font-medium">{scannedTicket.customerName}</p>
-                    <p className="text-white/40 text-xs font-mono">{scannedTicket.referenceCode}</p>
+                    <p className="text-white/70 text-xs font-mono">{scannedTicket.referenceCode}</p>
                     <div className="flex items-center gap-3 mt-3">
                       <StatusBadge status={scannedTicket.isUsed ? 'used' : 'available'} />
                       {!scannedTicket.isUsed && (
@@ -948,7 +948,7 @@ export default function AdminPanel() {
 
             {/* Create Ticket */}
             <div className="border border-white/10 p-6 mb-8">
-              <p className="text-[10px] text-white/30 uppercase tracking-[0.2em] mb-6 flex items-center gap-2"><Plus className="w-3 h-3" />Create New Ticket</p>
+              <p className="text-[10px] text-white/65 uppercase tracking-[0.2em] mb-6 flex items-center gap-2"><Plus className="w-3 h-3" />Create New Ticket</p>
               <Form {...ticketForm}>
                 <form onSubmit={ticketForm.handleSubmit((data) => createTicketMutation.mutate(data))} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   <div className="md:col-span-2 lg:col-span-3">
@@ -1018,9 +1018,9 @@ export default function AdminPanel() {
             {/* Ticket List */}
             <div className="border border-white/10">
               <div className="px-6 py-4 border-b border-white/10 flex flex-wrap gap-3 items-center">
-                <p className="text-[10px] text-white/30 uppercase tracking-[0.2em] mr-4">All Tickets</p>
+                <p className="text-[10px] text-white/65 uppercase tracking-[0.2em] mr-4">All Tickets</p>
                 <div className="flex-1 min-w-[180px] relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3 w-3 text-white/20" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3 w-3 text-white/60" />
                   <input placeholder="Search..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className={`${inputCls} pl-9 py-2 text-xs`} data-testid="input-search-tickets" />
                 </div>
                 <Select value={filterEventId} onValueChange={setFilterEventId}>
@@ -1047,23 +1047,23 @@ export default function AdminPanel() {
               </div>
               <div className="divide-y divide-white/5">
                 {ticketsLoading ? (
-                  <div className="p-8 text-white/20 text-xs uppercase tracking-widest text-center">Loading...</div>
+                  <div className="p-8 text-white/60 text-xs uppercase tracking-widest text-center">Loading...</div>
                 ) : filteredTickets.length === 0 ? (
-                  <div className="p-10 text-white/20 text-xs uppercase tracking-widest text-center">No tickets found</div>
+                  <div className="p-10 text-white/60 text-xs uppercase tracking-widest text-center">No tickets found</div>
                 ) : filteredTickets.map((ticket) => (
                   <div key={ticket.id} className="flex items-center justify-between p-4 hover:bg-white/[0.02] transition-colors">
                     <div className="flex items-center gap-4">
                       <div className={`w-2 h-2 ${ticket.isUsed ? 'bg-green-500' : 'bg-[#c72d28]'}`} />
                       <div>
                         <p className="text-white text-sm font-medium">{ticket.customerName}</p>
-                        <p className="text-white/30 text-xs font-mono">{ticket.referenceCode}</p>
+                        <p className="text-white/65 text-xs font-mono">{ticket.referenceCode}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-white/30 text-xs mr-2">{(ticket.ticketType === 'Golden VIP' && ticket.price === 'Rs 350') ? 'Rs 700' : ticket.price} · {ticket.ticketType}</span>
+                      <span className="text-white/65 text-xs mr-2">{(ticket.ticketType === 'Golden VIP' && ticket.price === 'Rs 350') ? 'Rs 700' : ticket.price} · {ticket.ticketType}</span>
                       <Dialog>
                         <DialogTrigger asChild>
-                          <button className="border border-white/15 text-white/40 hover:text-white p-2 transition-colors" data-testid={`button-view-ticket-${ticket.id}`}>
+                          <button className="border border-white/15 text-white/70 hover:text-white p-2 transition-colors" data-testid={`button-view-ticket-${ticket.id}`}>
                             <Eye className="w-4 h-4" />
                           </button>
                         </DialogTrigger>
@@ -1073,11 +1073,11 @@ export default function AdminPanel() {
                         </DialogContent>
                       </Dialog>
                       {!ticket.isUsed && (
-                        <button className="border border-white/15 text-white/40 hover:text-green-400 p-2 transition-colors" onClick={() => markUsedMutation.mutate(ticket.id)} disabled={markUsedMutation.isPending} data-testid={`button-mark-used-${ticket.id}`}>
+                        <button className="border border-white/15 text-white/70 hover:text-green-400 p-2 transition-colors" onClick={() => markUsedMutation.mutate(ticket.id)} disabled={markUsedMutation.isPending} data-testid={`button-mark-used-${ticket.id}`}>
                           <CheckCircle className="w-4 h-4" />
                         </button>
                       )}
-                      <button className="text-white/20 hover:text-red-400 p-2 transition-colors" onClick={() => { if (confirm('Delete this ticket?')) deleteTicketMutation.mutate(ticket.id); }} data-testid={`button-delete-ticket-${ticket.id}`}>
+                      <button className="text-white/60 hover:text-red-400 p-2 transition-colors" onClick={() => { if (confirm('Delete this ticket?')) deleteTicketMutation.mutate(ticket.id); }} data-testid={`button-delete-ticket-${ticket.id}`}>
                         <Trash className="w-4 h-4" />
                       </button>
                     </div>
@@ -1094,7 +1094,7 @@ export default function AdminPanel() {
             <SectionHeading label="Homepage" title="HERO SLIDER" />
 
             <div className="border border-white/10 p-6 mb-8">
-              <p className="text-[10px] text-white/30 uppercase tracking-[0.2em] mb-5">Add New Slide</p>
+              <p className="text-[10px] text-white/65 uppercase tracking-[0.2em] mb-5">Add New Slide</p>
               <div className="flex flex-wrap gap-3">
                 <ObjectUploader maxFileSize={100 * 1024 * 1024} allowedFileTypes={["image/*"]}
                   onComplete={(objectPath) => createHeroSlideMutation.mutate({ type: 'image', url: objectPath, order: String(allHeroSlides.length) })}
@@ -1113,12 +1113,12 @@ export default function AdminPanel() {
 
             <div className="border border-white/10">
               <div className="px-6 py-4 border-b border-white/10">
-                <p className="text-[10px] text-white/30 uppercase tracking-[0.2em]">Current Slides</p>
+                <p className="text-[10px] text-white/65 uppercase tracking-[0.2em]">Current Slides</p>
               </div>
               {heroSlidesLoading ? (
-                <div className="p-8 text-white/20 text-xs uppercase tracking-widest text-center">Loading...</div>
+                <div className="p-8 text-white/60 text-xs uppercase tracking-widest text-center">Loading...</div>
               ) : allHeroSlides.length === 0 ? (
-                <div className="p-10 text-white/20 text-xs uppercase tracking-widest text-center">No slides yet. Upload your first image or video.</div>
+                <div className="p-10 text-white/60 text-xs uppercase tracking-widest text-center">No slides yet. Upload your first image or video.</div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1 p-1">
                   {allHeroSlides.sort((a, b) => parseInt(a.order || '0') - parseInt(b.order || '0')).map((slide, index) => (
@@ -1142,7 +1142,7 @@ export default function AdminPanel() {
                         {!slide.isActive && <StatusBadge status="hidden" />}
                       </div>
                       <div className="absolute bottom-2 right-2">
-                        <span className="border border-white/20 text-white/40 text-[9px] uppercase tracking-[0.15em] px-2 py-0.5">#{index + 1}</span>
+                        <span className="border border-white/20 text-white/70 text-[9px] uppercase tracking-[0.15em] px-2 py-0.5">#{index + 1}</span>
                       </div>
                     </div>
                   ))}
@@ -1156,11 +1156,11 @@ export default function AdminPanel() {
         {activeTab === 'capacity' && (
           <div>
             <SectionHeading label="Configuration" title="CAPACITY SETTINGS" />
-            <p className="text-white/40 text-sm mb-8">
+            <p className="text-white/70 text-sm mb-8">
               Set the maximum number of passes available for each ACCESS pass type. Changes take effect immediately for the public capacity bar.
             </p>
             {capacityLoading ? (
-              <div className="border border-white/10 p-10 text-white/20 text-xs uppercase tracking-widest text-center">Loading...</div>
+              <div className="border border-white/10 p-10 text-white/60 text-xs uppercase tracking-widest text-center">Loading...</div>
             ) : (
               <div className="space-y-1">
                 {(['General Entry', 'Table', 'VIP'] as const).map((passType) => (
@@ -1207,7 +1207,7 @@ function CapacityRow({ passType, currentMax, onSave, isSaving }: {
     <div className="border border-white/10 hover:border-white/20 transition-colors p-6 flex items-center justify-between gap-6" data-testid={`capacity-row-${passType.replace(/\s+/g, '-').toLowerCase()}`}>
       <div>
         <p className="text-white font-bold">{passType}</p>
-        <p className="text-white/30 text-xs mt-0.5 uppercase tracking-[0.15em]">Max Capacity</p>
+        <p className="text-white/65 text-xs mt-0.5 uppercase tracking-[0.15em]">Max Capacity</p>
       </div>
       <div className="flex items-center gap-3">
         {editing ? (
@@ -1229,7 +1229,7 @@ function CapacityRow({ passType, currentMax, onSave, isSaving }: {
             >
               {isSaving ? <Loader2 className="w-3 h-3 animate-spin inline" /> : 'Save'}
             </button>
-            <button onClick={handleCancel} className="text-white/30 hover:text-white text-xs uppercase tracking-[0.15em] font-bold px-3 py-2 border border-white/15 hover:border-white/40 transition-colors">
+            <button onClick={handleCancel} className="text-white/65 hover:text-white text-xs uppercase tracking-[0.15em] font-bold px-3 py-2 border border-white/15 hover:border-white/40 transition-colors">
               Cancel
             </button>
           </>
@@ -1238,7 +1238,7 @@ function CapacityRow({ passType, currentMax, onSave, isSaving }: {
             <span className="text-3xl font-black text-white" style={{ fontFamily: "'Bebas Neue', Impact, sans-serif" }}>{currentMax}</span>
             <button
               onClick={() => { setDraft(String(currentMax)); setEditing(true); }}
-              className="border border-white/15 text-white/40 hover:text-white p-2 transition-colors hover:border-white/40"
+              className="border border-white/15 text-white/70 hover:text-white p-2 transition-colors hover:border-white/40"
               data-testid={`edit-capacity-${passType.replace(/\s+/g, '-').toLowerCase()}`}
             >
               <Edit className="w-4 h-4" />
@@ -1268,24 +1268,24 @@ function AdminEventCard({ event, onEdit, onDelete, onVideoUpload }: {
                 <StatusBadge status={event.isPast ? 'past' : 'upcoming'} />
                 {event.videoUrl && <StatusBadge status="video" />}
               </div>
-              <div className="flex items-center gap-4 text-white/30 text-xs">
+              <div className="flex items-center gap-4 text-white/65 text-xs">
                 <span className="flex items-center gap-1"><Calendar className="w-3 h-3" />{event.date}</span>
                 {event.time && <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{event.time}</span>}
                 {event.venue && <span className="flex items-center gap-1"><MapPin className="w-3 h-3" />{event.venue}</span>}
               </div>
             </div>
           </div>
-          {event.description && <p className="text-white/30 text-sm mb-4">{event.description}</p>}
+          {event.description && <p className="text-white/65 text-sm mb-4">{event.description}</p>}
           <div className="flex items-center gap-3">
             <ObjectUploader maxFileSize={500 * 1024 * 1024} allowedFileTypes={["video/*"]} onComplete={onVideoUpload} buttonClassName="gap-1.5">
               <Upload className="w-3 h-3" />
               {event.videoUrl ? "Replace Video" : "Upload Video"}
             </ObjectUploader>
             <div className="ml-auto flex items-center gap-1">
-              <button className="border border-white/15 text-white/40 hover:text-white p-2 transition-colors" onClick={onEdit} data-testid={`button-edit-event-${event.id}`}>
+              <button className="border border-white/15 text-white/70 hover:text-white p-2 transition-colors" onClick={onEdit} data-testid={`button-edit-event-${event.id}`}>
                 <Edit className="w-4 h-4" />
               </button>
-              <button className="text-white/20 hover:text-red-400 p-2 transition-colors" onClick={onDelete} data-testid={`button-delete-event-${event.id}`}>
+              <button className="text-white/60 hover:text-red-400 p-2 transition-colors" onClick={onDelete} data-testid={`button-delete-event-${event.id}`}>
                 <Trash className="w-4 h-4" />
               </button>
             </div>

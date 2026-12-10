@@ -48,7 +48,7 @@ export default function AdminDashboardPage() {
   return (
     <AdminLayout title="Dashboard">
       <div className="mb-8">
-        <p className="text-white/40 text-xs uppercase tracking-[0.2em]">
+        <p className="text-white/70 text-xs uppercase tracking-[0.2em]">
           Overview
         </p>
       </div>
@@ -64,7 +64,7 @@ export default function AdminDashboardPage() {
           >
             <div className="flex items-center justify-between mb-4">
               <c.icon className="w-5 h-5 text-[#c72d28]" />
-              <ArrowUpRight className="w-4 h-4 text-white/20 group-hover:text-white/50 transition-colors" />
+              <ArrowUpRight className="w-4 h-4 text-white/60 group-hover:text-white/75 transition-colors" />
             </div>
             {typeof c.value === "number" && (
               <p className="text-white font-black text-3xl leading-none mb-2" style={{ fontFamily: "'Bebas Neue', Impact, sans-serif" }}>
@@ -72,7 +72,7 @@ export default function AdminDashboardPage() {
               </p>
             )}
             <p className="text-white text-sm font-medium mb-1">{c.label}</p>
-            <p className={`text-[9px] uppercase tracking-[0.2em] ${c.alert ? "text-yellow-400" : "text-white/30"}`}>
+            <p className={`text-[9px] uppercase tracking-[0.2em] ${c.alert ? "text-yellow-400" : "text-white/65"}`}>
               {c.hint}
             </p>
           </Link>

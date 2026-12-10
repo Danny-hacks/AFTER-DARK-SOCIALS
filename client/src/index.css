@@ -16,7 +16,7 @@
   --secondary: hsl(0, 0%, 10%);
   --secondary-foreground: hsl(0, 0%, 96%);
   --muted: hsl(0, 0%, 10%);
-  --muted-foreground: hsl(0, 0%, 55%);
+  --muted-foreground: hsl(0, 0%, 72%);
   --accent: #c72d28;
   --accent-foreground: hsl(0, 0%, 100%);
   --destructive: hsl(1.89, 66.53%, 46.86%);
@@ -51,7 +51,7 @@
   --secondary: hsl(0, 0%, 10%);
   --secondary-foreground: hsl(0, 0%, 96%);
   --muted: hsl(0, 0%, 10%);
-  --muted-foreground: hsl(0, 0%, 55%);
+  --muted-foreground: hsl(0, 0%, 72%);
   --accent: #c72d28;
   --accent-foreground: hsl(0, 0%, 100%);
   --destructive: hsl(0, 84%, 60%);

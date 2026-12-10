@@ -83,8 +83,8 @@ function formToPayload(data: typeof emptyForm) {
   };
 }
 
-const inputCls = "w-full bg-transparent border border-white/15 text-white placeholder:text-white/25 text-sm px-4 py-3 focus:outline-none focus:border-white/40 transition-colors";
-const labelCls = "block text-[10px] text-white/40 uppercase tracking-[0.2em] mb-2";
+const inputCls = "w-full bg-transparent border border-white/15 text-white placeholder:text-white/45 text-sm px-4 py-3 focus:outline-none focus:border-white/40 transition-colors";
+const labelCls = "block text-[10px] text-white/70 uppercase tracking-[0.2em] mb-2";
 
 function AccessEventFormFields({ form, setForm }: { form: typeof emptyForm; setForm: Dispatch<SetStateAction<typeof emptyForm>> }) {
   return (
@@ -123,13 +123,13 @@ function AccessEventFormFields({ form, setForm }: { form: typeof emptyForm; setF
       <div>
         <label className={labelCls}>Important Note (optional)</label>
         <input value={form.entryNote} onChange={(e) => setForm({ ...form, entryNote: e.target.value })} placeholder="e.g. Masks are mandatory — no mask, no entry." className={inputCls} />
-        <p className="text-white/20 text-[10px] mt-1.5">Shown prominently above Solo Entry and tables on the booking page — dress codes, rules, etc.</p>
+        <p className="text-white/60 text-[10px] mt-1.5">Shown prominently above Solo Entry and tables on the booking page — dress codes, rules, etc.</p>
       </div>
 
       <div>
         <label className={labelCls}>Collaborators / Sponsors</label>
         <input value={form.collaborators} onChange={(e) => setForm({ ...form, collaborators: e.target.value })} placeholder="e.g. Kultur'M" className={inputCls} />
-        <p className="text-white/20 text-[10px] mt-1.5">Shown as "In collaboration with ..." — leave blank to hide.</p>
+        <p className="text-white/60 text-[10px] mt-1.5">Shown as "In collaboration with ..." — leave blank to hide.</p>
       </div>
 
       <div>
@@ -141,7 +141,7 @@ function AccessEventFormFields({ form, setForm }: { form: typeof emptyForm; setF
               <button
                 type="button"
                 onClick={() => setForm({ ...form, posterUrl: "" })}
-                className="absolute -top-2 -right-2 bg-black border border-white/20 rounded-full p-1 text-white/60 hover:text-white"
+                className="absolute -top-2 -right-2 bg-black border border-white/20 rounded-full p-1 text-white/80 hover:text-white"
               >
                 <X className="w-3 h-3" />
               </button>
@@ -168,7 +168,7 @@ function AccessEventFormFields({ form, setForm }: { form: typeof emptyForm; setF
               <button
                 type="button"
                 onClick={() => setForm({ ...form, bannerUrl: "" })}
-                className="absolute -top-2 -right-2 bg-black border border-white/20 rounded-full p-1 text-white/60 hover:text-white"
+                className="absolute -top-2 -right-2 bg-black border border-white/20 rounded-full p-1 text-white/80 hover:text-white"
               >
                 <X className="w-3 h-3" />
               </button>
@@ -199,7 +199,7 @@ function AccessEventFormFields({ form, setForm }: { form: typeof emptyForm; setF
           </button>
         </div>
         {form.lineup.length === 0 ? (
-          <p className="text-white/15 text-xs">No DJs added — the page will hide the lineup section.</p>
+          <p className="text-white/50 text-xs">No DJs added — the page will hide the lineup section.</p>
         ) : (
           <div className="space-y-3">
             {form.lineup.map((dj, i) => (
@@ -227,7 +227,7 @@ function AccessEventFormFields({ form, setForm }: { form: typeof emptyForm; setF
                 <button
                   type="button"
                   onClick={() => setForm((f) => ({ ...f, lineup: f.lineup.filter((_, idx) => idx !== i) }))}
-                  className="p-3 border border-white/15 text-white/30 hover:border-red-500/50 hover:text-red-400 transition-colors shrink-0"
+                  className="p-3 border border-white/15 text-white/65 hover:border-red-500/50 hover:text-red-400 transition-colors shrink-0"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -245,7 +245,7 @@ function AccessEventFormFields({ form, setForm }: { form: typeof emptyForm; setF
           onChange={(e) => setForm({ ...form, earlyBirdDeadline: e.target.value })}
           className={inputCls}
         />
-        <p className="text-white/15 text-[10px] mt-1.5">Leave blank to disable early-bird pricing for this edition.</p>
+        <p className="text-white/50 text-[10px] mt-1.5">Leave blank to disable early-bird pricing for this edition.</p>
       </div>
 
       {form.earlyBirdDeadline && (
@@ -333,8 +333,8 @@ export default function AdminAccessEventsPage() {
   return (
     <AdminLayout title="ACCESS Events">
       <div className="mb-8 max-w-2xl">
-        <p className="text-white/40 text-xs uppercase tracking-[0.2em] mb-1">Manage ACCESS editions</p>
-        <p className="text-white/20 text-xs">
+        <p className="text-white/70 text-xs uppercase tracking-[0.2em] mb-1">Manage ACCESS editions</p>
+        <p className="text-white/60 text-xs">
           The public ACCESS page always shows whichever edition below has the nearest upcoming date.
           Add a new one for each night — poster/banner upload automatically resizes.
         </p>
@@ -343,11 +343,11 @@ export default function AdminAccessEventsPage() {
       {/* Existing events */}
       {isLoading ? (
         <div className="flex items-center justify-center py-16">
-          <Loader2 className="w-5 h-5 text-white/30 animate-spin" />
+          <Loader2 className="w-5 h-5 text-white/65 animate-spin" />
         </div>
       ) : events.length === 0 ? (
         <div className="border border-white/10 p-10 text-center mb-10">
-          <p className="text-white/20 text-sm">No ACCESS events yet — add one below.</p>
+          <p className="text-white/60 text-sm">No ACCESS events yet — add one below.</p>
         </div>
       ) : (
         <div className="space-y-px mb-10">
@@ -358,13 +358,13 @@ export default function AdminAccessEventsPage() {
                   <img src={ev.posterUrl} alt="" className="w-12 h-16 object-cover border border-white/10 shrink-0" />
                 ) : (
                   <div className="w-12 h-16 border border-white/10 bg-black flex items-center justify-center shrink-0">
-                    <ImageIcon className="w-4 h-4 text-white/15" />
+                    <ImageIcon className="w-4 h-4 text-white/50" />
                   </div>
                 )}
                 <div className="flex-1 min-w-0">
                   <p className="text-white text-sm font-medium">{ev.name}</p>
-                  <p className="text-white/30 text-xs mt-0.5">{[ev.date, ev.venue].filter(Boolean).join(" · ")}</p>
-                  <p className="text-white/20 text-[10px] mt-0.5">
+                  <p className="text-white/65 text-xs mt-0.5">{[ev.date, ev.venue].filter(Boolean).join(" · ")}</p>
+                  <p className="text-white/60 text-[10px] mt-0.5">
                     {parseLineup(ev.lineupJson).length > 0
                       ? `${parseLineup(ev.lineupJson).length} DJ${parseLineup(ev.lineupJson).length !== 1 ? "s" : ""} · `
                       : "No lineup · "}
@@ -376,21 +376,21 @@ export default function AdminAccessEventsPage() {
                 <button
                   onClick={() => setTablesId(tablesId === ev.id ? null : ev.id)}
                   className={`flex items-center gap-1.5 border text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors shrink-0 ${
-                    tablesId === ev.id ? "border-[#c9962a] text-[#c9962a]" : "border-white/15 text-white/40 hover:border-white/40 hover:text-white"
+                    tablesId === ev.id ? "border-[#c9962a] text-[#c9962a]" : "border-white/15 text-white/70 hover:border-white/40 hover:text-white"
                   }`}
                 >
                   Tables
                 </button>
                 <button
                   onClick={() => { if (editingId === ev.id) { setEditingId(null); } else { startEditing(ev); } }}
-                  className="flex items-center gap-1.5 border border-white/15 text-white/40 hover:border-white/40 hover:text-white text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors shrink-0"
+                  className="flex items-center gap-1.5 border border-white/15 text-white/70 hover:border-white/40 hover:text-white text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors shrink-0"
                 >
                   {editingId === ev.id ? "Close" : "Edit"}
                 </button>
                 <button
                   onClick={() => { if (confirm(`Delete "${ev.name}"?`)) deleteMutation.mutate(ev.id); }}
                   disabled={deleteMutation.isPending}
-                  className="flex items-center gap-1.5 border border-white/15 text-white/40 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors shrink-0"
+                  className="flex items-center gap-1.5 border border-white/15 text-white/70 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors shrink-0"
                 >
                   <Trash2 className="w-3 h-3" />
                   Delete
@@ -405,7 +405,7 @@ export default function AdminAccessEventsPage() {
 
               {editingId === ev.id && (
                 <div className="border-t border-white/10 p-6 space-y-6">
-                  <p className="text-[10px] text-white/30 uppercase tracking-[0.2em]">Edit ACCESS Edition</p>
+                  <p className="text-[10px] text-white/65 uppercase tracking-[0.2em]">Edit ACCESS Edition</p>
                   <AccessEventFormFields form={editForm} setForm={setEditForm} />
                   <button
                     onClick={() => {
@@ -434,7 +434,7 @@ export default function AdminAccessEventsPage() {
 
       {/* Create form */}
       <div className="max-w-2xl border border-white/10 p-6 space-y-6">
-        <p className="text-[10px] text-white/30 uppercase tracking-[0.2em]">Add ACCESS Edition</p>
+        <p className="text-[10px] text-white/65 uppercase tracking-[0.2em]">Add ACCESS Edition</p>
 
         <AccessEventFormFields form={form} setForm={setForm} />
 

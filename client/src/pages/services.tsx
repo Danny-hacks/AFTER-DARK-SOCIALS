@@ -118,8 +118,8 @@ function EnquiryForm() {
     window.open(`https://wa.me/23058205220?text=${encodeURIComponent(msg)}`, "_blank");
   };
 
-  const inputCls = "w-full bg-transparent border-b border-white/15 text-white placeholder:text-white/20 text-sm px-0 py-3 focus:outline-none focus:border-white/45 transition-colors";
-  const labelCls = "block text-[9px] text-white/30 uppercase tracking-[0.3em] mb-2";
+  const inputCls = "w-full bg-transparent border-b border-white/15 text-white placeholder:text-white/45 text-sm px-0 py-3 focus:outline-none focus:border-white/45 transition-colors";
+  const labelCls = "block text-[9px] text-white/65 uppercase tracking-[0.3em] mb-2";
 
   const serviceOptions = [
     "Private Booking", "Corporate Event", "Brand Activation", "ACCESS Table",
@@ -220,12 +220,12 @@ export default function ServicesPage() {
             </span>
           </h1>
           <div className="lg:pb-2">
-            <p className="text-white/40 text-sm leading-relaxed mb-8">
+            <p className="text-white/70 text-sm leading-relaxed mb-8">
               From island-wide raves to intimate private experiences — After Dark Socials curates every kind of night. Whatever the occasion, we bring the energy.
             </p>
             <a
               href="#enquire"
-              className="group inline-flex items-center gap-3 border border-white/20 text-white/60 text-[10px] uppercase tracking-[0.25em] font-bold px-8 py-4 hover:border-white/50 hover:text-white transition-all"
+              className="group inline-flex items-center gap-3 border border-white/20 text-white/80 text-[10px] uppercase tracking-[0.25em] font-bold px-8 py-4 hover:border-white/50 hover:text-white transition-all"
             >
               Get in Touch
               <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -243,11 +243,11 @@ export default function ServicesPage() {
             {/* Content */}
             <div className={`px-5 sm:px-6 lg:px-12 py-16 sm:py-20 flex flex-col justify-center ${svc.flip ? "lg:[direction:ltr]" : ""}`}>
               <div className="flex items-center gap-4 mb-10">
-                <span className="text-white/15 font-black" style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: "14px" }}>
+                <span className="text-white/50 font-black" style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: "14px" }}>
                   {svc.number}
                 </span>
                 <span className="w-6 h-px bg-white/15" />
-                <span className="text-white/30 text-[9px] uppercase tracking-[0.3em]">{svc.tag}</span>
+                <span className="text-white/65 text-[9px] uppercase tracking-[0.3em]">{svc.tag}</span>
               </div>
               <h2
                 className="font-black text-white leading-none mb-5"
@@ -255,14 +255,14 @@ export default function ServicesPage() {
               >
                 {svc.title.toUpperCase()}
               </h2>
-              <p className="text-white/40 text-sm leading-relaxed mb-8 max-w-lg">{svc.description}</p>
+              <p className="text-white/70 text-sm leading-relaxed mb-8 max-w-lg">{svc.description}</p>
 
               {/* Spec rows */}
               <div className="border-t border-white/10 mb-8">
                 {svc.specs.map((spec) => (
                   <div key={spec.label} className="flex items-start justify-between border-b border-white/10 py-3 gap-4">
-                    <span className="text-white/25 text-[10px] uppercase tracking-[0.2em] shrink-0">{spec.label}</span>
-                    <span className="text-white/60 text-xs text-right">{spec.value}</span>
+                    <span className="text-white/65 text-[10px] uppercase tracking-[0.2em] shrink-0">{spec.label}</span>
+                    <span className="text-white/80 text-xs text-right">{spec.value}</span>
                   </div>
                 ))}
               </div>
@@ -354,7 +354,7 @@ export default function ServicesPage() {
                 >
                   {s.title.toUpperCase()}
                 </h3>
-                <p className="text-white/35 text-xs leading-relaxed">{s.desc}</p>
+                <p className="text-white/70 text-xs leading-relaxed">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -373,7 +373,7 @@ export default function ServicesPage() {
                   >
                     {s.title.toUpperCase()}
                   </h3>
-                  <p className="text-white/35 text-sm leading-relaxed">{s.desc}</p>
+                  <p className="text-white/70 text-sm leading-relaxed">{s.desc}</p>
                 </div>
               </div>
             ))}
@@ -402,7 +402,7 @@ export default function ServicesPage() {
                   HAPPEN.
                 </span>
               </h2>
-              <p className="text-white/35 text-sm leading-relaxed mb-12 max-w-sm">
+              <p className="text-white/70 text-sm leading-relaxed mb-12 max-w-sm">
                 Send us the form and we'll come back within 24 hours. Or reach us directly via WhatsApp.
               </p>
 
@@ -417,8 +417,8 @@ export default function ServicesPage() {
                     <SiWhatsapp className="w-3.5 h-3.5 text-[#25D366]" />
                   </div>
                   <div>
-                    <p className="text-[9px] text-white/25 uppercase tracking-[0.25em] mb-0.5">WhatsApp</p>
-                    <p className="text-white/60 text-sm group-hover:text-white transition-colors">+230 5820 5220</p>
+                    <p className="text-[9px] text-white/65 uppercase tracking-[0.25em] mb-0.5">WhatsApp</p>
+                    <p className="text-white/80 text-sm group-hover:text-white transition-colors">+230 5820 5220</p>
                   </div>
                 </a>
                 <a
@@ -426,11 +426,11 @@ export default function ServicesPage() {
                   className="flex items-center gap-4 group"
                 >
                   <div className="w-9 h-9 border border-white/10 flex items-center justify-center group-hover:border-white/30 transition-colors">
-                    <span className="text-white/40 text-xs font-bold">@</span>
+                    <span className="text-white/70 text-xs font-bold">@</span>
                   </div>
                   <div>
-                    <p className="text-[9px] text-white/25 uppercase tracking-[0.25em] mb-0.5">Email</p>
-                    <p className="text-white/60 text-sm group-hover:text-white transition-colors">afterdarksocials@gmail.com</p>
+                    <p className="text-[9px] text-white/65 uppercase tracking-[0.25em] mb-0.5">Email</p>
+                    <p className="text-white/80 text-sm group-hover:text-white transition-colors">afterdarksocials@gmail.com</p>
                   </div>
                 </a>
                 <a
@@ -440,11 +440,11 @@ export default function ServicesPage() {
                   className="flex items-center gap-4 group"
                 >
                   <div className="w-9 h-9 border border-white/10 flex items-center justify-center group-hover:border-white/30 transition-colors">
-                    <SiInstagram className="w-3.5 h-3.5 text-white/40" />
+                    <SiInstagram className="w-3.5 h-3.5 text-white/70" />
                   </div>
                   <div>
-                    <p className="text-[9px] text-white/25 uppercase tracking-[0.25em] mb-0.5">Instagram</p>
-                    <p className="text-white/60 text-sm group-hover:text-white transition-colors">@afterdarksocials_</p>
+                    <p className="text-[9px] text-white/65 uppercase tracking-[0.25em] mb-0.5">Instagram</p>
+                    <p className="text-white/80 text-sm group-hover:text-white transition-colors">@afterdarksocials_</p>
                   </div>
                 </a>
               </div>

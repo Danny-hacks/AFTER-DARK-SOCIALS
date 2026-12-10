@@ -53,19 +53,19 @@ export default function EventsPastPage() {
               SO FAR.
             </span>
           </h1>
-          <p className="text-white/40 text-sm leading-relaxed">
+          <p className="text-white/70 text-sm leading-relaxed">
             Every volume, every chapter in the AFTR story. Every night a new bar set — every crowd a new energy.
           </p>
         </div>
 
         {(isLoading || isLoadingAccess) && (
           <div className="flex items-center justify-center py-24">
-            <Loader2 className="w-5 h-5 text-white/30 animate-spin" />
+            <Loader2 className="w-5 h-5 text-white/65 animate-spin" />
           </div>
         )}
 
         {!isLoading && !isLoadingAccess && pastEvents.length === 0 && pastAccessEvents.length === 0 && (
-          <div className="text-center py-24 text-white/20 text-sm uppercase tracking-widest">
+          <div className="text-center py-24 text-white/60 text-sm uppercase tracking-widest">
             No past events yet.
           </div>
         )}
@@ -107,7 +107,7 @@ export default function EventsPastPage() {
                 {ev.subtitle && (
                   <p
                     className="mb-5"
-                    style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: "18px", color: "rgba(255,255,255,0.2)" }}
+                    style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: "18px", color: "rgba(255,255,255,0.6)" }}
                   >
                     {ev.subtitle}
                   </p>
@@ -115,19 +115,19 @@ export default function EventsPastPage() {
 
                 <div className="flex flex-wrap gap-5 mb-6">
                   {ev.date && (
-                    <div className="flex items-center gap-2 text-white/30 text-xs">
+                    <div className="flex items-center gap-2 text-white/65 text-xs">
                       <Calendar className="w-3 h-3" />
                       <span>{ev.date}</span>
                     </div>
                   )}
                   {ev.time && (
-                    <div className="flex items-center gap-2 text-white/30 text-xs">
+                    <div className="flex items-center gap-2 text-white/65 text-xs">
                       <Clock className="w-3 h-3" />
                       <span>{ev.time}</span>
                     </div>
                   )}
                   {ev.venue && (
-                    <div className="flex items-center gap-2 text-white/30 text-xs">
+                    <div className="flex items-center gap-2 text-white/65 text-xs">
                       <MapPin className="w-3 h-3" />
                       <span>{ev.venue}</span>
                     </div>
@@ -135,17 +135,17 @@ export default function EventsPastPage() {
                 </div>
 
                 {ev.description && (
-                  <p className="text-white/40 text-sm leading-relaxed mb-8 max-w-lg">{ev.description}</p>
+                  <p className="text-white/70 text-sm leading-relaxed mb-8 max-w-lg">{ev.description}</p>
                 )}
 
                 {artists.length > 0 && (
                   <div className="mb-8">
-                    <p className="text-[9px] text-white/25 uppercase tracking-[0.3em] mb-3">Lineup</p>
+                    <p className="text-[9px] text-white/65 uppercase tracking-[0.3em] mb-3">Lineup</p>
                     <div className="flex flex-wrap gap-2">
                       {artists.map((artist) => (
                         <span
                           key={artist}
-                          className="text-[9px] uppercase tracking-[0.15em] border border-white/10 text-white/30 px-3 py-1"
+                          className="text-[9px] uppercase tracking-[0.15em] border border-white/10 text-white/65 px-3 py-1"
                         >
                           {artist}
                         </span>
@@ -158,7 +158,7 @@ export default function EventsPastPage() {
                   {ev.volume && (
                     <Link
                       href={`/gallery?vol=${encodeURIComponent(ev.volume)}`}
-                      className="group/link inline-flex items-center gap-2 text-white/30 hover:text-white text-[10px] uppercase tracking-[0.2em] font-bold transition-colors w-fit"
+                      className="group/link inline-flex items-center gap-2 text-white/65 hover:text-white text-[10px] uppercase tracking-[0.2em] font-bold transition-colors w-fit"
                     >
                       <ImageIcon className="w-3.5 h-3.5" />
                       View {ev.volume} Gallery
@@ -167,7 +167,7 @@ export default function EventsPastPage() {
                   )}
                   <Link
                     href={`/events/${ev.slug ?? ev.id}`}
-                    className="text-white/20 hover:text-white/60 text-[10px] uppercase tracking-[0.2em] transition-colors w-fit"
+                    className="text-white/60 hover:text-white/80 text-[10px] uppercase tracking-[0.2em] transition-colors w-fit"
                   >
                     Event Details
                   </Link>
@@ -210,19 +210,19 @@ export default function EventsPastPage() {
 
               <div className="flex flex-wrap gap-5 mb-6">
                 {ev.date && (
-                  <div className="flex items-center gap-2 text-white/30 text-xs">
+                  <div className="flex items-center gap-2 text-white/65 text-xs">
                     <Calendar className="w-3 h-3" />
                     <span>{ev.date}</span>
                   </div>
                 )}
                 {ev.time && (
-                  <div className="flex items-center gap-2 text-white/30 text-xs">
+                  <div className="flex items-center gap-2 text-white/65 text-xs">
                     <Clock className="w-3 h-3" />
                     <span>{ev.time}</span>
                   </div>
                 )}
                 {ev.venue && (
-                  <div className="flex items-center gap-2 text-white/30 text-xs">
+                  <div className="flex items-center gap-2 text-white/65 text-xs">
                     <MapPin className="w-3 h-3" />
                     <span>{ev.venue}</span>
                   </div>
@@ -230,12 +230,12 @@ export default function EventsPastPage() {
               </div>
 
               {ev.description && (
-                <p className="text-white/40 text-sm leading-relaxed mb-8 max-w-lg">{ev.description}</p>
+                <p className="text-white/70 text-sm leading-relaxed mb-8 max-w-lg">{ev.description}</p>
               )}
 
               <Link
                 href="/access#past-editions"
-                className="group/link inline-flex items-center gap-2 text-white/30 hover:text-white text-[10px] uppercase tracking-[0.2em] font-bold transition-colors w-fit"
+                className="group/link inline-flex items-center gap-2 text-white/65 hover:text-white text-[10px] uppercase tracking-[0.2em] font-bold transition-colors w-fit"
               >
                 <ImageIcon className="w-3.5 h-3.5" />
                 View ACCESS
@@ -249,7 +249,7 @@ export default function EventsPastPage() {
         <div className="pt-12 flex items-center justify-between">
           <div>
             <p className="text-white text-sm font-medium mb-1">What's next?</p>
-            <p className="text-white/30 text-xs">Check out upcoming events and get your ticket.</p>
+            <p className="text-white/65 text-xs">Check out upcoming events and get your ticket.</p>
           </div>
           <Link
             href="/events"

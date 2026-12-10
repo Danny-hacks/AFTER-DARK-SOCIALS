@@ -59,13 +59,13 @@ export default function AdminEventsNewPage() {
     onError: () => toast({ title: "Failed to create event", variant: "destructive" }),
   });
 
-  const inputCls = "w-full bg-transparent border border-white/15 text-white placeholder:text-white/25 text-sm px-4 py-3 focus:outline-none focus:border-white/40 transition-colors";
-  const labelCls = "block text-[10px] text-white/40 uppercase tracking-[0.2em] mb-2";
+  const inputCls = "w-full bg-transparent border border-white/15 text-white placeholder:text-white/45 text-sm px-4 py-3 focus:outline-none focus:border-white/40 transition-colors";
+  const labelCls = "block text-[10px] text-white/70 uppercase tracking-[0.2em] mb-2";
 
   return (
     <AdminLayout title="New Event">
       <div className="max-w-2xl">
-        <Link href="/admin/events" className="inline-flex items-center gap-2 text-white/30 hover:text-white text-[10px] uppercase tracking-[0.2em] transition-colors mb-8 group">
+        <Link href="/admin/events" className="inline-flex items-center gap-2 text-white/65 hover:text-white text-[10px] uppercase tracking-[0.2em] transition-colors mb-8 group">
           <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
           Back to Events
         </Link>
@@ -107,7 +107,7 @@ export default function AdminEventsNewPage() {
           <div>
             <label className={labelCls}>Volume Tag</label>
             <input {...register("volume")} placeholder="e.g. VOL. 4" className={inputCls} />
-            <p className="text-white/20 text-[10px] mt-1.5">
+            <p className="text-white/60 text-[10px] mt-1.5">
               Links this event's gallery photos — must match a Volume used in Gallery uploads.
             </p>
           </div>
@@ -120,7 +120,7 @@ export default function AdminEventsNewPage() {
           <div>
             <label className={labelCls}>Collaborators / Sponsors</label>
             <input {...register("collaborators")} placeholder="e.g. Kultur'M" className={inputCls} />
-            <p className="text-white/20 text-[10px] mt-1.5">Shown as "In collaboration with ..." — leave blank to hide.</p>
+            <p className="text-white/60 text-[10px] mt-1.5">Shown as "In collaboration with ..." — leave blank to hide.</p>
           </div>
 
           <div>
@@ -140,7 +140,7 @@ export default function AdminEventsNewPage() {
                 <button
                   type="button"
                   onClick={() => setValue("imageUrl", "")}
-                  className="flex items-center gap-1.5 border border-white/15 text-white/40 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
+                  className="flex items-center gap-1.5 border border-white/15 text-white/70 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
                 >
                   <X className="w-3.5 h-3.5" />
                   Remove
@@ -152,7 +152,7 @@ export default function AdminEventsNewPage() {
           <div>
             <label className={labelCls}>Event Video</label>
             <div className="flex items-center gap-4">
-              {videoUrl && <span className="text-white/30 text-xs">Video attached</span>}
+              {videoUrl && <span className="text-white/65 text-xs">Video attached</span>}
               <ObjectUploader
                 maxFileSize={500 * 1024 * 1024}
                 allowedFileTypes={["video/mp4"]}
@@ -166,19 +166,19 @@ export default function AdminEventsNewPage() {
                 <button
                   type="button"
                   onClick={() => setValue("videoUrl", "")}
-                  className="flex items-center gap-1.5 border border-white/15 text-white/40 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
+                  className="flex items-center gap-1.5 border border-white/15 text-white/70 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
                 >
                   <X className="w-3.5 h-3.5" />
                   Remove
                 </button>
               )}
             </div>
-            <p className="text-white/20 text-[10px] mt-1.5">MP4 only — other formats often won't play in browsers.</p>
+            <p className="text-white/60 text-[10px] mt-1.5">MP4 only — other formats often won't play in browsers.</p>
           </div>
 
           <div className="flex items-center gap-3">
             <input {...register("isPast")} type="checkbox" id="isPast" className="accent-[#c72d28] w-4 h-4" />
-            <label htmlFor="isPast" className="text-white/40 text-xs uppercase tracking-[0.15em] cursor-pointer">
+            <label htmlFor="isPast" className="text-white/70 text-xs uppercase tracking-[0.15em] cursor-pointer">
               Mark as past event
             </label>
           </div>
@@ -192,7 +192,7 @@ export default function AdminEventsNewPage() {
               {mutation.isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
               {mutation.isPending ? "Creating..." : "Create Event"}
             </button>
-            <Link href="/admin/events" className="text-white/30 text-[10px] uppercase tracking-[0.2em] hover:text-white transition-colors">
+            <Link href="/admin/events" className="text-white/65 text-[10px] uppercase tracking-[0.2em] hover:text-white transition-colors">
               Cancel
             </Link>
           </div>

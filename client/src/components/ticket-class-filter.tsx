@@ -36,10 +36,10 @@ export function TicketClassFilter({
           onClick={() => onChange(o.key)}
           aria-pressed={value === o.key}
           className={`px-4 py-2 text-[9px] uppercase tracking-[0.2em] font-bold transition-colors border-r border-white/15 last:border-r-0 ${
-            value === o.key ? "bg-[#c9962a] text-black" : "text-white/40 hover:text-white"
+            value === o.key ? "bg-[#c9962a] text-black" : "text-white/70 hover:text-white"
           }`}
         >
-          {o.label} <span className={value === o.key ? "text-black/60" : "text-white/25"}>{o.count}</span>
+          {o.label} <span className={value === o.key ? "text-black/60" : "text-white/65"}>{o.count}</span>
         </button>
       ))}
     </div>

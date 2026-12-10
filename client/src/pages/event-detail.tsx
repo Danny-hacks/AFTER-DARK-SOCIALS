@@ -7,6 +7,7 @@ import { useToast } from "@/hooks/use-toast";
 import { usePageTitle } from "@/hooks/use-page-title";
 import { apiRequest } from "@/lib/queryClient";
 import Navbar from "@/components/navbar";
+import { LegalNote } from "@/components/legal-note";
 import Footer from "@/components/footer";
 import type { Event, EventTicketTier } from "@shared/schema";
 import earlyBirdTicketPreview from "@assets/Physical_ticket_preview_early_bird.png";
@@ -135,8 +136,8 @@ function OrderForm({ event, tiers }: { event: Event; tiers: EventTicketTier[] })
     setGuestNames([]);
   }
 
-  const field = "w-full bg-black border-b border-white/15 text-white placeholder:text-white/20 text-sm px-0 py-3 focus:outline-none focus:border-white/50 transition-colors";
-  const label = "block text-[9px] text-white/30 uppercase tracking-[0.3em] mb-2";
+  const field = "w-full bg-black border-b border-white/15 text-white placeholder:text-white/45 text-sm px-0 py-3 focus:outline-none focus:border-white/50 transition-colors";
+  const label = "block text-[9px] text-white/65 uppercase tracking-[0.3em] mb-2";
 
   return (
     <form onSubmit={onSubmit} className="space-y-7">
@@ -175,7 +176,7 @@ function OrderForm({ event, tiers }: { event: Event; tiers: EventTicketTier[] })
               ))}
             </select>
           ) : (
-            <p className="text-white/30 text-sm py-3">General — price TBC</p>
+            <p className="text-white/65 text-sm py-3">General — price TBC</p>
           )}
         </div>
         <div>
@@ -211,7 +212,7 @@ function OrderForm({ event, tiers }: { event: Event; tiers: EventTicketTier[] })
       {extraGuestCount > 0 && (
         <div className="border-t border-white/10 pt-6">
           <p className={label}>Other Ticket Holders</p>
-          <p className="text-white/20 text-xs mb-5">
+          <p className="text-white/60 text-xs mb-5">
             Each of your {quantity} tickets will be printed with its own name — add the other {extraGuestCount === 1 ? "person" : `${extraGuestCount} people`} you're booking for.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
@@ -234,10 +235,10 @@ function OrderForm({ event, tiers }: { event: Event; tiers: EventTicketTier[] })
 
       {total !== null && (
         <div className="flex items-baseline gap-3 border-t border-white/10 pt-6">
-          <span className="text-white/30 text-[10px] uppercase tracking-[0.2em]">Total</span>
+          <span className="text-white/65 text-[10px] uppercase tracking-[0.2em]">Total</span>
           <span className="text-[#c72d28] font-mono font-medium text-2xl">Rs {total.toLocaleString()}</span>
           {quantity > 1 && (
-            <span className="text-white/20 text-xs">({quantity} × Rs {selectedTier!.price.toLocaleString()})</span>
+            <span className="text-white/60 text-xs">({quantity} × Rs {selectedTier!.price.toLocaleString()})</span>
           )}
         </div>
       )}
@@ -251,16 +252,17 @@ function OrderForm({ event, tiers }: { event: Event; tiers: EventTicketTier[] })
           {mutation.isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <SiWhatsapp className="w-3.5 h-3.5" />}
           {mutation.isPending ? "Submitting..." : "Request Ticket"}
         </button>
+        <LegalNote action="requesting a ticket" className="mt-3 max-w-md" />
 
         <div className="mt-5 border border-white/10 p-5 max-w-md">
-          <p className="text-white/40 text-[9px] uppercase tracking-[0.25em] mb-3">What happens next</p>
-          <ol className="space-y-2 text-white/40 text-xs leading-relaxed list-decimal list-inside">
+          <p className="text-white/70 text-[9px] uppercase tracking-[0.25em] mb-3">What happens next</p>
+          <ol className="space-y-2 text-white/70 text-xs leading-relaxed list-decimal list-inside">
             <li>Submit this form — no payment is taken here.</li>
-            <li>WhatsApp opens with your request filled in — <span className="text-white/70">tap Send</span>. Your request isn't complete until you do.</li>
+            <li>WhatsApp opens with your request filled in — <span className="text-white/85">tap Send</span>. Your request isn't complete until you do.</li>
             <li>We'll reply with how to pay for your selected method (cash included).</li>
             <li>Once payment is confirmed, your ticket is generated and sent to you on WhatsApp.</li>
           </ol>
-          <p className="text-white/20 text-[10px] mt-3">
+          <p className="text-white/60 text-[10px] mt-3">
             Questions? Message us directly on{" "}
             <a
               href={`https://wa.me/${ADMIN_PHONE}`}
@@ -348,7 +350,7 @@ export default function EventDetailPage() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center">
-        <Loader2 className="w-6 h-6 text-white/30 animate-spin" />
+        <Loader2 className="w-6 h-6 text-white/65 animate-spin" />
       </div>
     );
   }
@@ -357,12 +359,12 @@ export default function EventDetailPage() {
     return (
       <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center gap-6">
         <p
-          className="font-black text-white/20"
+          className="font-black text-white/60"
           style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: "64px" }}
         >
           EVENT NOT FOUND.
         </p>
-        <Link href="/events" className="text-white/40 text-xs uppercase tracking-[0.2em] hover:text-white transition-colors">
+        <Link href="/events" className="text-white/70 text-xs uppercase tracking-[0.2em] hover:text-white transition-colors">
           Back to Events
         </Link>
       </div>
@@ -410,7 +412,7 @@ export default function EventDetailPage() {
 
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 pt-6 sm:pt-8 pb-16 sm:pb-24">
         {/* Back */}
-        <Link href="/events" className="inline-flex items-center gap-2 text-white/30 hover:text-white text-[10px] uppercase tracking-[0.2em] transition-colors mb-10 group">
+        <Link href="/events" className="inline-flex items-center gap-2 text-white/65 hover:text-white text-[10px] uppercase tracking-[0.2em] transition-colors mb-10 group">
           <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
           All Events
         </Link>
@@ -428,29 +430,29 @@ export default function EventDetailPage() {
           </h1>
           <div className="flex flex-wrap gap-6">
             {event.date && (
-              <div className="flex items-center gap-2 text-white/40 text-sm">
+              <div className="flex items-center gap-2 text-white/70 text-sm">
                 <Calendar className="w-3.5 h-3.5" />
                 <span>{event.date}</span>
               </div>
             )}
             {event.time && (
-              <div className="flex items-center gap-2 text-white/40 text-sm">
+              <div className="flex items-center gap-2 text-white/70 text-sm">
                 <Clock className="w-3.5 h-3.5" />
                 <span>{event.time}</span>
               </div>
             )}
             {event.venue && (
-              <div className="flex items-center gap-2 text-white/40 text-sm">
+              <div className="flex items-center gap-2 text-white/70 text-sm">
                 <MapPin className="w-3.5 h-3.5" />
                 <span>{event.venue}</span>
               </div>
             )}
           </div>
           {event.description && (
-            <p className="text-white/40 text-sm leading-relaxed max-w-2xl mt-6">{event.description}</p>
+            <p className="text-white/70 text-sm leading-relaxed max-w-2xl mt-6">{event.description}</p>
           )}
           {event.collaborators && (
-            <p className="text-white/25 text-[10px] mt-4">In collaboration with {event.collaborators}</p>
+            <p className="text-white/65 text-[10px] mt-4">In collaboration with {event.collaborators}</p>
           )}
         </div>
 
@@ -459,7 +461,7 @@ export default function EventDetailPage() {
         {/* Countdown (upcoming only) */}
         {isUpcoming && beforeDoors && eventDate && (
           <div className="mb-16 pb-16 border-b border-white/10">
-            <p className="text-[9px] text-white/25 uppercase tracking-[0.3em] mb-8 text-center">Time Until Doors Open</p>
+            <p className="text-[9px] text-white/65 uppercase tracking-[0.3em] mb-8 text-center">Time Until Doors Open</p>
             <CountdownTimer targetDate={eventDate} />
           </div>
         )}
@@ -478,7 +480,7 @@ export default function EventDetailPage() {
               >
                 SECURE YOUR SPOT.
               </h2>
-              <p className="text-white/30 text-sm leading-relaxed">
+              <p className="text-white/65 text-sm leading-relaxed">
                 Fill out the form and we'll reach out via WhatsApp with payment details. Spots are limited — don't miss out.
               </p>
             </div>
@@ -489,15 +491,15 @@ export default function EventDetailPage() {
         ) : (
           <div className="text-center py-12 border border-white/10">
             <p
-              className="font-black text-white/15 mb-4"
+              className="font-black text-white/50 mb-4"
               style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: "clamp(36px, 5vw, 64px)" }}
             >
               THIS NIGHT HAS PASSED.
             </p>
-            <p className="text-white/25 text-sm mb-8">Check out the gallery to relive the memories.</p>
+            <p className="text-white/65 text-sm mb-8">Check out the gallery to relive the memories.</p>
             <Link
               href="/gallery"
-              className="inline-flex items-center gap-3 border border-white/15 text-white/40 text-[10px] uppercase tracking-[0.2em] font-bold px-6 py-3 hover:border-white/40 hover:text-white transition-all"
+              className="inline-flex items-center gap-3 border border-white/15 text-white/70 text-[10px] uppercase tracking-[0.2em] font-bold px-6 py-3 hover:border-white/40 hover:text-white transition-all"
             >
               View Gallery
             </Link>

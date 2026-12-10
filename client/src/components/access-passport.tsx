@@ -10,6 +10,7 @@ import { eventStartTime } from "@shared/eventTime";
 import type { PassFields } from "@/components/passport-card";
 import { MediaLightbox } from "@/components/media-lightbox";
 import { CamGalleryLinks } from "@/components/cam-gallery-links";
+import { LegalNote } from "@/components/legal-note";
 import { ACCESS_AREAS, ACCESS_AREA_LABELS, type AccessArea, type AccessEvent, type GalleryPhoto } from "@shared/schema";
 import {
   accessTicketTypeFullLabel,
@@ -435,8 +436,8 @@ export function AccessPassport() {
     });
   }
 
-  const labelCls = "block text-[9px] text-[#c9962a]/60 uppercase tracking-[0.3em] mb-2";
-  const inputCls = "w-full bg-transparent border-0 border-b border-white/15 text-white placeholder:text-white/20 text-sm px-0 py-3 focus:outline-none focus:border-[#c9962a]/50 transition-colors";
+  const labelCls = "block text-[9px] text-[#c9962a]/90 uppercase tracking-[0.3em] mb-2";
+  const inputCls = "w-full bg-transparent border-0 border-b border-white/15 text-white placeholder:text-white/45 text-sm px-0 py-3 focus:outline-none focus:border-[#c9962a]/50 transition-colors";
 
   return (
     <div className="min-h-screen bg-black text-white pt-28">
@@ -456,7 +457,7 @@ export function AccessPassport() {
             ACCESS.
           </span>
         </h1>
-        <p className="text-white/40 text-sm leading-relaxed max-w-xl">
+        <p className="text-white/70 text-sm leading-relaxed max-w-xl">
           Select your table, enter your group's details, and your passes generate instantly. Send them via WhatsApp and present at the door.
         </p>
       </div>
@@ -469,7 +470,7 @@ export function AccessPassport() {
         <div className="relative h-[45vh] sm:h-[55vh] overflow-hidden">
           <img src={bannerUrl} alt="ACCESS experience" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-          <p className="absolute bottom-8 left-5 sm:left-6 lg:left-12 text-white/30 text-[9px] uppercase tracking-[0.3em]">{eventName}{eventYear ? ` · ${eventYear}` : ""}</p>
+          <p className="absolute bottom-8 left-5 sm:left-6 lg:left-12 text-white/65 text-[9px] uppercase tracking-[0.3em]">{eventName}{eventYear ? ` · ${eventYear}` : ""}</p>
         </div>
       </div>
 
@@ -500,9 +501,9 @@ export function AccessPassport() {
             >
               {eventName}
             </h2>
-            <p className="text-[#c9962a]/60 text-[11px] uppercase tracking-[0.3em] mb-6">An AFTR Private Social Night</p>
+            <p className="text-[#c9962a]/90 text-[11px] uppercase tracking-[0.3em] mb-6">An AFTR Private Social Night</p>
             {eventDescription && (
-              <p className="text-white/40 text-sm leading-relaxed mb-6 max-w-lg">{eventDescription}</p>
+              <p className="text-white/70 text-sm leading-relaxed mb-6 max-w-lg">{eventDescription}</p>
             )}
 
             <div className="border-t border-white/10 pt-6 mb-6 space-y-3">
@@ -527,7 +528,7 @@ export function AccessPassport() {
                     <div key={`${dj.name}-${i}`} className="border border-white/8 p-3">
                       <p className="text-white leading-none mb-1" style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: "18px" }}>{dj.name}</p>
                       {dj.origin && <p className="text-[#c9962a] text-[8px] uppercase tracking-[0.25em] mb-1">{dj.origin}</p>}
-                      {dj.genres && <p className="text-white/30 text-[9px]">{dj.genres}</p>}
+                      {dj.genres && <p className="text-white/65 text-[9px]">{dj.genres}</p>}
                     </div>
                   ))}
                 </div>
@@ -535,7 +536,7 @@ export function AccessPassport() {
             )}
 
             {eventCollaborators && (
-              <p className="text-white/25 text-[10px] mb-6">In collaboration with {eventCollaborators}</p>
+              <p className="text-white/65 text-[10px] mb-6">In collaboration with {eventCollaborators}</p>
             )}
 
             <div className="border-t border-white/10 pt-5 flex items-center gap-3">
@@ -548,7 +549,7 @@ export function AccessPassport() {
 
       {showCountdown && doorsOpen && (
         <div className="border-b border-white/10 py-14 px-5 sm:px-6 lg:px-12">
-          <p className="text-[9px] text-[#c9962a]/60 uppercase tracking-[0.3em] mb-8 text-center">
+          <p className="text-[9px] text-[#c9962a]/90 uppercase tracking-[0.3em] mb-8 text-center">
             Time Until Doors Open · {eventName}
           </p>
           <CountdownTimer targetDate={doorsOpen} accent="gold" />
@@ -564,8 +565,8 @@ export function AccessPassport() {
               <div className="font-black text-[#c9962a] mb-3" style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: "32px" }}>
                 NEXT NIGHT COMING SOON
               </div>
-              <p className="text-white/40 text-sm">
-                There's no upcoming ACCESS night right now. Follow <span className="text-white/60">@afterdarksocials.mu</span> to hear first when the next one opens.
+              <p className="text-white/70 text-sm">
+                There's no upcoming ACCESS night right now. Follow <span className="text-white/80">@afterdarksocials.mu</span> to hear first when the next one opens.
               </p>
             </div>
           )
@@ -585,7 +586,7 @@ export function AccessPassport() {
                 {/* Left: badge, title, price, notes */}
                 {soloOptions.length > 0 ? (
                 <div>
-                  <span className="text-white/30 text-[9px] uppercase tracking-[0.25em]">Pick your entry</span>
+                  <span className="text-white/65 text-[9px] uppercase tracking-[0.25em]">Pick your entry</span>
                   <p className="text-white leading-none mt-2 mb-5" style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: "clamp(28px,5vw,42px)" }}>
                     Solo Entry
                   </p>
@@ -613,13 +614,13 @@ export function AccessPassport() {
                               <div className="min-w-0">
                                 <p className="text-white text-sm font-medium leading-snug">{opt.label}</p>
                                 {opt.description && (
-                                  <p className="text-white/45 text-[12px] leading-relaxed mt-1.5 whitespace-pre-line">{opt.description}</p>
+                                  <p className="text-white/75 text-[12px] leading-relaxed mt-1.5 whitespace-pre-line">{opt.description}</p>
                                 )}
                                 {soloPassCount(opt) > 1 && (
                                   <p className="text-[#c9962a] text-[9px] uppercase tracking-[0.15em] mt-2">Includes {soloPassCount(opt)} passes</p>
                                 )}
                                 {opt.availableUntil && !soldOut && (
-                                  <p className="text-white/25 text-[9px] uppercase tracking-[0.15em] mt-2">
+                                  <p className="text-white/65 text-[9px] uppercase tracking-[0.15em] mt-2">
                                     Until {new Date(opt.availableUntil).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}
                                   </p>
                                 )}
@@ -640,7 +641,7 @@ export function AccessPassport() {
                   {earlyBird ? (
                     <span className="text-[#c72d28] text-[9px] uppercase tracking-[0.25em] font-bold">Early Bird</span>
                   ) : (
-                    <span className="text-white/30 text-[9px] uppercase tracking-[0.25em]">Just you</span>
+                    <span className="text-white/65 text-[9px] uppercase tracking-[0.25em]">Just you</span>
                   )}
                   <p className="text-white leading-none mt-2 mb-3" style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: "clamp(28px,5vw,42px)" }}>
                     Solo Entry
@@ -650,14 +651,14 @@ export function AccessPassport() {
                       MUR {earlyBird ? earlyBirdPrice : regularPrice}
                     </p>
                     {earlyBird && (
-                      <p className="text-white/30 text-[11px] line-through font-mono">MUR {regularPrice}</p>
+                      <p className="text-white/65 text-[11px] line-through font-mono">MUR {regularPrice}</p>
                     )}
                   </div>
                   {earlyBird && (
                     <div className="space-y-1">
-                      <p className="text-white/40 text-[10px] uppercase tracking-[0.2em]">Limited to 50 tickets</p>
+                      <p className="text-white/70 text-[10px] uppercase tracking-[0.2em]">Limited to 50 tickets</p>
                       {earlyBirdDeadlineLabel && (
-                        <p className="text-white/25 text-[9px] uppercase tracking-[0.15em]">Price increases {earlyBirdDeadlineLabel}</p>
+                        <p className="text-white/65 text-[9px] uppercase tracking-[0.15em]">Price increases {earlyBirdDeadlineLabel}</p>
                       )}
                     </div>
                   )}
@@ -692,7 +693,7 @@ export function AccessPassport() {
                       className={inputCls}
                     />
                     {groupSize > 1 && (
-                      <p className="text-white/20 text-[9px] mt-1.5 uppercase tracking-[0.15em]">All your group's passes are sent here</p>
+                      <p className="text-white/60 text-[9px] mt-1.5 uppercase tracking-[0.15em]">All your group's passes are sent here</p>
                     )}
                   </div>
                   {Array.from({ length: groupSize - 1 }, (_, i) => (
@@ -718,7 +719,7 @@ export function AccessPassport() {
                     </div>
                   ))}
                   {selectedSolo && (
-                    <p className="text-white/50 text-[11px]">
+                    <p className="text-white/75 text-[11px]">
                       Selected: <span className="text-white">{selectedSolo.label}</span>{" "}
                       <span className="font-mono text-[#c9962a]">· MUR {selectedSolo.price.toLocaleString()}</span>
                     </p>
@@ -731,13 +732,14 @@ export function AccessPassport() {
                     <SiWhatsapp className="w-3 h-3" />
                     {sendingGeneral ? "Sending..." : "Reserve via WhatsApp"}
                   </button>
+                  <LegalNote action="reserving" />
                 </div>
               </div>
 
               {/* Live pass preview for group tickets */}
               {selectedSolo && groupSize > 1 && (
                 <div className="border-t border-white/10 mt-8 pt-8">
-                  <p className="text-white/20 text-[9px] uppercase tracking-[0.25em] mb-5 text-center">
+                  <p className="text-white/60 text-[9px] uppercase tracking-[0.25em] mb-5 text-center">
                     Guest {previewGuest + 1} Pass · Updates Live
                   </p>
                   <div style={{ display: "flex", justifyContent: "center", overflow: "hidden" }}>
@@ -769,13 +771,13 @@ export function AccessPassport() {
               <p className="text-xs uppercase tracking-[0.2em] mb-6 font-semibold" style={{ color: "rgba(201,150,42,0.85)" }}>{eventDate} · {eventVenue}</p>
 
               {tableTypes.length === 0 ? (
-                <p className="text-white/30 text-sm">Table reservations for this night open soon — Solo Entry is available above.</p>
+                <p className="text-white/65 text-sm">Table reservations for this night open soon — Solo Entry is available above.</p>
               ) : allTablesSoldOut ? (
                 <div className="border border-[#c72d28]/30 bg-[#c72d28]/8 px-8 py-10 text-center max-w-lg">
                   <div className="font-black text-[#c72d28] mb-2" style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: "28px" }}>
                     TABLES FULLY BOOKED
                   </div>
-                  <p className="text-white/40 text-sm">All tables are taken — Solo Entry above is still open.</p>
+                  <p className="text-white/70 text-sm">All tables are taken — Solo Entry above is still open.</p>
                 </div>
               ) : (
                 <>
@@ -792,7 +794,7 @@ export function AccessPassport() {
                           aria-selected={active}
                           onClick={() => selectArea(area)}
                           className={`flex-1 sm:flex-none px-4 sm:px-8 py-3 text-[10px] uppercase tracking-[0.2em] font-bold transition-colors border-r border-white/15 last:border-r-0 ${
-                            active ? "bg-[#c9962a] text-black" : "text-white/50 hover:text-white"
+                            active ? "bg-[#c9962a] text-black" : "text-white/75 hover:text-white"
                           } ${left <= 0 && !active ? "opacity-50" : ""}`}
                         >
                           {ACCESS_AREA_LABELS[area]}
@@ -800,7 +802,7 @@ export function AccessPassport() {
                       );
                     })}
                   </div>
-                  {activeArea && <p className="text-white/70 text-sm leading-relaxed mb-6">{AREA_BLURBS[activeArea]}</p>}
+                  {activeArea && <p className="text-white/85 text-sm leading-relaxed mb-6">{AREA_BLURBS[activeArea]}</p>}
 
                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                     {areaTypes.map((t) => {
@@ -826,23 +828,23 @@ export function AccessPassport() {
                           <p className="text-[#c9962a] text-base font-mono font-semibold mb-1">{priceLine(t)}</p>
                           <p className="text-sm font-mono text-white/80 mb-4">{totalLine(t)}</p>
                           {t.description && (
-                            <p className="text-white/75 text-sm leading-relaxed mb-4 whitespace-pre-line">{t.description}</p>
+                            <p className="text-white/85 text-sm leading-relaxed mb-4 whitespace-pre-line">{t.description}</p>
                           )}
                           {soldOut ? (
                             <p className="text-[#c72d28] text-[11px] uppercase tracking-[0.2em] mb-3 font-bold">Sold Out</p>
                           ) : (
-                            <p className={`text-[11px] uppercase tracking-[0.2em] mb-3 font-semibold ${t.available <= 2 ? "text-[#c72d28]" : "text-white/60"}`}>
+                            <p className={`text-[11px] uppercase tracking-[0.2em] mb-3 font-semibold ${t.available <= 2 ? "text-[#c72d28]" : "text-white/80"}`}>
                               {t.available <= 2 ? "Only " : ""}{t.available} {t.available === 1 ? "table" : "tables"} remaining
                             </p>
                           )}
-                          <p className="text-[12px] text-white/60 font-medium">Entry tickets only · Drinks not included.</p>
+                          <p className="text-[12px] text-white/80 font-medium">Entry tickets only · Drinks not included.</p>
                         </button>
                       );
                     })}
                   </div>
 
                   {!selectedConfig && (
-                    <p className="text-center mt-6 text-white/55 text-sm">
+                    <p className="text-center mt-6 text-white/80 text-sm">
                       Pick an area, then a table, to fill in your group details and receive your passes.
                     </p>
                   )}
@@ -926,10 +928,10 @@ export function AccessPassport() {
                           {guest.photo ? (
                             <div className="flex items-center gap-3">
                               <img src={guest.photo} alt="" className="w-9 h-11 object-cover object-top" />
-                              <span className="text-white/35 text-[9px] uppercase tracking-[0.18em]">Photo ready · tap to change</span>
+                              <span className="text-white/70 text-[9px] uppercase tracking-[0.18em]">Photo ready · tap to change</span>
                             </div>
                           ) : (
-                            <span className="text-white/20 text-[9px] uppercase tracking-[0.2em]">Upload photo</span>
+                            <span className="text-white/60 text-[9px] uppercase tracking-[0.2em]">Upload photo</span>
                           )}
                         </button>
                       </div>
@@ -945,7 +947,7 @@ export function AccessPassport() {
                           placeholder="+230 5XXX XXXX"
                           className={inputCls}
                         />
-                        <p className="text-white/20 text-[9px] mt-1.5 uppercase tracking-[0.15em]">
+                        <p className="text-white/60 text-[9px] mt-1.5 uppercase tracking-[0.15em]">
                           {i === 0 ? "All your table's passes are sent here" : "Optional — for our records"}
                         </p>
                       </div>
@@ -958,7 +960,7 @@ export function AccessPassport() {
                       <p className="text-white text-base font-mono font-semibold">{accessTicketTypeFullLabel(selectedConfig)}</p>
                       <p className="text-[#c9962a] text-sm font-mono mt-0.5">{priceLine(selectedConfig)}</p>
                       <p className="text-white/80 text-sm font-mono font-semibold mt-1">MUR {selectedTotal.toLocaleString()} total</p>
-                      <p className="text-white/55 text-[11px] uppercase tracking-[0.15em] mt-1">
+                      <p className="text-white/80 text-[11px] uppercase tracking-[0.15em] mt-1">
                         {guests.length} {guests.length === 1 ? "pass" : "passes"}
                       </p>
                     </div>
@@ -971,11 +973,12 @@ export function AccessPassport() {
                       {sending ? "Confirming..." : "Confirm Table Reservation"}
                     </button>
                   </div>
+                  <LegalNote action="confirming a reservation" className="mt-4" />
                 </div>
 
                 {/* Live passport preview */}
                 <div className="lg:col-span-7 lg:sticky lg:top-8">
-                  <p className="text-white/20 text-[9px] uppercase tracking-[0.25em] mb-5">
+                  <p className="text-white/60 text-[9px] uppercase tracking-[0.25em] mb-5">
                     Guest {activeGuest + 1} Pass · Updates Live
                   </p>
                   <div style={{ display: "flex", justifyContent: "center", overflow: "hidden" }}>
@@ -1008,7 +1011,7 @@ export function AccessPassport() {
           <h2 className="text-white leading-none mb-4" style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: "clamp(48px, 7vw, 96px)" }}>
             THE NIGHTS SO FAR.
           </h2>
-          <p style={{ fontSize: "13px", color: "rgba(255,255,255,0.4)" }} className="mb-8">A glimpse into what ACCESS looks like.</p>
+          <p style={{ fontSize: "13px", color: "rgba(255,255,255,0.75)" }} className="mb-8">A glimpse into what ACCESS looks like.</p>
 
           <CamGalleryLinks className="mb-8" />
 
@@ -1017,7 +1020,7 @@ export function AccessPassport() {
               {pastAccessEvents.map((ev) => (
                 <div key={ev.id} className="flex items-center justify-between gap-4 px-5 py-4 border-b border-white/10 last:border-0">
                   <span className="text-white text-sm">{ev.name}</span>
-                  <span className="text-white/30 text-xs font-mono text-right">
+                  <span className="text-white/65 text-xs font-mono text-right">
                     {ev.date}{ev.venue ? ` · ${ev.venue}` : ""}
                   </span>
                 </div>
@@ -1033,7 +1036,7 @@ export function AccessPassport() {
                   key={ed.id}
                   onClick={() => selectGalleryEdition(ed.id)}
                   className={`px-4 py-2 text-[10px] uppercase tracking-[0.2em] font-bold border transition-colors ${
-                    galleryEdition === ed.id ? "border-[#c9962a] text-[#c9962a]" : "border-white/10 text-white/40 hover:text-white"
+                    galleryEdition === ed.id ? "border-[#c9962a] text-[#c9962a]" : "border-white/10 text-white/70 hover:text-white"
                   }`}
                 >
                   {ed.label}
@@ -1050,7 +1053,7 @@ export function AccessPassport() {
                   key={tab}
                   onClick={() => selectGalleryTab(tab)}
                   className={`px-8 py-3 text-[10px] uppercase tracking-[0.25em] font-bold transition-colors border-r border-white/10 last:border-0 ${
-                    galleryTab === tab ? "bg-[#c9962a] text-black" : "text-white/40 hover:text-white hover:bg-white/5"
+                    galleryTab === tab ? "bg-[#c9962a] text-black" : "text-white/70 hover:text-white hover:bg-white/5"
                   }`}
                 >
                   {tab}
@@ -1062,11 +1065,11 @@ export function AccessPassport() {
 
         {galleryLoading ? (
           <div className="flex items-center justify-center py-16">
-            <Loader2 className="w-5 h-5 text-white/30 animate-spin" />
+            <Loader2 className="w-5 h-5 text-white/65 animate-spin" />
           </div>
         ) : galleryItems.length === 0 ? (
           <div className="px-5 sm:px-6 lg:px-12 pb-16">
-            <p className="text-white/20 text-sm">No photos or videos yet.</p>
+            <p className="text-white/60 text-sm">No photos or videos yet.</p>
           </div>
         ) : (
           <>
@@ -1108,7 +1111,7 @@ export function AccessPassport() {
 
             {galleryFiltered.length === 0 && (
               <div className="px-5 sm:px-6 lg:px-12 pb-16">
-                <p className="text-white/20 text-sm">No {galleryTab} yet.</p>
+                <p className="text-white/60 text-sm">No {galleryTab} yet.</p>
               </div>
             )}
 
@@ -1116,11 +1119,11 @@ export function AccessPassport() {
               <div className="flex flex-col items-center gap-3 py-12">
                 <button
                   onClick={() => setGalleryVisibleCount((c) => c + GALLERY_PAGE_SIZE)}
-                  className="border border-white/15 text-white/50 hover:text-white hover:border-[#c9962a]/50 text-[10px] uppercase tracking-[0.25em] font-bold px-8 py-3.5 transition-colors"
+                  className="border border-white/15 text-white/75 hover:text-white hover:border-[#c9962a]/50 text-[10px] uppercase tracking-[0.25em] font-bold px-8 py-3.5 transition-colors"
                 >
                   Load More
                 </button>
-                <span className="text-white/20 text-[9px] uppercase tracking-[0.2em]">
+                <span className="text-white/60 text-[9px] uppercase tracking-[0.2em]">
                   {galleryDisplayed.length} of {galleryFiltered.length}
                 </span>
               </div>

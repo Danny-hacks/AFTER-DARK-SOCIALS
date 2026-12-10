@@ -1,4 +1,5 @@
 import { Mail, ArrowUpRight } from "lucide-react";
+import { LegalNote } from "@/components/legal-note";
 import { SiWhatsapp, SiInstagram, SiTiktok } from "react-icons/si";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
@@ -82,8 +83,8 @@ export default function ContactSection() {
     setFormData({ name: "", phone: "", enquiryType: "", eventDate: "", guests: "", message: "" });
   };
 
-  const field = "w-full bg-black border-0 border-b border-white/15 text-white placeholder:text-white/20 text-sm px-0 py-3 focus:outline-none focus:border-white/50 transition-colors";
-  const label = "block text-[9px] text-white/30 uppercase tracking-[0.3em] mb-2";
+  const field = "w-full bg-black border-0 border-b border-white/15 text-white placeholder:text-white/45 text-sm px-0 py-3 focus:outline-none focus:border-white/50 transition-colors";
+  const label = "block text-[9px] text-white/65 uppercase tracking-[0.3em] mb-2";
 
   return (
     <section
@@ -122,7 +123,7 @@ export default function ContactSection() {
             </h2>
 
             <p
-              className="text-white/40 leading-[1.8] mb-12 sm:mb-14 max-w-sm"
+              className="text-white/70 leading-[1.8] mb-12 sm:mb-14 max-w-sm"
               style={{ fontSize: "13px" }}
               data-testid="contact-description"
             >
@@ -142,29 +143,29 @@ export default function ContactSection() {
                 >
                   <div className="flex items-center gap-4">
                     <div className="w-7 h-7 border border-white/10 flex items-center justify-center flex-shrink-0 group-hover:border-[#c72d28]/40 transition-colors">
-                      <item.icon className="w-3 h-3 text-white/30 group-hover:text-[#c72d28] transition-colors" />
+                      <item.icon className="w-3 h-3 text-white/65 group-hover:text-[#c72d28] transition-colors" />
                     </div>
                     <div>
-                      <p className="text-[9px] text-white/25 uppercase tracking-[0.25em] mb-0.5">{item.label}</p>
-                      <p className="text-white/60 text-xs font-medium group-hover:text-white transition-colors">{item.value}</p>
+                      <p className="text-[9px] text-white/65 uppercase tracking-[0.25em] mb-0.5">{item.label}</p>
+                      <p className="text-white/80 text-xs font-medium group-hover:text-white transition-colors">{item.value}</p>
                     </div>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-white/20 group-hover:text-white/60 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-white/60 group-hover:text-white/80 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               ))}
             </div>
 
             {/* Community */}
             <div className="border-t border-white/10 pt-8" data-testid="community-section">
-              <p className="text-[9px] text-white/25 uppercase tracking-[0.3em] mb-3">Join the Community</p>
-              <p className="text-white/40 text-xs leading-relaxed mb-6">
+              <p className="text-[9px] text-white/65 uppercase tracking-[0.3em] mb-3">Join the Community</p>
+              <p className="text-white/70 text-xs leading-relaxed mb-6">
                 Be the first to know about upcoming events and connect with fellow ravers.
               </p>
               <a
                 href="https://chat.whatsapp.com/LSCbHsSjnDt17WyJF0KXtO"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-3 border border-white/15 text-white/50 text-[10px] uppercase tracking-[0.2em] font-bold px-5 py-3 hover:border-white/40 hover:text-white transition-all"
+                className="group w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-3 border border-white/15 text-white/75 text-[10px] uppercase tracking-[0.2em] font-bold px-5 py-3 hover:border-white/40 hover:text-white transition-all"
               >
                 <SiWhatsapp className="w-3.5 h-3.5" />
                 Join WhatsApp Group
@@ -174,12 +175,12 @@ export default function ContactSection() {
 
             {/* Social */}
             <div className="border-t border-white/10 pt-8 mt-8">
-              <p className="text-[9px] text-white/25 uppercase tracking-[0.3em] mb-5">Follow Us</p>
+              <p className="text-[9px] text-white/65 uppercase tracking-[0.3em] mb-5">Follow Us</p>
               <div className="flex gap-6">
                 <a
                   href="https://www.instagram.com/afterdarksocials.mu"
                   target="_blank" rel="noopener noreferrer"
-                  className="group flex items-center gap-2 text-white/30 hover:text-white text-[10px] uppercase tracking-[0.15em] transition-colors"
+                  className="group flex items-center gap-2 text-white/65 hover:text-white text-[10px] uppercase tracking-[0.15em] transition-colors"
                   data-testid="instagram-link"
                 >
                   <SiInstagram className="w-3.5 h-3.5" />
@@ -188,7 +189,7 @@ export default function ContactSection() {
                 <a
                   href="https://www.tiktok.com/@afterdarksocials.mu"
                   target="_blank" rel="noopener noreferrer"
-                  className="group flex items-center gap-2 text-white/30 hover:text-white text-[10px] uppercase tracking-[0.15em] transition-colors"
+                  className="group flex items-center gap-2 text-white/65 hover:text-white text-[10px] uppercase tracking-[0.15em] transition-colors"
                   data-testid="tiktok-link"
                 >
                   <SiTiktok className="w-3.5 h-3.5" />
@@ -281,9 +282,10 @@ export default function ContactSection() {
                   Send via WhatsApp
                   <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </button>
-                <p className="mt-4 text-[9px] text-white/20 uppercase tracking-[0.2em]">
+                <p className="mt-4 text-[9px] text-white/60 uppercase tracking-[0.2em]">
                   Opens WhatsApp with your enquiry pre-filled
                 </p>
+                <LegalNote action="sending an enquiry" className="mt-3" />
               </div>
 
             </form>

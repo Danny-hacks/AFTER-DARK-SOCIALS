@@ -88,7 +88,7 @@ export default function GalleryPage() {
           >
             THE<br />GALLERY.
           </h1>
-          <p className="text-white/30 text-sm max-w-md mb-12">
+          <p className="text-white/65 text-sm max-w-md mb-12">
             Moments from every edition — the crowd, the DJs, the energy, all captured.
           </p>
 
@@ -101,7 +101,7 @@ export default function GalleryPage() {
                 key={tab}
                 onClick={() => selectTab(tab)}
                 className={`px-8 py-3 text-[10px] uppercase tracking-[0.25em] font-bold transition-colors border-r border-white/10 last:border-0 ${
-                  mediaTab === tab ? "bg-white text-black" : "text-white/40 hover:text-white hover:bg-white/5"
+                  mediaTab === tab ? "bg-white text-black" : "text-white/70 hover:text-white hover:bg-white/5"
                 }`}
                 data-testid={`gallery-tab-${tab}`}
               >
@@ -120,7 +120,7 @@ export default function GalleryPage() {
                   className={`px-6 py-2.5 text-[10px] uppercase tracking-[0.2em] font-bold transition-colors border-r border-white/10 last:border-0 ${
                     activeFilter === f.key
                       ? 'bg-[#c72d28] text-white'
-                      : 'text-white/40 hover:text-white hover:bg-white/5'
+                      : 'text-white/70 hover:text-white hover:bg-white/5'
                   }`}
                   data-testid={`gallery-filter-${f.key}`}
                 >
@@ -135,7 +135,7 @@ export default function GalleryPage() {
         <div className="max-w-7xl mx-auto px-6 lg:px-12 pb-24">
           {isLoading ? (
             <div className="flex items-center justify-center py-24">
-              <Loader2 className="w-5 h-5 text-white/30 animate-spin" />
+              <Loader2 className="w-5 h-5 text-white/65 animate-spin" />
             </div>
           ) : (
             <div
@@ -179,7 +179,7 @@ export default function GalleryPage() {
                   )}
                   <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
                     <span className="text-[#c72d28] text-[9px] uppercase tracking-[0.25em] font-bold">{item.volume}</span>
-                    <span className="text-white/50 text-[10px] uppercase tracking-wider mt-0.5">{fmtDate(item.createdAt)}</span>
+                    <span className="text-white/75 text-[10px] uppercase tracking-wider mt-0.5">{fmtDate(item.createdAt)}</span>
                   </div>
                 </motion.button>
               ))}
@@ -187,7 +187,7 @@ export default function GalleryPage() {
           )}
 
           {!isLoading && filtered.length === 0 && (
-            <div className="text-center py-24 text-white/20 text-sm uppercase tracking-widest">
+            <div className="text-center py-24 text-white/60 text-sm uppercase tracking-widest">
               No {mediaTab} in this category yet.
             </div>
           )}
@@ -196,12 +196,12 @@ export default function GalleryPage() {
             <div className="flex flex-col items-center gap-3 mt-12">
               <button
                 onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                className="border border-white/15 text-white/50 hover:text-white hover:border-white/40 text-[10px] uppercase tracking-[0.25em] font-bold px-8 py-3.5 transition-colors w-full sm:w-auto"
+                className="border border-white/15 text-white/75 hover:text-white hover:border-white/40 text-[10px] uppercase tracking-[0.25em] font-bold px-8 py-3.5 transition-colors w-full sm:w-auto"
                 data-testid="gallery-load-more"
               >
                 Load More
               </button>
-              <span className="text-white/20 text-[9px] uppercase tracking-[0.2em]">
+              <span className="text-white/60 text-[9px] uppercase tracking-[0.2em]">
                 {displayed.length} of {filtered.length}
               </span>
             </div>
@@ -223,8 +223,8 @@ export default function GalleryPage() {
             renderCaption={(item, index) => (
               <>
                 <span className="text-[#c72d28] text-[9px] uppercase tracking-[0.25em] font-bold">{item.volume}</span>
-                <span className="text-white/20 text-[10px]">·</span>
-                <span className="text-white/30 text-[10px] uppercase tracking-wider">{fmtDate(item.createdAt)}</span>
+                <span className="text-white/60 text-[10px]">·</span>
+                <span className="text-white/65 text-[10px] uppercase tracking-wider">{fmtDate(item.createdAt)}</span>
               </>
             )}
           />

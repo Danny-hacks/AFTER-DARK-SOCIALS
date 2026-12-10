@@ -39,7 +39,7 @@ export function MediaLightbox<T extends LightboxItem>({
       transition={{ duration: 0.25 }}
     >
       <button
-        className="absolute top-6 right-6 text-white/50 hover:text-white transition-colors z-10"
+        className="absolute top-6 right-6 text-white/75 hover:text-white transition-colors z-10"
         onClick={onClose}
         data-testid="lightbox-close"
         aria-label="Close"
@@ -48,7 +48,7 @@ export function MediaLightbox<T extends LightboxItem>({
       </button>
 
       <button
-        className="absolute left-4 sm:left-8 text-white/30 hover:text-white transition-colors p-2 z-10"
+        className="absolute left-4 sm:left-8 text-white/65 hover:text-white transition-colors p-2 z-10"
         onClick={(e) => { e.stopPropagation(); onPrev(); }}
         data-testid="lightbox-prev"
         aria-label="Previous item"
@@ -91,12 +91,12 @@ export function MediaLightbox<T extends LightboxItem>({
         </AnimatePresence>
         <div className="mt-4 flex items-center gap-3">
           {renderCaption ? renderCaption(item, index, items.length) : null}
-          <span className="text-white/15 text-[10px] ml-auto">{index + 1} / {items.length}</span>
+          <span className="text-white/50 text-[10px] ml-auto">{index + 1} / {items.length}</span>
         </div>
       </div>
 
       <button
-        className="absolute right-4 sm:right-8 text-white/30 hover:text-white transition-colors p-2 z-10"
+        className="absolute right-4 sm:right-8 text-white/65 hover:text-white transition-colors p-2 z-10"
         onClick={(e) => { e.stopPropagation(); onNext(); }}
         data-testid="lightbox-next"
         aria-label="Next item"

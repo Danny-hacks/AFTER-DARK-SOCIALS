@@ -59,7 +59,7 @@ export default function AboutSection() {
           {/* Body — 5 cols */}
           <div className="lg:col-span-5 pt-10 pb-14 sm:pt-0 sm:pb-16 lg:pl-16 flex flex-col justify-end gap-5">
             <p
-              className="text-white/55 leading-[1.8]"
+              className="text-white/80 leading-[1.8]"
               style={{ fontSize: "14px" }}
               data-testid="about-description"
             >
@@ -69,7 +69,7 @@ export default function AboutSection() {
               dancing until the sun comes up.
             </p>
             <p
-              className="text-white/30 leading-[1.8]"
+              className="text-white/65 leading-[1.8]"
               style={{ fontSize: "13px" }}
               data-testid="about-description-2"
             >
@@ -79,7 +79,7 @@ export default function AboutSection() {
             </p>
             <button
               onClick={scrollToServices}
-              className="group self-start mt-1 inline-flex items-center gap-3 text-white/30 hover:text-white text-[10px] uppercase tracking-[0.25em] transition-colors font-medium"
+              className="group self-start mt-1 inline-flex items-center gap-3 text-white/65 hover:text-white text-[10px] uppercase tracking-[0.25em] transition-colors font-medium"
               data-testid="view-events-button"
             >
               See what we do
@@ -108,7 +108,7 @@ export default function AboutSection() {
               >
                 {stat.value}
               </div>
-              <div className="text-[9px] sm:text-[10px] text-white/25 uppercase tracking-[0.3em]">
+              <div className="text-[9px] sm:text-[10px] text-white/65 uppercase tracking-[0.3em]">
                 {stat.label}
               </div>
             </div>
@@ -132,7 +132,7 @@ export default function AboutSection() {
               </div>
               <div>
                 <h3 className="text-white font-semibold text-sm mb-1.5 tracking-wide">{item.title}</h3>
-                <p className="text-white/30 text-xs leading-relaxed">{item.desc}</p>
+                <p className="text-white/65 text-xs leading-relaxed">{item.desc}</p>
               </div>
             </div>
           ))}

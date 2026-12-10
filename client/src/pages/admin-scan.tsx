@@ -50,7 +50,7 @@ export default function AdminScanPage() {
   return (
     <AdminLayout title="QR Scanner">
       <div className="max-w-lg space-y-6">
-        <p className="text-white/30 text-xs">
+        <p className="text-white/65 text-xs">
           Scan any ticket's QR code — valid, unused tickets are checked in automatically. No need to open the specific event first.
         </p>
 
@@ -58,7 +58,7 @@ export default function AdminScanPage() {
 
         {recentlyCheckedIn.length > 0 && (
           <div>
-            <p className="text-white/30 text-[10px] uppercase tracking-[0.2em] mb-3">Recently Checked In</p>
+            <p className="text-white/65 text-[10px] uppercase tracking-[0.2em] mb-3">Recently Checked In</p>
             <div className="space-y-px">
               {recentlyCheckedIn.map((ticket) => (
                 <div
@@ -67,10 +67,10 @@ export default function AdminScanPage() {
                 >
                   <div className="min-w-0">
                     <p className="text-white text-sm truncate">{ticket.customerName}</p>
-                    <p className="text-white/30 text-xs font-mono mt-0.5">{ticket.referenceCode} · {ticket.ticketType}</p>
+                    <p className="text-white/65 text-xs font-mono mt-0.5">{ticket.referenceCode} · {ticket.ticketType}</p>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="flex items-center gap-1 text-white/20 text-[10px]">
+                    <span className="flex items-center gap-1 text-white/60 text-[10px]">
                       <Clock className="w-3 h-3" />
                       {new Date(ticket.usedAt!).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}
                     </span>

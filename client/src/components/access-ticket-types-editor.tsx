@@ -8,7 +8,7 @@ import type { AccessTicketTypeWithAvailability } from "@shared/accessTickets";
 
 const inputCls =
   "w-full bg-black border border-white/15 px-2.5 py-2 text-white text-xs focus:outline-none focus:border-[#c9962a]";
-const smallLabel = "block text-[8px] text-white/30 uppercase tracking-[0.2em] mb-1";
+const smallLabel = "block text-[8px] text-white/65 uppercase tracking-[0.2em] mb-1";
 
 type Draft = {
   label: string;
@@ -199,7 +199,7 @@ function TicketTypeRow({ type }: { type: AccessTicketTypeWithAvailability }) {
     <div className="border border-white/10 p-3 space-y-2">
       <DraftFields draft={draft} setDraft={setDraft} solo={type.area === ACCESS_SOLO_AREA} />
       <div className="flex items-center gap-3 flex-wrap">
-        <p className="text-[10px] text-white/30 flex-1">
+        <p className="text-[10px] text-white/65 flex-1">
           {type.used}/{type.capacity} booked · {type.pending} pending · {type.available} left
           {type.availableUntil && new Date(type.availableUntil).getTime() < Date.now() && <span className="text-[#c72d28]"> · ended</span>}
           {type.manualUsed !== null && <span className="text-[#c9962a]"> · override on</span>}
@@ -223,7 +223,7 @@ function TicketTypeRow({ type }: { type: AccessTicketTypeWithAvailability }) {
             if (confirm(msg)) remove.mutate();
           }}
           disabled={remove.isPending}
-          className="flex items-center gap-1 border border-white/15 text-white/40 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-2.5 py-1.5"
+          className="flex items-center gap-1 border border-white/15 text-white/70 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-2.5 py-1.5"
         >
           <Trash2 className="w-3 h-3" />
           Remove
@@ -255,7 +255,7 @@ function AddTicketType({ eventId, area, nextOrder }: { eventId: string; area: Op
     return (
       <button
         onClick={() => setOpen(true)}
-        className="flex items-center gap-1.5 text-white/40 hover:text-white text-[9px] uppercase tracking-[0.15em]"
+        className="flex items-center gap-1.5 text-white/70 hover:text-white text-[9px] uppercase tracking-[0.15em]"
       >
         <Plus className="w-3 h-3" />
         Add option
@@ -280,7 +280,7 @@ function AddTicketType({ eventId, area, nextOrder }: { eventId: string; area: Op
           {create.isPending && <Loader2 className="w-3 h-3 animate-spin" />}
           Add
         </button>
-        <button onClick={() => setOpen(false)} className="text-white/40 hover:text-white text-[9px] uppercase tracking-[0.15em] px-2">
+        <button onClick={() => setOpen(false)} className="text-white/70 hover:text-white text-[9px] uppercase tracking-[0.15em] px-2">
           Cancel
         </button>
       </div>
@@ -317,13 +317,13 @@ export function AccessTicketTypesEditor({ eventId }: { eventId: string }) {
   });
 
   if (isLoading) {
-    return <Loader2 className="w-4 h-4 text-white/30 animate-spin" />;
+    return <Loader2 className="w-4 h-4 text-white/65 animate-spin" />;
   }
 
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3 flex-wrap">
-        <p className="text-[10px] text-white/30 uppercase tracking-[0.2em] flex-1">
+        <p className="text-[10px] text-white/65 uppercase tracking-[0.2em] flex-1">
           Table options · {types.length}
         </p>
         <button
@@ -332,7 +332,7 @@ export function AccessTicketTypesEditor({ eventId }: { eventId: string }) {
             copyLast.mutate();
           }}
           disabled={copyLast.isPending}
-          className="flex items-center gap-1.5 border border-white/15 text-white/50 hover:border-white/40 hover:text-white text-[9px] uppercase tracking-[0.15em] px-3 py-2 disabled:opacity-50"
+          className="flex items-center gap-1.5 border border-white/15 text-white/75 hover:border-white/40 hover:text-white text-[9px] uppercase tracking-[0.15em] px-3 py-2 disabled:opacity-50"
         >
           {copyLast.isPending ? <Loader2 className="w-3 h-3 animate-spin" /> : <Copy className="w-3 h-3" />}
           Copy from last edition
@@ -343,7 +343,7 @@ export function AccessTicketTypesEditor({ eventId }: { eventId: string }) {
             standardSet.mutate();
           }}
           disabled={standardSet.isPending}
-          className="flex items-center gap-1.5 border border-white/15 text-white/50 hover:border-white/40 hover:text-white text-[9px] uppercase tracking-[0.15em] px-3 py-2 disabled:opacity-50"
+          className="flex items-center gap-1.5 border border-white/15 text-white/75 hover:border-white/40 hover:text-white text-[9px] uppercase tracking-[0.15em] px-3 py-2 disabled:opacity-50"
         >
           {standardSet.isPending ? <Loader2 className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
           Add standard set
@@ -351,14 +351,14 @@ export function AccessTicketTypesEditor({ eventId }: { eventId: string }) {
       </div>
       <div className="space-y-2">
         <p className="text-white text-xs font-medium uppercase tracking-[0.15em]">Solo Entry options</p>
-        <p className="text-white/20 text-[10px]">
+        <p className="text-white/60 text-[10px]">
           For a group ticket, set "People per ticket" (e.g. 5) — approving it generates that many passes. Leave empty to use the edition's early-bird / regular price instead.
         </p>
         {types.filter((t) => t.area === ACCESS_SOLO_AREA).map((t) => <TicketTypeRow key={t.id} type={t} />)}
         <AddTicketType eventId={eventId} area={ACCESS_SOLO_AREA} nextOrder={nextOrder} />
       </div>
 
-      <p className="text-white/20 text-[10px]"> "Per table" options book the whole table;
+      <p className="text-white/60 text-[10px]"> "Per table" options book the whole table;
         "Per person" lets guests pick how many (min–max). "Used override" replaces the booked count — leave blank for automatic.
       </p>
 
@@ -367,7 +367,7 @@ export function AccessTicketTypesEditor({ eventId }: { eventId: string }) {
         return (
           <div key={area} className="space-y-2">
             <p className="text-white text-xs font-medium uppercase tracking-[0.15em]">{ACCESS_AREA_LABELS[area]}</p>
-            {areaTypes.length === 0 && <p className="text-white/20 text-[10px]">No options — not bookable in this area.</p>}
+            {areaTypes.length === 0 && <p className="text-white/60 text-[10px]">No options — not bookable in this area.</p>}
             {areaTypes.map((t) => <TicketTypeRow key={t.id} type={t} />)}
             <AddTicketType eventId={eventId} area={area} nextOrder={nextOrder} />
           </div>

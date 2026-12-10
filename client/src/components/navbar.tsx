@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { SiInstagram } from "react-icons/si";
 import logoImage from "@assets/ChatGPT_Image_Jan_4,_2026,_09_11_18_AM_1767514346359.png";
@@ -7,8 +7,8 @@ import logoImage from "@assets/ChatGPT_Image_Jan_4,_2026,_09_11_18_AM_1767514346
 const navLinks = [
   { label: "About",    href: "/about" },
   { label: "Events",   href: "/events" },
-  { label: "ACCESS",   href: "/access" },
-  { label: "Gallery",  href: "/gallery" },
+  { label: "ACCESS",   href: "/access",  sub: [{ label: "ACCESS CAM", href: "/cam" }] },
+  { label: "Gallery",  href: "/gallery", sub: [{ label: "ACCESS CAM", href: "/cam" }] },
   { label: "Services", href: "/services" },
   { label: "Contact",  href: "/contact" },
 ];
@@ -51,25 +51,46 @@ export default function Navbar() {
           {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`text-xs uppercase tracking-[0.2em] font-medium transition-colors ${
-                  isActive(link.href) ? "text-white" : "text-white/50 hover:text-white"
-                }`}
-                data-testid={`nav-link-${link.label.toLowerCase()}`}
-              >
-                {link.label}
-                {isActive(link.href) && (
-                  <span className="block h-px bg-[#c72d28] mt-1 w-full" />
+              <div key={link.href} className="relative group">
+                <Link
+                  href={link.href}
+                  className={`flex items-start gap-1 text-xs uppercase tracking-[0.2em] font-medium transition-colors ${
+                    isActive(link.href) ? "text-white" : "text-white/75 hover:text-white"
+                  }`}
+                  data-testid={`nav-link-${link.label.toLowerCase()}`}
+                >
+                  <span>
+                    {link.label}
+                    {isActive(link.href) && (
+                      <span className="block h-px bg-[#c72d28] mt-1 w-full" />
+                    )}
+                  </span>
+                  {link.sub && <ChevronDown className="w-3 h-3 mt-0.5" aria-hidden="true" />}
+                </Link>
+                {link.sub && (
+                  // The padding bridges the gap so the menu stays open while the mouse moves down to it
+                  <div className="absolute left-1/2 -translate-x-1/2 top-full pt-4 invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity">
+                    <div className="bg-black border border-white/15 py-1 whitespace-nowrap">
+                      {link.sub.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          className="block px-5 py-3 text-xs uppercase tracking-[0.2em] font-medium text-white/80 hover:text-white hover:bg-white/10"
+                          data-testid={`nav-sublink-${link.label.toLowerCase()}`}
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
                 )}
-              </Link>
+              </div>
             ))}
             <a
               href="https://www.instagram.com/afterdarksocials.mu"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/40 hover:text-white transition-colors"
+              className="text-white/70 hover:text-white transition-colors"
               data-testid="nav-instagram-link"
               aria-label="Instagram"
             >
@@ -123,16 +144,27 @@ export default function Navbar() {
         >
           <div className="px-6 py-6">
             {navLinks.map((link) => (
+              <div key={link.href}>
               <Link
-                key={link.href}
                 href={link.href}
                 className={`block w-full text-left px-0 py-4 text-sm uppercase tracking-[0.2em] font-medium transition-colors border-b border-white/10 ${
-                  isActive(link.href) ? "text-white" : "text-white/50"
+                  isActive(link.href) ? "text-white" : "text-white/75"
                 }`}
                 data-testid={`mobile-nav-link-${link.label.toLowerCase()}`}
               >
                 {link.label}
               </Link>
+              {link.sub?.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="block pl-6 py-3.5 text-sm uppercase tracking-[0.2em] text-[#e6bf5c] border-b border-white/10"
+                  data-testid={`mobile-nav-sublink-${link.label.toLowerCase()}`}
+                >
+                  ↳ {item.label}
+                </Link>
+              ))}
+              </div>
             ))}
             <a
               href="https://chat.whatsapp.com/LSCbHsSjnDt17WyJF0KXtO"

@@ -30,7 +30,7 @@ export default function AdminEventsPage() {
     <AdminLayout title="Events">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <p className="text-white/40 text-xs uppercase tracking-[0.2em]">
+          <p className="text-white/70 text-xs uppercase tracking-[0.2em]">
             {events.length} total event{events.length !== 1 ? "s" : ""}
           </p>
         </div>
@@ -45,7 +45,7 @@ export default function AdminEventsPage() {
 
       {isLoading ? (
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-5 h-5 text-white/30 animate-spin" />
+          <Loader2 className="w-5 h-5 text-white/65 animate-spin" />
         </div>
       ) : (
         <>
@@ -59,7 +59,7 @@ export default function AdminEventsPage() {
           )}
           {past.length > 0 && (
             <section>
-              <p className="text-white/25 text-[9px] uppercase tracking-[0.3em] mb-4">Past</p>
+              <p className="text-white/65 text-[9px] uppercase tracking-[0.3em] mb-4">Past</p>
               <div className="space-y-px">
                 {past.map((ev) => <EventRow key={ev.id} event={ev} onDelete={(id) => deleteMutation.mutate(id)} deleting={deleteMutation.isPending} />)}
               </div>
@@ -67,7 +67,7 @@ export default function AdminEventsPage() {
           )}
           {events.length === 0 && (
             <div className="border border-white/10 p-12 text-center">
-              <p className="text-white/20 text-sm mb-4">No events yet.</p>
+              <p className="text-white/60 text-sm mb-4">No events yet.</p>
               <Link href="/admin/events/new" className="text-[#c72d28] text-xs uppercase tracking-[0.2em] hover:underline">
                 Create your first event
               </Link>
@@ -85,9 +85,9 @@ function EventRow({ event, onDelete, deleting }: { event: Event; onDelete: (id: 
       <div className="flex-1 min-w-0">
         <p className="text-white text-sm font-medium truncate">{event.name}</p>
         <div className="flex items-center gap-4 mt-1">
-          {event.date  && <span className="flex items-center gap-1.5 text-white/30 text-xs"><Calendar className="w-3 h-3" />{event.date}</span>}
-          {event.venue && <span className="flex items-center gap-1.5 text-white/30 text-xs"><MapPin className="w-3 h-3" />{event.venue}</span>}
-          <span className={`text-[9px] uppercase tracking-[0.2em] px-2 py-0.5 border ${event.isPast ? "border-white/10 text-white/20" : "border-[#c72d28]/30 text-[#c72d28]"}`}>
+          {event.date  && <span className="flex items-center gap-1.5 text-white/65 text-xs"><Calendar className="w-3 h-3" />{event.date}</span>}
+          {event.venue && <span className="flex items-center gap-1.5 text-white/65 text-xs"><MapPin className="w-3 h-3" />{event.venue}</span>}
+          <span className={`text-[9px] uppercase tracking-[0.2em] px-2 py-0.5 border ${event.isPast ? "border-white/10 text-white/60" : "border-[#c72d28]/30 text-[#c72d28]"}`}>
             {event.isPast ? "Past" : "Upcoming"}
           </span>
         </div>
@@ -95,7 +95,7 @@ function EventRow({ event, onDelete, deleting }: { event: Event; onDelete: (id: 
       <div className="flex items-center gap-2 flex-shrink-0">
         <Link
           href={`/admin/events/${event.id}`}
-          className="flex items-center gap-1.5 border border-white/15 text-white/50 hover:border-white/40 hover:text-white text-[10px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
+          className="flex items-center gap-1.5 border border-white/15 text-white/75 hover:border-white/40 hover:text-white text-[10px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
         >
           <Edit className="w-3 h-3" />
           Manage

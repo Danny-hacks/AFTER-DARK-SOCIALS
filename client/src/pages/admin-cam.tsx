@@ -15,9 +15,9 @@ type Status = "pending" | "approved" | "hidden";
 type AdminItem = CamItem & { status: Status; width: number; height: number };
 
 const heading = { fontFamily: "'Bebas Neue', Impact, sans-serif" };
-const label = "block text-[9px] text-[#c9962a]/70 uppercase tracking-[0.3em] mb-2";
+const label = "block text-[9px] text-[#c9962a]/90 uppercase tracking-[0.3em] mb-2";
 const input = "w-full bg-black border border-white/15 px-3 py-2 text-white text-sm focus:outline-none focus:border-[#c9962a]";
-const button = "inline-flex items-center gap-1.5 border border-white/20 hover:border-white/50 text-white/70 hover:text-white text-[9px] uppercase tracking-[0.15em] font-bold px-3 py-2 transition-colors disabled:opacity-40";
+const button = "inline-flex items-center gap-1.5 border border-white/20 hover:border-white/50 text-white/85 hover:text-white text-[9px] uppercase tracking-[0.15em] font-bold px-3 py-2 transition-colors disabled:opacity-40";
 
 // datetime-local wants "YYYY-MM-DDTHH:mm" in local time
 function toLocalInput(value: string | Date | null): string {
@@ -55,9 +55,9 @@ function CamAdmin() {
 
   if (!eventId) {
     return current && !current.eventId ? (
-      <p className="text-white/40 text-sm">Create an edition under ACCESS Events first.</p>
+      <p className="text-white/70 text-sm">Create an edition under ACCESS Events first.</p>
     ) : (
-      <Loader2 className="w-5 h-5 animate-spin text-white/30" />
+      <Loader2 className="w-5 h-5 animate-spin text-white/65" />
     );
   }
 
@@ -114,7 +114,7 @@ function Settings({ eventId }: { eventId: string }) {
   useEffect(() => { setOpensAt(savedOpens); }, [savedOpens]);
   useEffect(() => { setClosesAt(savedCloses); }, [savedCloses]);
 
-  if (!data || !settings) return <Loader2 className="w-5 h-5 animate-spin text-white/30" />;
+  if (!data || !settings) return <Loader2 className="w-5 h-5 animate-spin text-white/65" />;
 
   async function copy(text: string) {
     try {
@@ -178,7 +178,7 @@ function Settings({ eventId }: { eventId: string }) {
     ? { text: "Open — guests can post", color: "text-green-400" }
     : settings.enabled
       ? { text: "On, but outside its opening hours", color: "text-yellow-400" }
-      : { text: "Off", color: "text-white/40" };
+      : { text: "Off", color: "text-white/70" };
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -227,7 +227,7 @@ function Settings({ eventId }: { eventId: string }) {
           />
           <span>
             Show photos straight away
-            <span className="block text-white/35 text-xs">Untick to approve each one before it appears.</span>
+            <span className="block text-white/70 text-xs">Untick to approve each one before it appears.</span>
           </span>
         </label>
         <label className="flex items-start gap-3 text-sm cursor-pointer">
@@ -239,7 +239,7 @@ function Settings({ eventId }: { eventId: string }) {
           />
           <span>
             Show videos straight away
-            <span className="block text-white/35 text-xs">Unticked, each video waits for your approval below.</span>
+            <span className="block text-white/70 text-xs">Unticked, each video waits for your approval below.</span>
           </span>
         </label>
       </section>
@@ -259,7 +259,7 @@ function Settings({ eventId }: { eventId: string }) {
           ["Gallery (public)", galleryLink],
         ].map(([name, link]) => (
           <div key={name} className="flex items-center justify-between gap-2 py-2 border-t border-white/10">
-            <span className="text-xs text-white/70">{name}</span>
+            <span className="text-xs text-white/85">{name}</span>
             <span className="flex gap-2">
               <button onClick={() => copy(link)} className={button}><Copy className="w-3 h-3" /> Copy</button>
               <a href={link} target="_blank" rel="noopener noreferrer" className={button}><ExternalLink className="w-3 h-3" /> Open</a>
@@ -272,7 +272,7 @@ function Settings({ eventId }: { eventId: string }) {
               save.mutate({ regenerateSecret: true });
             }
           }}
-          className="text-white/30 hover:text-white text-[9px] uppercase tracking-[0.15em] underline mt-3"
+          className="text-white/65 hover:text-white text-[9px] uppercase tracking-[0.15em] underline mt-3"
         >
           Replace the link
         </button>
@@ -280,9 +280,9 @@ function Settings({ eventId }: { eventId: string }) {
 
       <section className="border border-white/10 p-5">
         <p className="text-2xl leading-none mb-1" style={heading}>Frames</p>
-        <p className="text-white/35 text-xs mb-4">Transparent PNGs. A new frame applies to shots taken from then on.</p>
+        <p className="text-white/70 text-xs mb-4">A transparent PNG, 1080 × 1440. A new frame applies to shots taken from then on.</p>
         <div className="flex gap-4">
-          {(["9x16", "3x4"] as const).map((ratio) => {
+          {(["3x4"] as CamRatio[]).map((ratio) => {
             const custom = ratio === "9x16" ? settings.frame9x16Path : settings.frame3x4Path;
             return (
               <div key={ratio} className="flex-1">
@@ -308,7 +308,7 @@ function Settings({ eventId }: { eventId: string }) {
                 {custom && (
                   <button
                     onClick={() => save.mutate({ [ratio === "9x16" ? "frame9x16Path" : "frame3x4Path"]: null })}
-                    className="text-white/30 hover:text-white text-[9px] uppercase tracking-[0.15em] underline mt-2"
+                    className="text-white/65 hover:text-white text-[9px] uppercase tracking-[0.15em] underline mt-2"
                   >
                     Use default
                   </button>
@@ -356,7 +356,7 @@ function Moderation({ eventId }: { eventId: string }) {
     <section>
       <div className="flex items-baseline gap-5 flex-wrap mb-4">
         <p className="text-3xl leading-none" style={heading}>Photos &amp; videos</p>
-        <p className="text-white/40 text-xs">
+        <p className="text-white/70 text-xs">
           {items.length} total · <span className="text-green-400">{count("approved")} showing</span> ·{" "}
           <span className="text-yellow-400">{count("pending")} waiting</span> · {count("hidden")} hidden
         </p>
@@ -367,7 +367,7 @@ function Moderation({ eventId }: { eventId: string }) {
           <button
             key={f}
             onClick={() => { setFilter(f); setSelected(new Set()); }}
-            className={`px-4 py-2 text-[9px] uppercase tracking-[0.2em] font-bold border ${filter === f ? "bg-[#c9962a] border-[#c9962a] text-black" : "border-white/15 text-white/40"}`}
+            className={`px-4 py-2 text-[9px] uppercase tracking-[0.2em] font-bold border ${filter === f ? "bg-[#c9962a] border-[#c9962a] text-black" : "border-white/15 text-white/70"}`}
           >
             {f === "pending" ? "Waiting" : f === "approved" ? "Showing" : f}
           </button>
@@ -382,7 +382,7 @@ function Moderation({ eventId }: { eventId: string }) {
         )}
         {chosen.length > 0 && (
           <>
-            <span className="text-white/50 text-xs">{chosen.length} selected</span>
+            <span className="text-white/75 text-xs">{chosen.length} selected</span>
             <button onClick={() => run(chosen, "approved")} className={button}><Check className="w-3 h-3" /> Approve</button>
             <button onClick={() => run(chosen, "hidden")} className={button}><EyeOff className="w-3 h-3" /> Hide</button>
             <button onClick={() => run(chosen, "delete")} className={button}><Trash2 className="w-3 h-3" /> Delete</button>
@@ -391,9 +391,9 @@ function Moderation({ eventId }: { eventId: string }) {
       </div>
 
       {isLoading ? (
-        <Loader2 className="w-5 h-5 animate-spin text-white/30" />
+        <Loader2 className="w-5 h-5 animate-spin text-white/65" />
       ) : shown.length === 0 ? (
-        <p className="text-white/25 text-sm">Nothing here yet.</p>
+        <p className="text-white/65 text-sm">Nothing here yet.</p>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3">
           {shown.map((item) => (
@@ -430,8 +430,8 @@ function Moderation({ eventId }: { eventId: string }) {
                   className="absolute top-2 left-2 w-5 h-5 accent-[#c9962a]"
                 />
               </div>
-              <p className="text-xs text-white/70 truncate mt-2">{item.displayName || "Guest"}</p>
-              <p className="text-[11px] text-white/35 truncate h-4">{item.caption}</p>
+              <p className="text-xs text-white/85 truncate mt-2">{item.displayName || "Guest"}</p>
+              <p className="text-[11px] text-white/70 truncate h-4">{item.caption}</p>
               <div className="flex gap-1.5 mt-2 flex-wrap">
                 {item.status !== "approved" && (
                   <button onClick={() => run([item.id], "approved")} className="bg-[#c9962a] text-black text-[9px] uppercase tracking-[0.1em] font-bold px-2.5 py-2">Approve</button>
@@ -443,7 +443,7 @@ function Moderation({ eventId }: { eventId: string }) {
               </div>
               <div className="flex gap-3 mt-2 text-[10px]">
                 <a href={`/api/admin/cam/media/${item.id}/original`} className="text-[#c9962a] underline" title={`${item.width} × ${item.height}, no frame`}>Original</a>
-                <a href={`${camImage(item.id, "display")}?download=1`} className="text-white/40 underline">With frame</a>
+                <a href={`${camImage(item.id, "display")}?download=1`} className="text-white/70 underline">With frame</a>
               </div>
             </div>
           ))}

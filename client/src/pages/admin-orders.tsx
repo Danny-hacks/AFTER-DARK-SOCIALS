@@ -223,8 +223,8 @@ export default function AdminOrdersPage() {
   const renderTicketRow = (t: TicketType) => (
     <div key={t.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div className="flex items-center gap-2 flex-wrap">
-        <p className="text-white/70 text-xs font-mono">{t.referenceCode}</p>
-        <span className={`text-[9px] uppercase tracking-[0.15em] px-2 py-0.5 border ${t.isUsed ? "border-white/10 text-white/20" : "border-green-500/30 text-green-400"}`}>
+        <p className="text-white/85 text-xs font-mono">{t.referenceCode}</p>
+        <span className={`text-[9px] uppercase tracking-[0.15em] px-2 py-0.5 border ${t.isUsed ? "border-white/10 text-white/60" : "border-green-500/30 text-green-400"}`}>
           {t.isUsed ? "Used" : "Valid"}
         </span>
         <span className={`text-[9px] uppercase tracking-[0.15em] px-2 py-0.5 border ${t.isDelivered ? "border-[#25D366]/30 text-[#25D366]" : "border-yellow-500/30 text-yellow-400"}`}>
@@ -234,7 +234,7 @@ export default function AdminOrdersPage() {
       <div className="flex items-center gap-2 shrink-0">
         <button
           onClick={() => { setViewingTicket(t); setAutoShareTicket(false); }}
-          className="flex items-center gap-1.5 border border-white/15 text-white/50 hover:border-white/40 hover:text-white text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
+          className="flex items-center gap-1.5 border border-white/15 text-white/75 hover:border-white/40 hover:text-white text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
         >
           <Eye className="w-3 h-3" />
           View/Share Ticket
@@ -263,7 +263,7 @@ export default function AdminOrdersPage() {
           onClick={() => { if (confirm(`Delete ticket ${t.referenceCode}? This cannot be undone.`)) deleteTicketMutation.mutate(t.id); }}
           disabled={deleteTicketMutation.isPending}
           title="Delete this ticket"
-          className="flex items-center gap-1.5 border border-white/15 text-white/30 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors disabled:opacity-40"
+          className="flex items-center gap-1.5 border border-white/15 text-white/65 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors disabled:opacity-40"
         >
           <Trash2 className="w-3 h-3" />
         </button>
@@ -278,9 +278,9 @@ export default function AdminOrdersPage() {
           <p className="text-white text-sm font-medium">{t.customerName}</p>
           <span className="text-[9px] uppercase tracking-[0.15em] px-2 py-0.5 border shrink-0 border-[#c9962a]/40 text-[#c9962a]">Manual</span>
         </div>
-        <div className="flex flex-wrap gap-4 text-white/30 text-xs">
+        <div className="flex flex-wrap gap-4 text-white/65 text-xs">
           {t.eventId && eventNameById.get(t.eventId) && (
-            <span className="text-white/50">{eventNameById.get(t.eventId)}</span>
+            <span className="text-white/75">{eventNameById.get(t.eventId)}</span>
           )}
           <span>{t.ticketType}</span>
           {t.paymentMethod && <span>{t.paymentMethod}</span>}
@@ -288,7 +288,7 @@ export default function AdminOrdersPage() {
           {t.customerPhone && <span>{t.customerPhone}</span>}
         </div>
         {t.createdAt && (
-          <p className="text-white/20 text-[10px] mt-1">
+          <p className="text-white/60 text-[10px] mt-1">
             Created {new Date(t.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
           </p>
         )}
@@ -303,31 +303,31 @@ export default function AdminOrdersPage() {
     <AdminLayout title="Orders">
       {/* Revenue — follows the event scope dropdown below */}
       <div className="border border-white/10 p-5 mb-3">
-        <p className="text-white/30 text-[9px] uppercase tracking-[0.2em] mb-4">Revenue · {scopeLabel}</p>
+        <p className="text-white/65 text-[9px] uppercase tracking-[0.2em] mb-4">Revenue · {scopeLabel}</p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
           <div>
             <p className="text-[#c9962a] font-black text-3xl leading-none mb-1" style={{ fontFamily: "'Bebas Neue', Impact, sans-serif" }}>
               Rs {scopedRevenue.revenue.toLocaleString()}
             </p>
-            <p className="text-white/30 text-[9px] uppercase tracking-[0.2em]">Confirmed revenue</p>
+            <p className="text-white/65 text-[9px] uppercase tracking-[0.2em]">Confirmed revenue</p>
           </div>
           <div>
             <p className="text-white font-black text-3xl leading-none mb-1" style={{ fontFamily: "'Bebas Neue', Impact, sans-serif" }}>
               {scopedRevenue.ticketsSold}
             </p>
-            <p className="text-white/30 text-[9px] uppercase tracking-[0.2em]">Tickets sold</p>
+            <p className="text-white/65 text-[9px] uppercase tracking-[0.2em]">Tickets sold</p>
           </div>
           <div>
             <p className="text-yellow-400/80 font-black text-3xl leading-none mb-1" style={{ fontFamily: "'Bebas Neue', Impact, sans-serif" }}>
               Rs {scopedRevenue.pending.toLocaleString()}
             </p>
-            <p className="text-white/30 text-[9px] uppercase tracking-[0.2em]">Pending (awaiting verification)</p>
+            <p className="text-white/65 text-[9px] uppercase tracking-[0.2em]">Pending (awaiting verification)</p>
           </div>
         </div>
 
         <button
           onClick={() => setShowBreakdown((v) => !v)}
-          className="mt-5 text-white/40 hover:text-white text-[9px] uppercase tracking-[0.2em] transition-colors"
+          className="mt-5 text-white/70 hover:text-white text-[9px] uppercase tracking-[0.2em] transition-colors"
         >
           {showBreakdown ? "Hide" : "Show"} revenue by event
         </button>
@@ -335,7 +335,7 @@ export default function AdminOrdersPage() {
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-white/30 text-[9px] uppercase tracking-[0.15em] text-left">
+                <tr className="text-white/65 text-[9px] uppercase tracking-[0.15em] text-left">
                   <th className="py-2 pr-4 font-normal">Event</th>
                   <th className="py-2 pr-4 font-normal text-right">Tickets sold</th>
                   <th className="py-2 pr-4 font-normal text-right">Revenue</th>
@@ -344,12 +344,12 @@ export default function AdminOrdersPage() {
               </thead>
               <tbody>
                 {revenueByEvent.rows.length === 0 ? (
-                  <tr><td colSpan={4} className="py-3 text-white/20">No sales yet.</td></tr>
+                  <tr><td colSpan={4} className="py-3 text-white/60">No sales yet.</td></tr>
                 ) : (
                   revenueByEvent.rows.map((r) => (
                     <tr key={r.id} className="border-t border-white/5">
-                      <td className="py-2 pr-4 text-white/70">{r.name}</td>
-                      <td className="py-2 pr-4 text-right text-white/50 font-mono">{r.ticketsSold}</td>
+                      <td className="py-2 pr-4 text-white/85">{r.name}</td>
+                      <td className="py-2 pr-4 text-right text-white/75 font-mono">{r.ticketsSold}</td>
                       <td className="py-2 pr-4 text-right text-[#c9962a] font-mono">Rs {r.revenue.toLocaleString()}</td>
                       <td className="py-2 text-right text-yellow-400/60 font-mono">Rs {r.pending.toLocaleString()}</td>
                     </tr>
@@ -376,7 +376,7 @@ export default function AdminOrdersPage() {
             className={`border p-4 text-left transition-colors ${filter === s ? "border-[#c72d28] bg-[#c72d28]/5" : "border-white/10 hover:border-white/20"}`}
           >
             <p className="text-white font-black text-2xl leading-none mb-1" style={{ fontFamily: "'Bebas Neue', Impact, sans-serif" }}>{counts[s]}</p>
-            <p className="text-white/30 text-[9px] uppercase tracking-[0.2em]">{s}</p>
+            <p className="text-white/65 text-[9px] uppercase tracking-[0.2em]">{s}</p>
           </button>
         ))}
       </div>
@@ -390,13 +390,13 @@ export default function AdminOrdersPage() {
       </div>
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
         <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/30" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/65" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, phone, email..."
-            className="w-full bg-[#0a0a0a] border border-white/15 text-white placeholder:text-white/20 text-sm pl-10 pr-4 py-3 focus:outline-none focus:border-white/40 transition-colors"
+            className="w-full bg-[#0a0a0a] border border-white/15 text-white placeholder:text-white/45 text-sm pl-10 pr-4 py-3 focus:outline-none focus:border-white/40 transition-colors"
           />
         </div>
         <select
@@ -425,11 +425,11 @@ export default function AdminOrdersPage() {
 
       {isLoading ? (
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-5 h-5 text-white/30 animate-spin" />
+          <Loader2 className="w-5 h-5 text-white/65 animate-spin" />
         </div>
       ) : listItems.length === 0 ? (
         <div className="border border-white/10 p-12 text-center">
-          <p className="text-white/20 text-sm">No orders found.</p>
+          <p className="text-white/60 text-sm">No orders found.</p>
         </div>
       ) : (
         <div className="space-y-px">
@@ -449,9 +449,9 @@ export default function AdminOrdersPage() {
                         "border-yellow-500/30 text-yellow-400"
                       }`}>{p.status}</span>
                     </div>
-                    <div className="flex flex-wrap gap-4 text-white/30 text-xs">
+                    <div className="flex flex-wrap gap-4 text-white/65 text-xs">
                       {p.eventId && eventNameById.get(p.eventId) && (
-                        <span className="text-white/50">{eventNameById.get(p.eventId)}</span>
+                        <span className="text-white/75">{eventNameById.get(p.eventId)}</span>
                       )}
                       <span>{p.ticketType}</span>
                       <span>{p.paymentMethod}</span>
@@ -459,12 +459,12 @@ export default function AdminOrdersPage() {
                       {p.customerPhone && <span>{p.customerPhone}</span>}
                     </div>
                     {p.guestNamesJson && (
-                      <p className="text-white/20 text-[10px] mt-1">
+                      <p className="text-white/60 text-[10px] mt-1">
                         Also for: {parseGuestNames(p.guestNamesJson).join(", ")}
                       </p>
                     )}
                     {p.createdAt && (
-                      <p className="text-white/20 text-[10px] mt-1">
+                      <p className="text-white/60 text-[10px] mt-1">
                         Ordered {new Date(p.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                       </p>
                     )}
@@ -487,7 +487,7 @@ export default function AdminOrdersPage() {
                         href={p.paymentProofUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 border border-white/15 text-white/40 hover:border-white/40 hover:text-white text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
+                        className="flex items-center gap-1.5 border border-white/15 text-white/70 hover:border-white/40 hover:text-white text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors"
                       >
                         <ExternalLink className="w-3 h-3" />
                         Proof
@@ -507,7 +507,7 @@ export default function AdminOrdersPage() {
                       onClick={() => { if (confirm(`Delete this ${p.status} request from ${p.customerName}? This also removes any tickets it generated and cannot be undone.`)) deletePurchaseMutation.mutate(p.id); }}
                       disabled={deletePurchaseMutation.isPending}
                       title="Delete this request"
-                      className="flex items-center gap-1.5 border border-white/15 text-white/30 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors disabled:opacity-40"
+                      className="flex items-center gap-1.5 border border-white/15 text-white/65 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors disabled:opacity-40"
                     >
                       <Trash2 className="w-3 h-3" />
                     </button>
@@ -525,7 +525,7 @@ export default function AdminOrdersPage() {
                           <SiWhatsapp className="w-3 h-3" />
                           Send all {orderTickets.length} tickets to buyer
                         </button>
-                        <span className="text-white/25 text-[10px]">
+                        <span className="text-white/65 text-[10px]">
                           {orderTickets.filter((t) => t.isDelivered).length}/{orderTickets.length} sent
                         </span>
                       </div>

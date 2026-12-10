@@ -19,7 +19,7 @@ export default function Footer() {
               data-testid="footer-brand-name"
             />
             <p
-              className="text-white/30 text-sm leading-relaxed max-w-xs"
+              className="text-white/65 text-sm leading-relaxed max-w-xs"
               data-testid="footer-description"
             >
               An unforgettable night of music and energy with unmatched vibes
@@ -30,7 +30,7 @@ export default function Footer() {
                 href="https://www.instagram.com/afterdarksocials.mu?igsh=M3FxdDR1bzd6MjJy&utm_source=qr"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/30 hover:text-white transition-colors"
+                className="text-white/65 hover:text-white transition-colors"
                 data-testid="footer-instagram"
                 aria-label="Instagram"
               >
@@ -40,7 +40,7 @@ export default function Footer() {
                 href="https://www.tiktok.com/@afterdarksocials.mu"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/30 hover:text-white transition-colors"
+                className="text-white/65 hover:text-white transition-colors"
                 data-testid="footer-tiktok"
                 aria-label="TikTok"
               >
@@ -50,7 +50,7 @@ export default function Footer() {
                 href="https://chat.whatsapp.com/LSCbHsSjnDt17WyJF0KXtO"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/30 hover:text-white transition-colors"
+                className="text-white/65 hover:text-white transition-colors"
                 data-testid="footer-whatsapp"
                 aria-label="WhatsApp community group"
               >
@@ -61,7 +61,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div data-testid="footer-quick-links">
-            <p className="text-[10px] text-white/30 uppercase tracking-[0.25em] mb-6">
+            <p className="text-[10px] text-white/65 uppercase tracking-[0.25em] mb-6">
               Navigate
             </p>
             <ul className="space-y-3">
@@ -76,7 +76,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-white/30 hover:text-white text-sm transition-colors"
+                    className="text-white/65 hover:text-white text-sm transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -87,7 +87,7 @@ export default function Footer() {
 
           {/* Legal */}
           <div data-testid="footer-legal-links">
-            <p className="text-[10px] text-white/30 uppercase tracking-[0.25em] mb-6">
+            <p className="text-[10px] text-white/65 uppercase tracking-[0.25em] mb-6">
               Legal
             </p>
             <ul className="space-y-3">
@@ -100,7 +100,7 @@ export default function Footer() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-white/30 hover:text-white text-sm transition-colors"
+                    className="text-white/65 hover:text-white text-sm transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -115,10 +115,10 @@ export default function Footer() {
           className="border-t border-white/10 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4"
           data-testid="footer-copyright"
         >
-          <p className="text-white/20 text-xs uppercase tracking-[0.2em]">
+          <p className="text-white/60 text-xs uppercase tracking-[0.2em]">
             &copy; 2026 AFTR. All rights reserved.
           </p>
-          <p className="text-white/20 text-xs uppercase tracking-[0.2em]">
+          <p className="text-white/60 text-xs uppercase tracking-[0.2em]">
             The rave that keeps the city awake.
           </p>
         </div>

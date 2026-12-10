@@ -79,7 +79,7 @@ export function SendAllTickets({
           {sending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <SiWhatsapp className="w-3.5 h-3.5" />}
           Send all {tickets.length} tickets to buyer
         </button>
-        <span className="text-white/30 text-xs">
+        <span className="text-white/65 text-xs">
           {buyerName}{buyerPhone ? ` · ${buyerPhone}` : " · no phone on this order"}
         </span>
       </div>

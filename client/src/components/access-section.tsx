@@ -79,7 +79,7 @@ export default function AccessSection() {
                 ACCESS
               </h2>
               <p
-                className="text-white/25 text-[10px] uppercase tracking-[0.4em] mt-1"
+                className="text-white/65 text-[10px] uppercase tracking-[0.4em] mt-1"
                 data-testid="access-subtitle"
               >
                 By After Dark Socials
@@ -88,7 +88,7 @@ export default function AccessSection() {
 
             {/* Description */}
             <p
-              className="text-white/55 leading-[1.8] mb-4"
+              className="text-white/80 leading-[1.8] mb-4"
               style={{ fontSize: "14px" }}
               data-testid="access-description"
             >
@@ -98,7 +98,7 @@ export default function AccessSection() {
               Mauritius' most discerning crowd.
             </p>
             <p
-              className="text-white/30 leading-[1.8] mb-8 sm:mb-10"
+              className="text-white/65 leading-[1.8] mb-8 sm:mb-10"
               style={{ fontSize: "13px" }}
             >
               Reserved seating. Premium service. A carefully curated atmosphere
@@ -110,7 +110,7 @@ export default function AccessSection() {
             <div className="grid grid-cols-2 gap-px bg-white/10 mb-8 sm:mb-10">
               {details.map((d) => (
                 <div key={d.label} className="bg-black p-4 sm:p-5">
-                  <p className="text-[9px] text-[#b8860b]/50 uppercase tracking-[0.25em] mb-1">{d.label}</p>
+                  <p className="text-[9px] text-[#b8860b]/85 uppercase tracking-[0.25em] mb-1">{d.label}</p>
                   <p className="text-white text-xs sm:text-sm font-medium">{d.value}</p>
                 </div>
               ))}
@@ -149,11 +149,11 @@ export default function AccessSection() {
                   <div className="flex items-start gap-4 sm:gap-6">
                     {/* Icon box */}
                     <div className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 border border-[#b8860b]/30 flex items-center justify-center group-hover:border-[#b8860b]/60 transition-colors mt-0.5">
-                      <exp.icon className="w-3.5 h-3.5 text-[#b8860b]/60 group-hover:text-[#b8860b] transition-colors" strokeWidth={1.5} />
+                      <exp.icon className="w-3.5 h-3.5 text-[#b8860b]/90 group-hover:text-[#b8860b] transition-colors" strokeWidth={1.5} />
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <p className="text-[9px] text-[#b8860b]/50 uppercase tracking-[0.3em] mb-2">
+                      <p className="text-[9px] text-[#b8860b]/85 uppercase tracking-[0.3em] mb-2">
                         {exp.time}
                       </p>
                       <h3
@@ -162,7 +162,7 @@ export default function AccessSection() {
                       >
                         {exp.title}
                       </h3>
-                      <p className="text-white/30 text-xs sm:text-sm leading-relaxed">
+                      <p className="text-white/65 text-xs sm:text-sm leading-relaxed">
                         {exp.description}
                       </p>
                     </div>
@@ -172,10 +172,10 @@ export default function AccessSection() {
 
               {/* Availability note */}
               <div className="bg-[#050505] border border-[#b8860b]/20 p-5 sm:p-6">
-                <p className="text-[9px] text-[#b8860b]/50 uppercase tracking-[0.25em] mb-2">
+                <p className="text-[9px] text-[#b8860b]/85 uppercase tracking-[0.25em] mb-2">
                   Availability
                 </p>
-                <p className="text-white/30 text-xs leading-relaxed">
+                <p className="text-white/65 text-xs leading-relaxed">
                   ACCESS experiences are limited and by booking only. DM us on
                   Instagram or use the contact form to secure your spot.
                 </p>

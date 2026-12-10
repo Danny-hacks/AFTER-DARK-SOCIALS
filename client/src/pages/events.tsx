@@ -35,28 +35,28 @@ function EventCard({ event }: { event: Event }) {
         </h2>
         <div className="flex flex-wrap gap-4 mb-5">
           {event.date && (
-            <div className="flex items-center gap-2 text-white/40 text-xs">
+            <div className="flex items-center gap-2 text-white/70 text-xs">
               <Calendar className="w-3 h-3" />
               <span>{event.date}</span>
             </div>
           )}
           {event.time && (
-            <div className="flex items-center gap-2 text-white/40 text-xs">
+            <div className="flex items-center gap-2 text-white/70 text-xs">
               <Clock className="w-3 h-3" />
               <span>{event.time}</span>
             </div>
           )}
           {event.venue && (
-            <div className="flex items-center gap-2 text-white/40 text-xs">
+            <div className="flex items-center gap-2 text-white/70 text-xs">
               <MapPin className="w-3 h-3" />
               <span>{event.venue}</span>
             </div>
           )}
         </div>
         {event.description && (
-          <p className="text-white/30 text-sm leading-relaxed mb-6 line-clamp-2">{event.description}</p>
+          <p className="text-white/65 text-sm leading-relaxed mb-6 line-clamp-2">{event.description}</p>
         )}
-        <div className="flex items-center gap-2 text-white/40 group-hover:text-white text-[10px] uppercase tracking-[0.2em] font-bold transition-colors">
+        <div className="flex items-center gap-2 text-white/70 group-hover:text-white text-[10px] uppercase tracking-[0.2em] font-bold transition-colors">
           Get Tickets
           <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </div>
@@ -89,7 +89,7 @@ function PastEventCard({ event }: { event: Event }) {
         )}
       </Link>
       <div className="p-6">
-        <p className="text-white/25 text-[9px] uppercase tracking-[0.35em] mb-2">Past · {event.date}</p>
+        <p className="text-white/65 text-[9px] uppercase tracking-[0.35em] mb-2">Past · {event.date}</p>
         <h2
           className="text-white leading-none mb-4 group-hover:text-white/80 transition-colors"
           style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: "clamp(24px, 3.5vw, 36px)" }}
@@ -99,7 +99,7 @@ function PastEventCard({ event }: { event: Event }) {
         <div className="flex items-center justify-between gap-3">
           <Link
             href={galleryHref}
-            className="flex items-center gap-2 text-white/40 hover:text-white text-[10px] uppercase tracking-[0.2em] font-bold transition-colors"
+            className="flex items-center gap-2 text-white/70 hover:text-white text-[10px] uppercase tracking-[0.2em] font-bold transition-colors"
           >
             <Images className="w-3.5 h-3.5" />
             View Gallery
@@ -107,7 +107,7 @@ function PastEventCard({ event }: { event: Event }) {
           </Link>
           <Link
             href={detailHref}
-            className="text-white/20 hover:text-white/60 text-[10px] uppercase tracking-[0.2em] transition-colors"
+            className="text-white/60 hover:text-white/80 text-[10px] uppercase tracking-[0.2em] transition-colors"
           >
             Event Details
           </Link>
@@ -134,14 +134,14 @@ function PastAccessCard({ accessEvent }: { accessEvent: AccessEvent }) {
         </div>
       )}
       <div className="p-6">
-        <p className="text-white/25 text-[9px] uppercase tracking-[0.35em] mb-2">Past · {accessEvent.date}</p>
+        <p className="text-white/65 text-[9px] uppercase tracking-[0.35em] mb-2">Past · {accessEvent.date}</p>
         <h2
           className="text-white leading-none mb-4 group-hover:text-white/80 transition-colors"
           style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: "clamp(24px, 3.5vw, 36px)" }}
         >
           {accessEvent.name}
         </h2>
-        <div className="flex items-center gap-2 text-white/40 group-hover:text-white text-[10px] uppercase tracking-[0.2em] font-bold transition-colors">
+        <div className="flex items-center gap-2 text-white/70 group-hover:text-white text-[10px] uppercase tracking-[0.2em] font-bold transition-colors">
           View ACCESS
           <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </div>
@@ -179,26 +179,26 @@ function AccessUpcomingCard({ accessEvent }: { accessEvent: AccessEvent }) {
         </h2>
         <div className="flex flex-wrap gap-4 mb-5">
           {accessEvent.date && (
-            <div className="flex items-center gap-2 text-white/40 text-xs">
+            <div className="flex items-center gap-2 text-white/70 text-xs">
               <Calendar className="w-3 h-3" />
               <span>{accessEvent.date}</span>
             </div>
           )}
           {accessEvent.time && (
-            <div className="flex items-center gap-2 text-white/40 text-xs">
+            <div className="flex items-center gap-2 text-white/70 text-xs">
               <Clock className="w-3 h-3" />
               <span>{accessEvent.time}</span>
             </div>
           )}
           {accessEvent.venue && (
-            <div className="flex items-center gap-2 text-white/40 text-xs">
+            <div className="flex items-center gap-2 text-white/70 text-xs">
               <MapPin className="w-3 h-3" />
               <span>{accessEvent.venue}</span>
             </div>
           )}
         </div>
         {accessEvent.description && (
-          <p className="text-white/30 text-sm leading-relaxed mb-6 line-clamp-2">{accessEvent.description}</p>
+          <p className="text-white/65 text-sm leading-relaxed mb-6 line-clamp-2">{accessEvent.description}</p>
         )}
         <div className="flex items-center gap-2 text-[#c9962a] group-hover:text-[#f5d76e] text-[10px] uppercase tracking-[0.2em] font-bold transition-colors">
           Reserve Your Table
@@ -260,7 +260,7 @@ export default function EventsPage() {
               TICKETS.
             </span>
           </h1>
-          <p className="text-white/40 text-sm leading-relaxed">
+          <p className="text-white/70 text-sm leading-relaxed">
             Every AFTR night is a new chapter. Secure your spot before it sells out.
           </p>
         </Reveal>
@@ -306,7 +306,7 @@ export default function EventsPage() {
             >
               COMING SOON.
             </p>
-            <p className="text-white/30 text-sm mb-10 max-w-sm">
+            <p className="text-white/65 text-sm mb-10 max-w-sm">
               Details dropping soon. Join the WhatsApp group to be first to know.
             </p>
             <a
@@ -327,7 +327,7 @@ export default function EventsPage() {
           <div id="past-events" className="mt-20 sm:mt-28 pt-16 border-t border-white/10 scroll-mt-24">
             <div className="flex items-center gap-4 mb-14">
               <span className="w-8 h-px bg-white/20" />
-              <span className="text-white/40 text-[10px] uppercase tracking-[0.35em]">Past Events</span>
+              <span className="text-white/70 text-[10px] uppercase tracking-[0.35em]">Past Events</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10">
               {past.map((event, idx) => (

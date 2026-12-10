@@ -78,7 +78,7 @@ export default function ServicesSection() {
             MORE THAN
             <br />A NIGHT OUT.
           </h2>
-          <p className="text-white/40 text-base leading-relaxed lg:pb-3">
+          <p className="text-white/70 text-base leading-relaxed lg:pb-3">
             From island-wide raves to intimate private experiences — After Dark
             Socials curates every kind of night. Whatever the occasion, we bring
             the energy.
@@ -101,7 +101,7 @@ export default function ServicesSection() {
               <div className="flex items-start justify-between mb-8">
                 <span
                   className={`text-[10px] uppercase tracking-[0.3em] font-bold ${
-                    service.accent ? "text-white/60" : "text-white/20"
+                    service.accent ? "text-white/80" : "text-white/60"
                   }`}
                 >
                   {service.number}
@@ -109,8 +109,8 @@ export default function ServicesSection() {
                 <span
                   className={`text-[10px] uppercase tracking-[0.2em] border px-3 py-1 ${
                     service.accent
-                      ? "border-white/30 text-white/70"
-                      : "border-white/10 text-white/30"
+                      ? "border-white/30 text-white/85"
+                      : "border-white/10 text-white/65"
                   }`}
                 >
                   {service.tag}
@@ -121,7 +121,7 @@ export default function ServicesSection() {
               <div className="flex-1">
                 <p
                   className={`text-xs uppercase tracking-[0.25em] mb-3 ${
-                    service.accent ? "text-white/70" : "text-[#c72d28]"
+                    service.accent ? "text-white/85" : "text-[#c72d28]"
                   }`}
                 >
                   {service.subtitle}
@@ -136,7 +136,7 @@ export default function ServicesSection() {
                 </h3>
                 <p
                   className={`text-sm leading-relaxed mb-10 ${
-                    service.accent ? "text-white/70" : "text-white/40"
+                    service.accent ? "text-white/85" : "text-white/70"
                   }`}
                 >
                   {service.description}
@@ -150,8 +150,8 @@ export default function ServicesSection() {
                   href={service.ctaTarget}
                   className={`group/btn inline-flex items-center gap-3 text-xs uppercase tracking-[0.2em] font-bold transition-colors ${
                     service.accent
-                      ? "text-white hover:text-white/70"
-                      : "text-white/40 hover:text-white"
+                      ? "text-white hover:text-white/85"
+                      : "text-white/70 hover:text-white"
                   }`}
                 >
                   {service.cta}
@@ -162,8 +162,8 @@ export default function ServicesSection() {
                   onClick={() => scrollTo(service.ctaTarget)}
                   className={`group/btn inline-flex items-center gap-3 text-xs uppercase tracking-[0.2em] font-bold transition-colors ${
                     service.accent
-                      ? "text-white hover:text-white/70"
-                      : "text-white/40 hover:text-white"
+                      ? "text-white hover:text-white/85"
+                      : "text-white/70 hover:text-white"
                   }`}
                 >
                   {service.cta}

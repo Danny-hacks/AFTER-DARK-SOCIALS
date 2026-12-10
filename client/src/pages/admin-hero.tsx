@@ -48,17 +48,17 @@ export default function AdminHeroPage() {
   return (
     <AdminLayout title="Hero Slider">
       <div className="mb-8">
-        <p className="text-white/40 text-xs uppercase tracking-[0.2em] mb-1">
+        <p className="text-white/70 text-xs uppercase tracking-[0.2em] mb-1">
           Manage the homepage hero background
         </p>
-        <p className="text-white/20 text-xs">
+        <p className="text-white/60 text-xs">
           Photos are automatically resized on upload. Videos must be MP4.
         </p>
       </div>
 
       {/* Upload */}
       <div className="bg-[#0a0a0a] border border-white/10 p-6 mb-8">
-        <p className="text-[10px] text-white/30 uppercase tracking-[0.2em] mb-5">Add New Slide</p>
+        <p className="text-[10px] text-white/65 uppercase tracking-[0.2em] mb-5">Add New Slide</p>
         <div className="flex flex-wrap gap-3">
           <ObjectUploader
             maxFileSize={20 * 1024 * 1024}
@@ -82,14 +82,14 @@ export default function AdminHeroPage() {
       {/* Slides */}
       <div className="border border-white/10">
         <div className="px-6 py-4 border-b border-white/10">
-          <p className="text-[10px] text-white/30 uppercase tracking-[0.2em]">Current Slides</p>
+          <p className="text-[10px] text-white/65 uppercase tracking-[0.2em]">Current Slides</p>
         </div>
         {isLoading ? (
           <div className="p-10 flex items-center justify-center">
-            <Loader2 className="w-5 h-5 text-white/30 animate-spin" />
+            <Loader2 className="w-5 h-5 text-white/65 animate-spin" />
           </div>
         ) : sorted.length === 0 ? (
-          <div className="p-10 text-white/20 text-xs uppercase tracking-widest text-center">
+          <div className="p-10 text-white/60 text-xs uppercase tracking-widest text-center">
             No slides yet. Upload your first image or video.
           </div>
         ) : (
@@ -111,7 +111,7 @@ export default function AdminHeroPage() {
                 <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
                   <button
                     onClick={() => updateMutation.mutate({ id: slide.id, data: { isActive: !slide.isActive } })}
-                    className="flex items-center gap-1.5 border border-white/20 hover:border-white/40 text-white/70 hover:text-white text-[9px] uppercase tracking-[0.15em] font-bold px-3 py-2 transition-colors"
+                    className="flex items-center gap-1.5 border border-white/20 hover:border-white/40 text-white/85 hover:text-white text-[9px] uppercase tracking-[0.15em] font-bold px-3 py-2 transition-colors"
                     data-testid={`toggle-slide-${slide.id}`}
                   >
                     {slide.isActive ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
@@ -127,17 +127,17 @@ export default function AdminHeroPage() {
                   </button>
                 </div>
                 <div className="absolute top-2 left-2 flex gap-1">
-                  <span className="text-[8px] uppercase tracking-[0.15em] font-bold px-2 py-0.5 bg-black/70 text-white/60 border border-white/10">
+                  <span className="text-[8px] uppercase tracking-[0.15em] font-bold px-2 py-0.5 bg-black/70 text-white/80 border border-white/10">
                     {slide.type}
                   </span>
                   {!slide.isActive && (
-                    <span className="text-[8px] uppercase tracking-[0.15em] font-bold px-2 py-0.5 bg-black/70 text-white/30 border border-white/10">
+                    <span className="text-[8px] uppercase tracking-[0.15em] font-bold px-2 py-0.5 bg-black/70 text-white/65 border border-white/10">
                       hidden
                     </span>
                   )}
                 </div>
                 <div className="absolute bottom-2 right-2">
-                  <span className="border border-white/20 text-white/40 text-[9px] uppercase tracking-[0.15em] px-2 py-0.5 bg-black/50">
+                  <span className="border border-white/20 text-white/70 text-[9px] uppercase tracking-[0.15em] px-2 py-0.5 bg-black/50">
                     #{index + 1}
                   </span>
                 </div>

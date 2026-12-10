@@ -32,7 +32,7 @@ function LoginScreen() {
     onError: () => toast({ title: "Invalid credentials", variant: "destructive" }),
   });
 
-  const inputCls = "w-full bg-transparent border border-white/15 text-white placeholder:text-white/25 text-sm px-4 py-3 focus:outline-none focus:border-white/40 transition-colors";
+  const inputCls = "w-full bg-transparent border border-white/15 text-white placeholder:text-white/45 text-sm px-4 py-3 focus:outline-none focus:border-white/40 transition-colors";
 
   return (
     <div className="min-h-screen bg-black flex items-center justify-center px-5">
@@ -106,7 +106,7 @@ function AdminSidebar({ onClose }: { onClose?: () => void }) {
               href={link.href}
               onClick={onClose}
               className={`flex items-center gap-3 px-6 py-3 text-[10px] uppercase tracking-[0.2em] font-bold transition-colors ${
-                active ? "text-white bg-white/5 border-r-2 border-[#c72d28]" : "text-white/35 hover:text-white hover:bg-white/[0.03]"
+                active ? "text-white bg-white/5 border-r-2 border-[#c72d28]" : "text-white/70 hover:text-white hover:bg-white/[0.03]"
               }`}
             >
               <link.icon className="w-3.5 h-3.5 flex-shrink-0" />
@@ -118,7 +118,7 @@ function AdminSidebar({ onClose }: { onClose?: () => void }) {
       <div className="p-6 border-t border-white/10">
         <button
           onClick={() => logoutMutation.mutate()}
-          className="flex items-center gap-2 text-white/25 hover:text-white text-[10px] uppercase tracking-[0.2em] transition-colors w-full"
+          className="flex items-center gap-2 text-white/65 hover:text-white text-[10px] uppercase tracking-[0.2em] transition-colors w-full"
         >
           <LogOut className="w-3.5 h-3.5" />
           Sign Out
@@ -187,39 +187,39 @@ function GlobalSearch() {
 
   return (
     <div ref={boxRef} className="relative w-full max-w-sm">
-      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/30 pointer-events-none" />
+      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/65 pointer-events-none" />
       <input
         type="text"
         value={query}
         onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
         onFocus={() => setOpen(true)}
         placeholder="Search orders, tickets, ACCESS..."
-        className="w-full bg-[#0a0a0a] border border-white/15 text-white placeholder:text-white/20 text-sm pl-9 pr-3 py-2.5 focus:outline-none focus:border-white/40 transition-colors"
+        className="w-full bg-[#0a0a0a] border border-white/15 text-white placeholder:text-white/45 text-sm pl-9 pr-3 py-2.5 focus:outline-none focus:border-white/40 transition-colors"
       />
 
       {open && debounced.length >= 2 && (
         <div className="absolute top-full left-0 right-0 mt-2 bg-[#0a0a0a] border border-white/15 shadow-2xl max-h-[70vh] overflow-y-auto z-50">
           {isFetching ? (
             <div className="flex items-center justify-center py-8">
-              <Loader2 className="w-4 h-4 text-white/30 animate-spin" />
+              <Loader2 className="w-4 h-4 text-white/65 animate-spin" />
             </div>
           ) : !hasResults ? (
-            <p className="text-white/20 text-xs text-center py-8">No matches for "{debounced}"</p>
+            <p className="text-white/60 text-xs text-center py-8">No matches for "{debounced}"</p>
           ) : (
             <>
               {purchases.length > 0 && (
                 <div className="py-2">
-                  <p className="text-white/25 text-[9px] uppercase tracking-[0.2em] px-4 pb-1.5">Ticket Orders</p>
+                  <p className="text-white/65 text-[9px] uppercase tracking-[0.2em] px-4 pb-1.5">Ticket Orders</p>
                   {purchases.map((p) => (
                     <button
                       key={p.id}
                       onClick={() => go(p.eventId ? `/admin/events/${p.eventId}?tab=orders&q=${encodeURIComponent(p.customerName)}` : `/admin/orders?q=${encodeURIComponent(p.customerName)}`)}
                       className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-white/[0.04] transition-colors text-left"
                     >
-                      <ShoppingBag className="w-3.5 h-3.5 text-white/30 shrink-0" />
+                      <ShoppingBag className="w-3.5 h-3.5 text-white/65 shrink-0" />
                       <div className="min-w-0 flex-1">
                         <p className="text-white text-xs truncate">{p.customerName}</p>
-                        <p className="text-white/30 text-[10px] truncate">{p.customerPhone} · {p.ticketType} · {p.eventName ?? "Unknown event"}</p>
+                        <p className="text-white/65 text-[10px] truncate">{p.customerPhone} · {p.ticketType} · {p.eventName ?? "Unknown event"}</p>
                       </div>
                       <span className={`text-[8px] uppercase tracking-[0.15em] px-1.5 py-0.5 border shrink-0 ${
                         p.status === "verified" ? "border-green-500/30 text-green-400" : p.status === "rejected" ? "border-red-500/30 text-red-400" : "border-yellow-500/30 text-yellow-400"
@@ -231,19 +231,19 @@ function GlobalSearch() {
 
               {tickets.length > 0 && (
                 <div className="py-2 border-t border-white/10">
-                  <p className="text-white/25 text-[9px] uppercase tracking-[0.2em] px-4 pb-1.5">Tickets</p>
+                  <p className="text-white/65 text-[9px] uppercase tracking-[0.2em] px-4 pb-1.5">Tickets</p>
                   {tickets.map((t) => (
                     <button
                       key={t.id}
                       onClick={() => go(t.eventId ? `/admin/events/${t.eventId}?tab=tickets&q=${encodeURIComponent(t.referenceCode)}` : `/admin/orders?q=${encodeURIComponent(t.customerName)}`)}
                       className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-white/[0.04] transition-colors text-left"
                     >
-                      <TicketIcon className="w-3.5 h-3.5 text-white/30 shrink-0" />
+                      <TicketIcon className="w-3.5 h-3.5 text-white/65 shrink-0" />
                       <div className="min-w-0 flex-1">
-                        <p className="text-white text-xs truncate">{t.customerName} <span className="text-white/30 font-mono">· {t.referenceCode}</span></p>
-                        <p className="text-white/30 text-[10px] truncate">{t.customerPhone} · {t.eventName ?? "Unknown event"}</p>
+                        <p className="text-white text-xs truncate">{t.customerName} <span className="text-white/65 font-mono">· {t.referenceCode}</span></p>
+                        <p className="text-white/65 text-[10px] truncate">{t.customerPhone} · {t.eventName ?? "Unknown event"}</p>
                       </div>
-                      <span className={`text-[8px] uppercase tracking-[0.15em] px-1.5 py-0.5 border shrink-0 ${t.isUsed ? "border-white/10 text-white/20" : "border-green-500/30 text-green-400"}`}>
+                      <span className={`text-[8px] uppercase tracking-[0.15em] px-1.5 py-0.5 border shrink-0 ${t.isUsed ? "border-white/10 text-white/60" : "border-green-500/30 text-green-400"}`}>
                         {t.isUsed ? "Used" : "Valid"}
                       </span>
                     </button>
@@ -253,19 +253,19 @@ function GlobalSearch() {
 
               {accessReservations.length > 0 && (
                 <div className="py-2 border-t border-white/10">
-                  <p className="text-white/25 text-[9px] uppercase tracking-[0.2em] px-4 pb-1.5">ACCESS</p>
+                  <p className="text-white/65 text-[9px] uppercase tracking-[0.2em] px-4 pb-1.5">ACCESS</p>
                   {accessReservations.map((r) => (
                     <button
                       key={r.id}
                       onClick={() => go(`/admin/access?q=${encodeURIComponent(r.matchedGuests[0]?.name ?? r.tableLabel)}`)}
                       className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-white/[0.04] transition-colors text-left"
                     >
-                      <ShieldCheck className="w-3.5 h-3.5 text-white/30 shrink-0" />
+                      <ShieldCheck className="w-3.5 h-3.5 text-white/65 shrink-0" />
                       <div className="min-w-0 flex-1">
                         <p className="text-white text-xs truncate">
                           {r.matchedGuests.length > 0 ? r.matchedGuests.map((g) => g.name).join(", ") : r.tableLabel}
                         </p>
-                        <p className="text-white/30 text-[10px] truncate">{r.tableLabel}</p>
+                        <p className="text-white/65 text-[10px] truncate">{r.tableLabel}</p>
                       </div>
                       <span className={`text-[8px] uppercase tracking-[0.15em] px-1.5 py-0.5 border shrink-0 ${
                         r.status === "approved" ? "border-green-500/30 text-green-400" : r.status === "rejected" ? "border-red-500/30 text-red-400" : "border-yellow-500/30 text-yellow-400"
@@ -294,7 +294,7 @@ export function AdminLayout({ children, title }: { children: React.ReactNode; ti
   if (isLoading) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center">
-        <Loader2 className="w-5 h-5 text-white/30 animate-spin" />
+        <Loader2 className="w-5 h-5 text-white/65 animate-spin" />
       </div>
     );
   }
@@ -326,7 +326,7 @@ export function AdminLayout({ children, title }: { children: React.ReactNode; ti
         <div className="border-b border-white/10 px-6 py-4 flex items-center gap-4 flex-wrap">
           <button
             onClick={() => setSidebarOpen(true)}
-            className="lg:hidden text-white/40 hover:text-white transition-colors"
+            className="lg:hidden text-white/70 hover:text-white transition-colors"
           >
             <Menu className="w-5 h-5" />
           </button>

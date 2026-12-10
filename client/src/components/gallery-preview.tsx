@@ -48,12 +48,12 @@ export default function GalleryPreview() {
             </h2>
           </div>
           <div className="sm:pb-3 max-w-xs">
-            <p className="text-white/40 text-sm leading-relaxed mb-6" data-testid="gallery-preview-subtext">
+            <p className="text-white/70 text-sm leading-relaxed mb-6" data-testid="gallery-preview-subtext">
               Every flash, every face, every memory — captured across every AFTR night.
             </p>
             <Link
               href="/gallery"
-              className="group inline-flex items-center gap-3 text-white/40 hover:text-white text-xs uppercase tracking-[0.2em] transition-colors font-medium"
+              className="group inline-flex items-center gap-3 text-white/70 hover:text-white text-xs uppercase tracking-[0.2em] transition-colors font-medium"
             >
               View all photos
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -84,7 +84,7 @@ export default function GalleryPreview() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
             <div className="absolute bottom-0 left-0 p-8">
               <span className="text-[#c72d28] text-[9px] uppercase tracking-[0.3em] font-bold block mb-1">{hero.volume}</span>
-              <span className="text-white/50 text-[10px] uppercase tracking-wider">{fmtDate(hero.createdAt)}</span>
+              <span className="text-white/75 text-[10px] uppercase tracking-wider">{fmtDate(hero.createdAt)}</span>
             </div>
           </div>
 
@@ -128,7 +128,7 @@ export default function GalleryPreview() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
             <div className="absolute bottom-0 left-0 p-5">
               <span className="text-[#c72d28] text-[9px] uppercase tracking-[0.3em] font-bold block mb-1">{hero.volume}</span>
-              <span className="text-white/50 text-[10px] uppercase tracking-wider">{fmtDate(hero.createdAt)}</span>
+              <span className="text-white/75 text-[10px] uppercase tracking-wider">{fmtDate(hero.createdAt)}</span>
             </div>
           </div>
           {rest.length > 0 && (

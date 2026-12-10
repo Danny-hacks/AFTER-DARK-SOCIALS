@@ -7,6 +7,8 @@ export interface CamShot {
   kind: CamKind;
   /** A selfie video, to be flipped so it matches what was on screen */
   mirrored?: boolean;
+  /** Apply the film look to the shared copy */
+  filter: boolean;
   ratio: CamRatio;
   caption: string;
   displayName: string;
@@ -87,6 +89,7 @@ export function useCamUploads(slug: string, key: string, deviceId: string) {
               ...ids,
               kind: next.kind,
               mirrored: next.mirrored,
+              filter: next.filter,
               ratio: next.ratio,
               caption: next.caption,
               displayName: next.displayName,

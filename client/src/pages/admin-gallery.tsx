@@ -94,10 +94,10 @@ export default function AdminGalleryPage() {
   return (
     <AdminLayout title="Gallery">
       <div className="mb-8">
-        <p className="text-white/40 text-xs uppercase tracking-[0.2em] mb-1">
+        <p className="text-white/70 text-xs uppercase tracking-[0.2em] mb-1">
           Upload and manage event photos & videos
         </p>
-        <p className="text-white/20 text-xs">
+        <p className="text-white/60 text-xs">
           Photos are automatically resized on upload; videos must be MP4. Both appear on the public Gallery page immediately.
         </p>
       </div>
@@ -116,7 +116,7 @@ export default function AdminGalleryPage() {
                 type="button"
                 onClick={() => setMediaType(t)}
                 className={`px-4 py-1.5 text-[9px] uppercase tracking-[0.2em] font-bold transition-colors ${
-                  mediaType === t ? "bg-[#c72d28] text-white" : "text-white/40 hover:text-white"
+                  mediaType === t ? "bg-[#c72d28] text-white" : "text-white/70 hover:text-white"
                 }`}
               >
                 {t === "video" ? "Video" : "Photo"}
@@ -127,7 +127,7 @@ export default function AdminGalleryPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
           <div>
-            <label className="block text-[9px] text-white/30 uppercase tracking-[0.2em] mb-2">Volume</label>
+            <label className="block text-[9px] text-white/65 uppercase tracking-[0.2em] mb-2">Volume</label>
             <select
               value={showAllVolumes ? ALL_VOLUMES : useCustomVolume ? CUSTOM_VOLUME : volume}
               onChange={(e) => {
@@ -161,21 +161,21 @@ export default function AdminGalleryPage() {
                 onChange={(e) => setVolume(e.target.value)}
                 placeholder="e.g. VOL. 4"
                 autoFocus
-                className="mt-2 w-full bg-black border border-white/15 text-white placeholder:text-white/20 text-sm px-3 py-2.5 focus:outline-none focus:border-white/40"
+                className="mt-2 w-full bg-black border border-white/15 text-white placeholder:text-white/45 text-sm px-3 py-2.5 focus:outline-none focus:border-white/40"
               />
             )}
-            <p className="text-white/20 text-[10px] mt-1.5">
+            <p className="text-white/60 text-[10px] mt-1.5">
               Also filters the list below to just that volume's photos. Options are pulled from each event's Volume Tag.
             </p>
           </div>
           <div>
-            <label className="block text-[9px] text-white/30 uppercase tracking-[0.2em] mb-2">Alt Text (optional)</label>
+            <label className="block text-[9px] text-white/65 uppercase tracking-[0.2em] mb-2">Alt Text (optional)</label>
             <input
               type="text"
               value={alt}
               onChange={(e) => setAlt(e.target.value)}
               placeholder="AFTR Vol. 3 — The Crowd"
-              className="w-full bg-black border border-white/15 text-white placeholder:text-white/20 text-sm px-3 py-2.5 focus:outline-none focus:border-white/40"
+              className="w-full bg-black border border-white/15 text-white placeholder:text-white/45 text-sm px-3 py-2.5 focus:outline-none focus:border-white/40"
             />
           </div>
         </div>
@@ -199,22 +199,22 @@ export default function AdminGalleryPage() {
       </div>
 
       {/* Photo list — filtered to the selected volume above, unless "All Volumes" is picked */}
-      <p className="text-white/20 text-xs mb-3">
+      <p className="text-white/60 text-xs mb-3">
         {showAllVolumes || !volume
           ? `${filteredPhotos.length} photo${filteredPhotos.length !== 1 ? "s" : ""} · all volumes`
           : `${filteredPhotos.length} photo${filteredPhotos.length !== 1 ? "s" : ""} in ${volume}`}
       </p>
       {isLoading ? (
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-5 h-5 text-white/30 animate-spin" />
+          <Loader2 className="w-5 h-5 text-white/65 animate-spin" />
         </div>
       ) : photos.length === 0 ? (
         <div className="border border-white/10 p-12 text-center">
-          <p className="text-white/20 text-sm">No photos yet. Upload your first one above.</p>
+          <p className="text-white/60 text-sm">No photos yet. Upload your first one above.</p>
         </div>
       ) : filteredPhotos.length === 0 ? (
         <div className="border border-white/10 p-12 text-center">
-          <p className="text-white/20 text-sm">No photos in {volume} yet.</p>
+          <p className="text-white/60 text-sm">No photos in {volume} yet.</p>
         </div>
       ) : (
         <div className="space-y-px">
@@ -232,9 +232,9 @@ export default function AdminGalleryPage() {
               )}
               <div className="flex-1 min-w-0">
                 <p className="text-white text-sm truncate">{photo.alt || "(no alt text)"}</p>
-                <div className="flex items-center gap-3 text-white/30 text-xs mt-1">
+                <div className="flex items-center gap-3 text-white/65 text-xs mt-1">
                   <span className="text-[#c72d28]">{photo.volume}</span>
-                  {photo.type === "video" && <span className="text-white/40 uppercase tracking-wider text-[9px]">Video</span>}
+                  {photo.type === "video" && <span className="text-white/70 uppercase tracking-wider text-[9px]">Video</span>}
                   <span>Order:</span>
                   <input
                     type="number"
@@ -252,7 +252,7 @@ export default function AdminGalleryPage() {
               <button
                 onClick={() => deleteMutation.mutate(photo.id)}
                 disabled={deleteMutation.isPending}
-                className="flex items-center gap-1.5 border border-white/15 text-white/40 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors shrink-0"
+                className="flex items-center gap-1.5 border border-white/15 text-white/70 hover:border-red-500/50 hover:text-red-400 text-[9px] uppercase tracking-[0.15em] px-3 py-2 transition-colors shrink-0"
               >
                 <Trash2 className="w-3 h-3" />
                 Delete
