@@ -32,15 +32,15 @@ export function timeAgo(iso: string, now = Date.now()): string {
 }
 
 /**
- * Save an image on a phone or computer. Phones get the share sheet (which has
- * "Save Image"); everything else gets a normal download.
+ * Save a photo or video on a phone or computer. Phones get the share sheet
+ * (which has "Save Image" / "Save Video"); everything else gets a download.
  */
-export async function saveImage(url: string, fileName: string) {
+export async function saveMedia(url: string, fileName: string) {
   const isTouch = window.matchMedia?.("(pointer: coarse)").matches;
   if (isTouch && navigator.canShare) {
     try {
       const blob = await (await fetch(url)).blob();
-      const file = new File([blob], fileName, { type: "image/jpeg" });
+      const file = new File([blob], fileName, { type: fileName.endsWith(".mp4") ? "video/mp4" : "image/jpeg" });
       if (navigator.canShare({ files: [file] })) {
         await navigator.share({ files: [file] });
         return;

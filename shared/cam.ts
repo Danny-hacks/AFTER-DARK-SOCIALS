@@ -7,11 +7,16 @@ export const CAM_RATIOS = {
 export type CamRatio = keyof typeof CAM_RATIOS;
 
 export const CAM_MAX_BYTES = 15 * 1024 * 1024;
+export const CAM_MAX_VIDEO_BYTES = 100 * 1024 * 1024;
+export const CAM_MAX_VIDEO_SECONDS = 30;
 export const CAM_MAX_PER_DEVICE = 20;
 export const CAM_CAPTION_MAX = 60;
 
+export type CamKind = "photo" | "video";
+
 export interface CamItem {
   id: string;
+  type: CamKind;
   ratio: CamRatio;
   displayName: string | null;
   caption: string | null;

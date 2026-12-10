@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { CamRatio } from "@shared/cam";
+import type { CamKind, CamRatio } from "@shared/cam";
 import { randomId } from "@/lib/cam";
 
 export interface CamShot {
   blob: Blob;
+  kind: CamKind;
+  /** A selfie video, to be flipped so it matches what was on screen */
+  mirrored?: boolean;
   ratio: CamRatio;
   caption: string;
   displayName: string;
@@ -41,7 +44,7 @@ function put(url: string, blob: Blob, onProgress: (fraction: number) => void) {
     xhr.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total);
     xhr.onload = () => (xhr.status < 300 ? resolve() : reject(new Error(`Upload failed (${xhr.status})`)));
     xhr.onerror = () => reject(new Error("Network error"));
-    xhr.timeout = 120_000;
+    xhr.timeout = blob.type.startsWith("video/") ? 600_000 : 120_000;
     xhr.ontimeout = () => reject(new Error("Timed out"));
     xhr.send(blob);
   });
@@ -82,6 +85,8 @@ export function useCamUploads(slug: string, key: string, deviceId: string) {
             await put(result.uploadURL, next.blob, (f) => update(next.id, { progress: Math.round(f * 90) }));
             result = await post(`${base}/complete`, {
               ...ids,
+              kind: next.kind,
+              mirrored: next.mirrored,
               ratio: next.ratio,
               caption: next.caption,
               displayName: next.displayName,
@@ -97,7 +102,7 @@ export function useCamUploads(slug: string, key: string, deviceId: string) {
             update(next.id, {
               state: "failed",
               canRetry: !refused,
-              error: refused ? (e as Error).message : "No connection — your photo is saved here",
+              error: refused ? (e as Error).message : `No connection — your ${next.kind} is saved here`,
             });
             return;
           }

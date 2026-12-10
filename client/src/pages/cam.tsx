@@ -3,12 +3,19 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearch } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { ImageUp, Images, Loader2, RefreshCw, SwitchCamera, Zap, ZapOff, Check } from "lucide-react";
-import { CAM_CAPTION_MAX, CAM_MAX_BYTES, CAM_RATIOS, type CamInfo, type CamRatio } from "@shared/cam";
+import {
+  CAM_CAPTION_MAX, CAM_MAX_BYTES, CAM_MAX_VIDEO_BYTES, CAM_MAX_VIDEO_SECONDS, CAM_RATIOS,
+  type CamInfo, type CamKind, type CamRatio,
+} from "@shared/cam";
 import { CAM_FONT, CAM_GRADIENT, randomId, remember } from "@/lib/cam";
 import { useCamUploads, type CamUpload } from "@/hooks/use-cam-uploads";
 import { usePageTitle } from "@/hooks/use-page-title";
 
+const HOLD_MS = 350; // shorter than this is a photo, longer starts a video
+
 interface Shot {
+  kind: CamKind;
+  mirrored?: boolean;
   blob: Blob;
   url: string;
   ratio: CamRatio;
@@ -22,6 +29,34 @@ function getDeviceId(): string {
   return id;
 }
 
+const ratioOf = (width: number, height: number): CamRatio => (height / width > 1.55 ? "9x16" : "3x4");
+
+/** iPhones record MP4; some Android browsers only WebM. Empty means let the browser pick. */
+const recordingType = () =>
+  ["video/mp4;codecs=avc1,mp4a", "video/mp4", "video/webm;codecs=vp8,opus", "video/webm"].find((t) =>
+    window.MediaRecorder?.isTypeSupported(t),
+  ) ?? "";
+
+/** A video picked from the phone. */
+async function readPickedVideo(file: File): Promise<Shot> {
+  if (file.size > CAM_MAX_VIDEO_BYTES) throw new Error("That video is too large (100 MB max)");
+  const url = URL.createObjectURL(file);
+  const video = document.createElement("video");
+  video.preload = "metadata";
+  await new Promise<void>((resolve) => {
+    video.onloadedmetadata = () => resolve();
+    video.onerror = () => resolve(); // the server can still read formats this phone can't preview
+    setTimeout(resolve, 5000);
+    video.src = url;
+  });
+  if (Number.isFinite(video.duration) && video.duration > CAM_MAX_VIDEO_SECONDS + 1) {
+    URL.revokeObjectURL(url);
+    throw new Error(`Videos can be up to ${CAM_MAX_VIDEO_SECONDS} seconds — trim it and try again`);
+  }
+  const ratio = video.videoWidth ? ratioOf(video.videoWidth, video.videoHeight) : "9x16";
+  return { kind: "video", blob: file, url, ratio };
+}
+
 const toJpeg = (canvas: HTMLCanvasElement) =>
   new Promise<Blob>((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Couldn't read that photo"))), "image/jpeg", 0.95),
@@ -33,9 +68,9 @@ async function readPickedPhoto(file: File): Promise<Shot> {
   const img = new Image();
   img.src = url;
   await img.decode();
-  const ratio: CamRatio = img.naturalHeight / img.naturalWidth > 1.55 ? "9x16" : "3x4";
+  const ratio = ratioOf(img.naturalWidth, img.naturalHeight);
   if (["image/jpeg", "image/png", "image/webp"].includes(file.type) && file.size <= CAM_MAX_BYTES) {
-    return { blob: file, url, ratio };
+    return { kind: "photo", blob: file, url, ratio };
   }
   // HEIC or very large: re-draw as a JPEG
   const scale = Math.min(1, 4096 / Math.max(img.naturalWidth, img.naturalHeight));
@@ -45,7 +80,7 @@ async function readPickedPhoto(file: File): Promise<Shot> {
   canvas.getContext("2d")!.drawImage(img, 0, 0, canvas.width, canvas.height);
   const blob = await toJpeg(canvas);
   URL.revokeObjectURL(url);
-  return { blob, url: URL.createObjectURL(blob), ratio };
+  return { kind: "photo", blob, url: URL.createObjectURL(blob), ratio };
 }
 
 export default function CamPage() {
@@ -65,7 +100,6 @@ export default function CamPage() {
   });
 
   const [name, setName] = useState(() => remember.get("cam-name") ?? "");
-  const [joined, setJoined] = useState(() => remember.get("cam-joined") === "1");
 
   if (isLoading) {
     return (
@@ -99,49 +133,6 @@ export default function CamPage() {
         <Link href={`/gallery/${slug}`} className="border border-white/25 px-6 py-3 text-xs uppercase tracking-[0.2em] font-bold">
           See the gallery
         </Link>
-      </Screen>
-    );
-  }
-
-  if (!joined) {
-    return (
-      <Screen>
-        <Title />
-        <p className="text-white/50 text-sm mb-8">
-          Your shots, live on the big screen{info.venue ? ` at ${info.venue}` : ""}.
-        </p>
-        <form
-          className="w-full max-w-xs"
-          onSubmit={(e) => {
-            e.preventDefault();
-            remember.set("cam-name", name.trim());
-            remember.set("cam-joined", "1");
-            setJoined(true);
-          }}
-        >
-          <label htmlFor="cam-name" className="block text-left text-[11px] uppercase tracking-[0.2em] text-[#e6bf5c] mb-2">
-            Your name or Instagram (optional)
-          </label>
-          <input
-            id="cam-name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            maxLength={30}
-            placeholder="@yourhandle"
-            autoComplete="nickname"
-            className="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-base text-white placeholder:text-white/25 focus:outline-none focus:border-[#e6bf5c]"
-          />
-          <button
-            type="submit"
-            className="w-full mt-4 rounded-xl py-4 text-sm uppercase tracking-[0.2em] font-bold text-black"
-            style={{ background: CAM_GRADIENT }}
-          >
-            Open camera
-          </button>
-          <p className="text-white/40 text-xs mt-4 leading-relaxed">
-            Your photos may appear on the live wall and After Dark Socials' pages.
-          </p>
-        </form>
       </Screen>
     );
   }
@@ -192,6 +183,12 @@ function Camera({ slug, camKey, name, onNameChange }: { slug: string; camKey: st
   const [shot, setShot] = useState<Shot | null>(null);
   const [caption, setCaption] = useState("");
   const [error, setError] = useState("");
+  const [recording, setRecording] = useState(false);
+  const [seconds, setSeconds] = useState(0);
+  const [soundOn, setSoundOn] = useState(false);
+  const holdTimer = useRef<number>();
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const holding = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -201,11 +198,12 @@ function Camera({ slug, camKey, name, onNameChange }: { slug: string; camKey: st
 
     (async () => {
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          audio: false,
-          // Ask for the most the camera offers; it gives what it can
-          video: { facingMode: { ideal: facing }, width: { ideal: 3840 }, height: { ideal: 2160 } },
-        });
+        // Ask for the most the camera offers; it gives what it can
+        const wanted = { facingMode: { ideal: facing }, width: { ideal: 3840 }, height: { ideal: 2160 } };
+        // The microphone is for videos; without it the camera still works
+        const stream = await navigator.mediaDevices
+          .getUserMedia({ audio: true, video: wanted })
+          .catch(() => navigator.mediaDevices.getUserMedia({ audio: false, video: wanted }));
         if (cancelled) {
           stream.getTracks().forEach((t) => t.stop());
           return;
@@ -224,6 +222,7 @@ function Camera({ slug, camKey, name, onNameChange }: { slug: string; camKey: st
 
     return () => {
       cancelled = true;
+      stopRecording();
       streamRef.current?.getTracks().forEach((t) => t.stop());
       streamRef.current = null;
     };
@@ -232,7 +231,10 @@ function Camera({ slug, camKey, name, onNameChange }: { slug: string; camKey: st
   // Phones stop the camera when you switch apps; start it again on return
   useEffect(() => {
     const onVisible = () => {
-      if (document.visibilityState !== "visible") return;
+      if (document.visibilityState !== "visible") {
+        stopRecording();
+        return;
+      }
       const track = streamRef.current?.getVideoTracks()[0];
       if (track && track.readyState === "ended") setRestart((n) => n + 1);
       else videoRef.current?.play().catch(() => {});
@@ -270,21 +272,98 @@ function Camera({ slug, camKey, name, onNameChange }: { slug: string; camKey: st
     ctx.drawImage(video, 0, 0);
     try {
       const blob = await toJpeg(canvas);
-      setShot({ blob, url: URL.createObjectURL(blob), ratio });
+      setShot({ kind: "photo", blob, url: URL.createObjectURL(blob), ratio });
     } catch (e) {
       setError((e as Error).message);
     }
   }
 
-  async function pickPhoto(e: React.ChangeEvent<HTMLInputElement>) {
+  async function startRecording() {
+    const stream = streamRef.current;
+    const track = stream?.getVideoTracks()[0];
+    if (!stream || !track) return;
+    if (!window.MediaRecorder) {
+      setError("This browser can't record video. Upload one from your phone instead.");
+      return;
+    }
+    setError("");
+    // Full HD is plenty for video and far kinder to the phone than 4K
+    const size = (width: number, height: number) =>
+      track.applyConstraints({ facingMode: { ideal: facing }, width: { ideal: width }, height: { ideal: height } }).catch(() => {});
+    await size(1920, 1080);
+    const restore = () => size(3840, 2160);
+    if (!holding.current) return void restore(); // let go while getting ready
+
+    try {
+      const type = recordingType();
+      const recorder = new MediaRecorder(stream, { ...(type && { mimeType: type }), videoBitsPerSecond: 6_000_000 });
+      const chunks: Blob[] = [];
+      const mirrored = facing === "user";
+      recorder.ondataavailable = (e) => {
+        if (e.data.size) chunks.push(e.data);
+      };
+      recorder.onstop = () => {
+        recorderRef.current = null;
+        setRecording(false);
+        restore();
+        const blob = new Blob(chunks, { type: (recorder.mimeType || type || "video/mp4").split(";")[0] });
+        if (!blob.size) return setError("That didn't record — try again");
+        setShot({ kind: "video", mirrored, blob, url: URL.createObjectURL(blob), ratio });
+      };
+      recorder.start(1000);
+      recorderRef.current = recorder;
+      setSeconds(0);
+      setRecording(true);
+    } catch {
+      restore();
+      setError("This browser can't record video. Upload one from your phone instead.");
+    }
+  }
+
+  function stopRecording() {
+    holding.current = false;
+    window.clearTimeout(holdTimer.current);
+    holdTimer.current = undefined;
+    if (recorderRef.current?.state === "recording") recorderRef.current.stop();
+  }
+
+  function pressShutter(e: React.PointerEvent<HTMLButtonElement>) {
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    holding.current = true;
+    holdTimer.current = window.setTimeout(() => {
+      holdTimer.current = undefined;
+      startRecording();
+    }, HOLD_MS);
+  }
+
+  function releaseShutter() {
+    const tapped = holdTimer.current !== undefined;
+    stopRecording();
+    if (tapped) takePhoto();
+  }
+
+  // Count the seconds and stop at the limit
+  useEffect(() => {
+    if (!recording) return;
+    const started = Date.now();
+    const t = setInterval(() => {
+      const elapsed = (Date.now() - started) / 1000;
+      setSeconds(Math.min(CAM_MAX_VIDEO_SECONDS, elapsed));
+      if (elapsed >= CAM_MAX_VIDEO_SECONDS) stopRecording();
+    }, 100);
+    return () => clearInterval(t);
+  }, [recording]);
+
+  async function pickMedia(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
     setError("");
+    const isVideo = file.type.startsWith("video/");
     try {
-      setShot(await readPickedPhoto(file));
-    } catch {
-      setError("Couldn't open that photo. Try another one.");
+      setShot(isVideo ? await readPickedVideo(file) : await readPickedPhoto(file));
+    } catch (err) {
+      setError(isVideo ? (err as Error).message : "Couldn't open that photo. Try another one.");
     }
   }
 
@@ -292,12 +371,13 @@ function Camera({ slug, camKey, name, onNameChange }: { slug: string; camKey: st
     if (shot) URL.revokeObjectURL(shot.url);
     setShot(null);
     setCaption("");
+    setSoundOn(false);
     videoRef.current?.play().catch(() => {});
   }
 
   function postShot() {
     if (!shot) return;
-    add({ blob: shot.blob, ratio: shot.ratio, caption: caption.trim(), displayName: name.trim() });
+    add({ kind: shot.kind, mirrored: shot.mirrored, blob: shot.blob, ratio: shot.ratio, caption: caption.trim(), displayName: name.trim() });
     setEditingName(false);
     closePreview();
   }
@@ -310,7 +390,7 @@ function Camera({ slug, camKey, name, onNameChange }: { slug: string; camKey: st
       <header className="flex items-center justify-between px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2">
         <span className="text-2xl leading-none" style={{ fontFamily: CAM_FONT }}>ACCESS CAM</span>
         <div className="flex items-center gap-2">
-          {!shot && (
+          {!shot && !recording && (
             <button
               onClick={() => setRatio(ratio === "9x16" ? "3x4" : "9x16")}
               className="h-9 px-3 rounded-full bg-white/10 text-xs font-bold"
@@ -344,7 +424,19 @@ function Camera({ slug, camKey, name, onNameChange }: { slug: string; camKey: st
             className="absolute inset-0 w-full h-full object-cover"
             style={facing === "user" ? { transform: "scaleX(-1)" } : undefined}
           />
-          {shot && <img src={shot.url} alt="Your photo" className="absolute inset-0 w-full h-full object-cover" />}
+          {shot?.kind === "photo" && <img src={shot.url} alt="Your photo" className="absolute inset-0 w-full h-full object-cover" />}
+          {shot?.kind === "video" && (
+            <video
+              src={shot.url}
+              autoPlay
+              loop
+              playsInline
+              muted={!soundOn}
+              onClick={() => setSoundOn(!soundOn)}
+              className="absolute inset-0 w-full h-full object-cover bg-black"
+              style={shot.mirrored ? { transform: "scaleX(-1)" } : undefined}
+            />
+          )}
           {!shot && cameraState !== "ready" && (
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-10 bg-neutral-900">
               {cameraState === "starting" ? (
@@ -355,10 +447,12 @@ function Camera({ slug, camKey, name, onNameChange }: { slug: string; camKey: st
               ) : (
                 <>
                   <p className="text-sm mb-1">Camera not available</p>
-                  <p className="text-white/50 text-xs mb-5">You can still post a photo from your phone.</p>
+                  <p className="text-white/50 text-xs mb-5">
+                    Allow camera access in your browser, or post a photo or video from your phone.
+                  </p>
                   <label className="rounded-full bg-white text-black px-5 py-3 text-xs font-bold uppercase tracking-[0.15em] cursor-pointer">
                     Upload from your phone
-                    <input type="file" accept="image/*" className="sr-only" onChange={pickPhoto} />
+                    <input type="file" accept="image/*,video/*" className="sr-only" onChange={pickMedia} />
                   </label>
                   <button onClick={() => setRestart((n) => n + 1)} className="mt-4 text-white/50 text-xs underline">
                     Try the camera again
@@ -369,6 +463,16 @@ function Camera({ slug, camKey, name, onNameChange }: { slug: string; camKey: st
           )}
           <img src={`/api/cam/${slug}/frame/${shownRatio}`} alt="" className="absolute inset-0 w-full h-full pointer-events-none" />
           {flash && <div className="absolute inset-0 bg-white" />}
+          {recording && (
+            <span className="absolute top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#e0241b] px-3 py-1 text-xs font-bold tabular-nums" role="status">
+              ● 0:{String(Math.floor(seconds)).padStart(2, "0")} / 0:{CAM_MAX_VIDEO_SECONDS}
+            </span>
+          )}
+          {shot?.kind === "video" && !soundOn && (
+            <span className="absolute top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/60 px-3 py-1 text-xs pointer-events-none">
+              Tap for sound
+            </span>
+          )}
         </div>
       </div>
 
@@ -402,6 +506,9 @@ function Camera({ slug, camKey, name, onNameChange }: { slug: string; camKey: st
                 <button type="button" onClick={() => setEditingName(true)} className="underline">change name</button>
               </p>
             )}
+            <p className="text-white/40 text-[11px] mb-2">
+              Your photos and videos may appear on the live wall and After Dark Socials' pages.
+            </p>
             <div className="flex gap-3">
               <button type="button" onClick={closePreview} className="flex-1 rounded-xl bg-white/10 py-4 text-sm font-bold uppercase tracking-[0.2em]">
                 Retake
@@ -412,26 +519,39 @@ function Camera({ slug, camKey, name, onNameChange }: { slug: string; camKey: st
             </div>
           </form>
         ) : (
-          <div className="flex items-center justify-between max-w-xs mx-auto">
-            <label className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center cursor-pointer" aria-label="Upload from your phone">
-              <ImageUp className="w-5 h-5" />
-              <input type="file" accept="image/*" className="sr-only" onChange={pickPhoto} />
-            </label>
-            <button
-              onClick={takePhoto}
-              disabled={cameraState !== "ready"}
-              aria-label="Take photo"
-              className="w-[76px] h-[76px] rounded-full border-4 border-white p-1 disabled:opacity-30 active:scale-95 transition-transform"
-            >
-              <span className="block w-full h-full rounded-full bg-white" />
-            </button>
-            <button
-              onClick={() => setFacing(facing === "user" ? "environment" : "user")}
-              aria-label="Switch camera"
-              className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center"
-            >
-              <SwitchCamera className="w-5 h-5" />
-            </button>
+          <div className="max-w-xs mx-auto">
+            <p className="text-center text-white/50 text-xs mb-2">
+              {recording ? "Let go to stop" : "Tap for photo · hold for video"}
+            </p>
+            <div className="flex items-center justify-between">
+              <label
+                className={`w-12 h-12 rounded-full bg-white/10 flex items-center justify-center cursor-pointer ${recording ? "invisible" : ""}`}
+                aria-label="Upload from your phone"
+              >
+                <ImageUp className="w-5 h-5" />
+                <input type="file" accept="image/*,video/*" className="sr-only" onChange={pickMedia} />
+              </label>
+              <button
+                onPointerDown={pressShutter}
+                onPointerUp={releaseShutter}
+                onPointerCancel={stopRecording}
+                onClick={(e) => { if (e.detail === 0) takePhoto(); }} // keyboard
+                onContextMenu={(e) => e.preventDefault()}
+                disabled={cameraState !== "ready"}
+                aria-label="Take photo, or hold to record video"
+                className={`w-[76px] h-[76px] rounded-full border-4 p-1 disabled:opacity-30 transition-transform touch-none ${recording ? "border-[#e0241b] scale-110" : "border-white"}`}
+                style={{ WebkitTouchCallout: "none" }}
+              >
+                <span className={`block w-full h-full transition-all ${recording ? "rounded-xl scale-75 bg-[#e0241b]" : "rounded-full bg-white"}`} />
+              </button>
+              <button
+                onClick={() => setFacing(facing === "user" ? "environment" : "user")}
+                aria-label="Switch camera"
+                className={`w-12 h-12 rounded-full bg-white/10 flex items-center justify-center ${recording ? "invisible" : ""}`}
+              >
+                <SwitchCamera className="w-5 h-5" />
+              </button>
+            </div>
           </div>
         )}
       </div>
@@ -457,7 +577,10 @@ function UploadStatus({ uploads, onRetry }: { uploads: CamUpload[]; onRetry: () 
     return (
       <div className="px-5 pt-2 max-w-md w-full mx-auto" role="status">
         <p className="text-white/60 text-xs mb-1">
-          Uploading {current.progress}%{active.length > 1 ? ` · ${active.length - 1} more waiting` : ""}
+          {current.kind === "video" && current.progress >= 90
+            ? "Adding the frame to your video — keep this page open"
+            : `Uploading ${current.progress}%`}
+          {active.length > 1 ? ` · ${active.length - 1} more waiting` : ""}
         </p>
         <div className="h-1 rounded bg-white/10 overflow-hidden">
           <div className="h-full transition-all" style={{ width: `${current.progress}%`, background: CAM_GRADIENT }} />

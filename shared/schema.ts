@@ -337,6 +337,7 @@ export const camSettings = pgTable("cam_settings", {
   opensAt: timestamp("opens_at", { withTimezone: true }),
   closesAt: timestamp("closes_at", { withTimezone: true }),
   autoApprovePhotos: boolean("auto_approve_photos").notNull().default(true),
+  autoApproveVideos: boolean("auto_approve_videos").notNull().default(false),
   // Replacement frames (object paths); null = the built-in frames
   frame9x16Path: text("frame_9x16_path"),
   frame3x4Path: text("frame_3x4_path"),

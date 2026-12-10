@@ -1,8 +1,8 @@
 // ACCESS CAM — guests take photos in the browser; they show on the venue wall
 // and in the event gallery.
 //
-// Every photo is kept twice: the guest's original (no frame, admin only) and a
-// framed copy with a thumbnail that everyone else sees.
+// Every photo and video is kept twice: the guest's original (no frame, admin
+// only) and a framed copy with a thumbnail that everyone else sees.
 import type { Express, Request, Response, RequestHandler } from "express";
 import { randomBytes } from "crypto";
 import { readFile } from "fs/promises";
@@ -12,8 +12,9 @@ import { and, desc, eq, gt, inArray, lt, sql } from "drizzle-orm";
 import { db, pool } from "./db";
 import { storage } from "./storage";
 import { ObjectStorageService } from "./objectStorage";
+import { processVideo, UnreadableVideo } from "./camVideo";
 import { camMedia, camSettings, type CamMedia, type CamSettings } from "@shared/schema";
-import { CAM_RATIOS, CAM_MAX_BYTES, CAM_MAX_PER_DEVICE, type CamRatio } from "@shared/cam";
+import { CAM_RATIOS, CAM_MAX_BYTES, CAM_MAX_VIDEO_BYTES, CAM_MAX_PER_DEVICE, type CamRatio } from "@shared/cam";
 
 const objects = new ObjectStorageService();
 
@@ -37,6 +38,9 @@ async function ensureTables() {
       frame_9x16_path text,
       frame_3x4_path text
     )`);
+  await pool.query(
+    `ALTER TABLE cam_settings ADD COLUMN IF NOT EXISTS auto_approve_videos boolean NOT NULL DEFAULT false`,
+  );
   await pool.query(`
     CREATE TABLE IF NOT EXISTS cam_media (
       id varchar PRIMARY KEY,
@@ -98,21 +102,28 @@ async function frameFor(settings: CamSettings, ratio: CamRatio): Promise<Buffer>
   return readFile(path.resolve(process.cwd(), "server", "assets", "cam", `frame-${ratio}.png`));
 }
 
-// Image processing is memory-hungry; a busy dance floor shouldn't run twenty
-// at once on a small server.
-let running = 0;
-const waiting: (() => void)[] = [];
-async function withSlot<T>(job: () => Promise<T>): Promise<T> {
-  if (running >= 2) await new Promise<void>((resolve) => waiting.push(resolve));
-  else running++;
-  try {
-    return await job();
-  } finally {
-    const next = waiting.shift();
-    if (next) next();
-    else running--;
-  }
+// Processing is memory-hungry; a busy dance floor shouldn't run twenty at once
+// on a small server. Videos queue separately so they don't hold up photos.
+function limiter(max: number) {
+  let running = 0;
+  const waiting: (() => void)[] = [];
+  return async function <T>(job: () => Promise<T>): Promise<T> {
+    if (running >= max) await new Promise<void>((resolve) => waiting.push(resolve));
+    else running++;
+    try {
+      return await job();
+    } finally {
+      const next = waiting.shift();
+      if (next) next();
+      else running--;
+    }
+  };
 }
+const photoSlot = limiter(2);
+const videoSlot = limiter(1);
+
+// A phone that loses patience and asks again shouldn't process the same upload twice
+const inProgress = new Map<string, Promise<void>>();
 
 class BadUpload extends Error {}
 
@@ -141,6 +152,7 @@ async function processPhoto(input: Buffer, settings: CamSettings, ratio: CamRati
 
 const publicItem = (m: CamMedia) => ({
   id: m.id,
+  type: m.type,
   ratio: m.ratio,
   displayName: m.displayName,
   caption: m.caption,
@@ -244,15 +256,20 @@ export async function registerCamRoutes(app: Express, requireAuth: RequestHandle
     });
   }));
 
-  // Framed images. Anything not approved is only visible to admins.
+  // Framed photos and videos. Anything not approved is only visible to admins.
   app.get("/api/cam/media/:id/:variant", handle(async (req, res) => {
     const { id, variant } = req.params;
     if (variant !== "display" && variant !== "thumb") return res.sendStatus(404);
     const [row] = await db.select().from(camMedia).where(eq(camMedia.id, id));
     if (!row || (row.status !== "approved" && !req.session?.isAdmin)) return res.sendStatus(404);
-    if (req.query.download) res.attachment(`access-cam-${row.id.slice(0, 8)}.jpg`);
-    const file = objects.privateFile(variant === "thumb" ? row.thumbPath : row.displayPath);
-    await objects.downloadObject(file, res, row.status === "approved" ? 3600 : 0);
+    const filePath = variant === "thumb" ? row.thumbPath : row.displayPath;
+    if (req.query.download) res.attachment(`access-cam-${row.id.slice(0, 8)}${path.extname(filePath)}`);
+    await objects.downloadObject(
+      objects.privateFile(filePath),
+      res,
+      row.status === "approved" ? 3600 : 0,
+      req.headers.range, // iPhones only play video served in ranges
+    );
   }));
 
   // ─── Guest upload ─────────────────────────────────────────────────────────
@@ -282,7 +299,7 @@ export async function registerCamRoutes(app: Express, requireAuth: RequestHandle
       .from(camMedia)
       .where(and(eq(camMedia.eventId, settings.eventId), eq(camMedia.deviceId, deviceId)));
     if (mine >= CAM_MAX_PER_DEVICE) {
-      res.status(429).json({ error: `You've reached the ${CAM_MAX_PER_DEVICE} photo limit — thank you!`, limit: true });
+      res.status(429).json({ error: `You've reached the ${CAM_MAX_PER_DEVICE} post limit — thank you!`, limit: true });
       return null;
     }
     const [{ fromIp }] = await db
@@ -309,50 +326,87 @@ export async function registerCamRoutes(app: Express, requireAuth: RequestHandle
     const ratio: CamRatio = req.body.ratio === "3x4" ? "3x4" : "9x16";
     const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) || null : null);
 
+    const video = req.body.kind === "video";
     const incoming = objects.privateFile(`cam-incoming/${uploadId}`);
-    const [exists] = await incoming.exists();
-    if (!exists) throw new BadUpload("The upload didn't arrive — please try again");
-    const [meta] = await incoming.getMetadata();
-    if (Number(meta.size) > CAM_MAX_BYTES) {
-      await incoming.delete({ ignoreNotFound: true });
-      throw new BadUpload("That photo is too large (15 MB max)");
-    }
+    const status = (video ? settings.autoApproveVideos : settings.autoApprovePhotos) ? "approved" : "pending";
+    const { deviceId, ip } = guest;
 
-    const status = settings.autoApprovePhotos ? "approved" : "pending";
-    await withSlot(async () => {
-      const [input] = await incoming.download();
-      const photo = await processPhoto(input, settings, ratio);
-      const paths = {
-        originalPath: `cam-originals/${settings.eventId}/${uploadId}.jpg`,
-        displayPath: `cam/${settings.eventId}/${uploadId}.jpg`,
-        thumbPath: `cam/${settings.eventId}/${uploadId}-thumb.jpg`,
-      };
-      const save = (p: string, data: Buffer) =>
-        objects.privateFile(p).save(data, { contentType: "image/jpeg", resumable: false });
-      await Promise.all([
-        save(paths.originalPath, photo.original),
-        save(paths.displayPath, photo.display),
-        save(paths.thumbPath, photo.thumb),
-      ]);
+    async function save() {
+      const [exists] = await incoming.exists();
+      if (!exists) throw new BadUpload("The upload didn't arrive — please try again");
+      const [meta] = await incoming.getMetadata();
+      if (Number(meta.size) > (video ? CAM_MAX_VIDEO_BYTES : CAM_MAX_BYTES)) {
+        await incoming.delete({ ignoreNotFound: true });
+        throw new BadUpload(video ? "That video is too large (100 MB max)" : "That photo is too large (15 MB max)");
+      }
+
+      const store = (p: string, data: Buffer, contentType: string) =>
+        objects.privateFile(p).save(data, { contentType, resumable: false });
+      const base = `${settings.eventId}/${uploadId}`;
+      const thumbPath = `cam/${base}-thumb.jpg`;
+      let files: { originalPath: string; displayPath: string; width: number; height: number };
+
+      if (video) {
+        files = await videoSlot(async () => {
+          const out = await processVideo({
+            download: (destination) => incoming.download({ destination }),
+            contentType: String(meta.contentType ?? ""),
+            frame: await frameFor(settings, ratio),
+            ratio,
+            mirrored: req.body.mirrored === true,
+          }).catch((e) => {
+            throw e instanceof UnreadableVideo ? new BadUpload(e.message) : e;
+          });
+          const originalPath = `cam-originals/${base}.${out.originalExt}`;
+          const displayPath = `cam/${base}.mp4`;
+          await Promise.all([
+            store(originalPath, out.original, out.originalType),
+            store(displayPath, out.display, "video/mp4"),
+            store(thumbPath, out.thumb, "image/jpeg"),
+          ]);
+          return { originalPath, displayPath, width: out.width, height: out.height };
+        });
+      } else {
+        files = await photoSlot(async () => {
+          const [input] = await incoming.download();
+          const photo = await processPhoto(input, settings, ratio);
+          const originalPath = `cam-originals/${base}.jpg`;
+          const displayPath = `cam/${base}.jpg`;
+          await Promise.all([
+            store(originalPath, photo.original, "image/jpeg"),
+            store(displayPath, photo.display, "image/jpeg"),
+            store(thumbPath, photo.thumb, "image/jpeg"),
+          ]);
+          return { originalPath, displayPath, width: photo.width, height: photo.height };
+        });
+      }
+
       await db
         .insert(camMedia)
         .values({
           id: uploadId,
           eventId: settings.eventId,
-          ...paths,
-          width: photo.width,
-          height: photo.height,
+          type: video ? "video" : "photo",
+          ...files,
+          thumbPath,
           ratio,
           displayName: text(req.body.displayName, 30),
           caption: text(req.body.caption, 60),
           status,
-          deviceId: guest.deviceId,
-          ip: guest.ip,
+          deviceId,
+          ip,
           createdAt: new Date(),
         })
         .onConflictDoNothing();
-    });
-    await incoming.delete({ ignoreNotFound: true }).catch(() => {});
+      await incoming.delete({ ignoreNotFound: true }).catch(() => {});
+    }
+
+    let job = inProgress.get(uploadId);
+    if (!job) {
+      job = save().finally(() => inProgress.delete(uploadId));
+      inProgress.set(uploadId, job);
+    }
+    await job;
     res.json({ done: true, status });
   }));
 
@@ -367,7 +421,7 @@ export async function registerCamRoutes(app: Express, requireAuth: RequestHandle
   app.get("/api/admin/cam/media/:id/original", requireAuth, handle(async (req, res) => {
     const [row] = await db.select().from(camMedia).where(eq(camMedia.id, req.params.id));
     if (!row) return res.sendStatus(404);
-    res.attachment(`access-cam-${row.id.slice(0, 8)}-original.jpg`);
+    res.attachment(`access-cam-${row.id.slice(0, 8)}-original${path.extname(row.originalPath)}`);
     await objects.downloadObject(objects.privateFile(row.originalPath), res, 0);
   }));
 
@@ -407,6 +461,7 @@ export async function registerCamRoutes(app: Express, requireAuth: RequestHandle
     const changes: Partial<CamSettings> = {};
     if (typeof body.enabled === "boolean") changes.enabled = body.enabled;
     if (typeof body.autoApprovePhotos === "boolean") changes.autoApprovePhotos = body.autoApprovePhotos;
+    if (typeof body.autoApproveVideos === "boolean") changes.autoApproveVideos = body.autoApproveVideos;
     for (const key of ["opensAt", "closesAt"] as const) {
       if (body[key] === undefined) continue;
       const date = body[key] ? new Date(body[key]) : null;

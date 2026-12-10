@@ -108,7 +108,19 @@ export default function CamWallPage() {
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.5 }}
                     >
-                      <img src={camImage(item.id, "display")} alt="" className="flex-1 min-h-0 w-full object-contain object-top" />
+                      {item.type === "video" ? (
+                        <video
+                          src={camImage(item.id, "display")}
+                          poster={camImage(item.id, "thumb")}
+                          muted
+                          autoPlay
+                          loop
+                          playsInline
+                          className="flex-1 min-h-0 w-full object-contain object-top"
+                        />
+                      ) : (
+                        <img src={camImage(item.id, "display")} alt="" className="flex-1 min-h-0 w-full object-contain object-top" />
+                      )}
                       <figcaption className="text-center" style={{ height: "8vh", paddingTop: "1.2vh" }}>
                         <p className="font-bold truncate" style={{ fontSize: "2.4vh" }}>
                           {[item.displayName, item.caption && `“${item.caption}”`].filter(Boolean).join(" · ")}

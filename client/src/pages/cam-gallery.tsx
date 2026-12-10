@@ -2,9 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearch } from "wouter";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { ChevronLeft, ChevronRight, Download, Loader2, Share2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Loader2, Play, Share2, X } from "lucide-react";
 import { camImage, CAM_RATIOS, type CamInfo, type CamItem } from "@shared/cam";
-import { CAM_FONT, CAM_GRADIENT, saveImage, timeAgo } from "@/lib/cam";
+import { CAM_FONT, CAM_GRADIENT, saveMedia, timeAgo } from "@/lib/cam";
 import { usePageTitle } from "@/hooks/use-page-title";
 import { useToast } from "@/hooks/use-toast";
 
@@ -94,7 +94,7 @@ export default function CamGalleryPage() {
           {info?.open && <span className="text-[#ff3b30] text-xs font-bold tracking-[0.3em]">● LIVE</span>}
         </div>
         <div className="h-0.5 w-40 mt-3" style={{ background: CAM_GRADIENT }} />
-        {total > 0 && <p className="text-white/40 text-sm mt-4">{total} {total === 1 ? "photo" : "photos"}</p>}
+        {total > 0 && <p className="text-white/40 text-sm mt-4">{total} {total === 1 ? "shot" : "shots"}</p>}
       </header>
 
       {isLoading ? (
@@ -102,13 +102,13 @@ export default function CamGalleryPage() {
       ) : isError && !items.length ? (
         <p className="text-white/40 text-sm py-16 text-center">This gallery isn't available.</p>
       ) : !items.length ? (
-        <p className="text-white/40 text-sm py-16 text-center">No photos yet. They'll appear here on the night.</p>
+        <p className="text-white/40 text-sm py-16 text-center">Nothing yet. Shots appear here on the night.</p>
       ) : (
         <div className="flex gap-2 sm:gap-3 items-start">
           {columns.map((column, i) => (
             <div key={i} className="flex-1 min-w-0 space-y-2 sm:space-y-3">
               {column.map((item) => (
-                <button key={item.id} onClick={() => setOpenId(item.id)} className="block w-full" aria-label={`Open photo${item.displayName ? ` by ${item.displayName}` : ""}`}>
+                <button key={item.id} onClick={() => setOpenId(item.id)} className="relative block w-full" aria-label={`Open ${item.type}${item.displayName ? ` by ${item.displayName}` : ""}`}>
                   <img
                     src={camImage(item.id, "thumb")}
                     alt={item.caption ?? ""}
@@ -116,6 +116,11 @@ export default function CamGalleryPage() {
                     className="w-full bg-white/5"
                     style={{ aspectRatio: item.ratio === "3x4" ? "3 / 4" : "9 / 16" }}
                   />
+                  {item.type === "video" && (
+                    <span className="absolute inset-0 m-auto w-11 h-11 rounded-full bg-black/55 flex items-center justify-center">
+                      <Play className="w-5 h-5 fill-white ml-0.5" />
+                    </span>
+                  )}
                 </button>
               ))}
             </div>
@@ -139,6 +144,9 @@ function Lightbox({ slug, items, openId, onChange }: { slug: string; items: CamI
     if (next) onChange(next.id);
   };
   const touchX = useRef<number | null>(null);
+  // A shared link may point past the first page; if it won't load as a photo, it's a video
+  const [brokenId, setBrokenId] = useState("");
+  const isVideo = item ? item.type === "video" : brokenId === openId;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -170,7 +178,7 @@ function Lightbox({ slug, items, openId, onChange }: { slug: string; items: CamI
       className="fixed inset-0 z-50 bg-black/95 flex flex-col"
       role="dialog"
       aria-modal="true"
-      aria-label="Photo"
+      aria-label={isVideo ? "Video" : "Photo"}
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
         if (touchX.current === null) return;
@@ -189,7 +197,25 @@ function Lightbox({ slug, items, openId, onChange }: { slug: string; items: CamI
           <ChevronLeft className="w-7 h-7" />
         </button>
         {/* A shared link may point past the first page, so show it by id */}
-        <img src={camImage(openId, "display")} alt={item?.caption ?? ""} className="min-h-0 max-h-full max-w-full object-contain" />
+        {isVideo ? (
+          <video
+            key={openId}
+            src={camImage(openId, "display")}
+            poster={camImage(openId, "thumb")}
+            controls
+            autoPlay
+            loop
+            playsInline
+            className="min-h-0 max-h-full max-w-full"
+          />
+        ) : (
+          <img
+            src={camImage(openId, "display")}
+            alt={item?.caption ?? ""}
+            onError={() => setBrokenId(openId)}
+            className="min-h-0 max-h-full max-w-full object-contain"
+          />
+        )}
         <button onClick={() => go(1)} disabled={index < 0 || index >= items.length - 1} aria-label="Next" className="hidden sm:block p-3 disabled:opacity-20">
           <ChevronRight className="w-7 h-7" />
         </button>
@@ -203,7 +229,7 @@ function Lightbox({ slug, items, openId, onChange }: { slug: string; items: CamI
         )}
         <div className="flex gap-3 justify-center">
           <button
-            onClick={() => saveImage(camImage(openId, "display"), `access-cam-${openId.slice(0, 8)}.jpg`)}
+            onClick={() => saveMedia(camImage(openId, "display"), `access-cam-${openId.slice(0, 8)}.${isVideo ? "mp4" : "jpg"}`)}
             className="flex items-center gap-2 rounded-full bg-white text-black px-5 py-3 text-xs font-bold uppercase tracking-[0.15em]"
           >
             <Download className="w-4 h-4" /> Save

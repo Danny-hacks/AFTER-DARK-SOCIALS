@@ -230,6 +230,18 @@ function Settings({ eventId }: { eventId: string }) {
             <span className="block text-white/35 text-xs">Untick to approve each one before it appears.</span>
           </span>
         </label>
+        <label className="flex items-start gap-3 text-sm cursor-pointer">
+          <input
+            type="checkbox"
+            checked={settings.autoApproveVideos}
+            onChange={(e) => save.mutate({ autoApproveVideos: e.target.checked })}
+            className="mt-1 accent-[#c9962a]"
+          />
+          <span>
+            Show videos straight away
+            <span className="block text-white/35 text-xs">Unticked, each video waits for your approval below.</span>
+          </span>
+        </label>
       </section>
 
       <section className="border border-white/10 p-5">
@@ -268,7 +280,7 @@ function Settings({ eventId }: { eventId: string }) {
 
       <section className="border border-white/10 p-5">
         <p className="text-2xl leading-none mb-1" style={heading}>Frames</p>
-        <p className="text-white/35 text-xs mb-4">Transparent PNGs. A new frame applies to photos taken from then on.</p>
+        <p className="text-white/35 text-xs mb-4">Transparent PNGs. A new frame applies to shots taken from then on.</p>
         <div className="flex gap-4">
           {(["9x16", "3x4"] as const).map((ratio) => {
             const custom = ratio === "9x16" ? settings.frame9x16Path : settings.frame3x4Path;
@@ -336,14 +348,14 @@ function Moderation({ eventId }: { eventId: string }) {
   });
 
   function run(ids: string[], action: "approved" | "hidden" | "delete") {
-    if (action === "delete" && !window.confirm(`Delete ${ids.length === 1 ? "this photo" : `${ids.length} photos`} for good? The original is deleted too.`)) return;
+    if (action === "delete" && !window.confirm(`Delete ${ids.length === 1 ? "this post" : `${ids.length} posts`} for good? The original is deleted too.`)) return;
     act.mutate({ ids, action });
   }
 
   return (
     <section>
       <div className="flex items-baseline gap-5 flex-wrap mb-4">
-        <p className="text-3xl leading-none" style={heading}>Photos</p>
+        <p className="text-3xl leading-none" style={heading}>Photos &amp; videos</p>
         <p className="text-white/40 text-xs">
           {items.length} total · <span className="text-green-400">{count("approved")} showing</span> ·{" "}
           <span className="text-yellow-400">{count("pending")} waiting</span> · {count("hidden")} hidden
@@ -386,14 +398,26 @@ function Moderation({ eventId }: { eventId: string }) {
         <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3">
           {shown.map((item) => (
             <div key={item.id} className={`border p-2 ${selected.has(item.id) ? "border-[#c9962a]" : item.status === "pending" ? "border-yellow-400/40" : "border-white/10"}`}>
-              <label className="relative block cursor-pointer">
-                <img
-                  src={camImage(item.id, "thumb")}
-                  alt=""
-                  loading="lazy"
-                  className={`w-full object-contain bg-black ${item.status === "hidden" ? "opacity-35" : ""}`}
-                  style={{ aspectRatio: "3 / 4" }}
-                />
+              <div className="relative">
+                {item.type === "video" ? (
+                  <video
+                    src={camImage(item.id, "display")}
+                    poster={camImage(item.id, "thumb")}
+                    controls
+                    playsInline
+                    preload="none"
+                    className={`w-full object-contain bg-black ${item.status === "hidden" ? "opacity-35" : ""}`}
+                    style={{ aspectRatio: "3 / 4" }}
+                  />
+                ) : (
+                  <img
+                    src={camImage(item.id, "thumb")}
+                    alt=""
+                    loading="lazy"
+                    className={`w-full object-contain bg-black ${item.status === "hidden" ? "opacity-35" : ""}`}
+                    style={{ aspectRatio: "3 / 4" }}
+                  />
+                )}
                 <input
                   type="checkbox"
                   checked={selected.has(item.id)}
@@ -402,10 +426,10 @@ function Moderation({ eventId }: { eventId: string }) {
                     if (!next.delete(item.id)) next.add(item.id);
                     setSelected(next);
                   }}
-                  aria-label="Select photo"
+                  aria-label="Select"
                   className="absolute top-2 left-2 w-5 h-5 accent-[#c9962a]"
                 />
-              </label>
+              </div>
               <p className="text-xs text-white/70 truncate mt-2">{item.displayName || "Guest"}</p>
               <p className="text-[11px] text-white/35 truncate h-4">{item.caption}</p>
               <div className="flex gap-1.5 mt-2 flex-wrap">
