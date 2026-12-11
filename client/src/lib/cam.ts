@@ -1,4 +1,5 @@
 // Helpers shared by the ACCESS CAM pages.
+import type { CamStatKind } from "@shared/cam";
 
 export const CAM_FONT = "'Bebas Neue', Impact, sans-serif";
 /** The poster colours that run around the frame. */
@@ -31,6 +32,16 @@ export function getDeviceId(): string {
   return id;
 }
 
+/** Counts a visit, view, save or share for the admin stats. Failures don't matter. */
+export function track(slug: string, kind: CamStatKind, mediaId?: string) {
+  fetch(`/api/cam/${encodeURIComponent(slug)}/track`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ kind, mediaId, deviceId: getDeviceId() }),
+    keepalive: true,
+  }).catch(() => {});
+}
+
 export function timeAgo(iso: string, now = Date.now()): string {
   const mins = Math.floor((now - new Date(iso).getTime()) / 60000);
   if (mins < 1) return "just now";
@@ -44,7 +55,7 @@ export function timeAgo(iso: string, now = Date.now()): string {
  * Save a photo or video on a phone or computer. Phones get the share sheet
  * (which has "Save Image" / "Save Video"); everything else gets a download.
  */
-export async function saveMedia(url: string, fileName: string) {
+export async function saveMedia(url: string, fileName: string): Promise<boolean> {
   const download = `${url}?download=1&device=${encodeURIComponent(getDeviceId())}`;
   const isTouch = window.matchMedia?.("(pointer: coarse)").matches;
   if (isTouch && navigator.canShare) {
@@ -55,10 +66,10 @@ export async function saveMedia(url: string, fileName: string) {
       const file = new File([blob], fileName, { type: fileName.endsWith(".mp4") ? "video/mp4" : "image/jpeg" });
       if (navigator.canShare({ files: [file] })) {
         await navigator.share({ files: [file] });
-        return;
+        return true;
       }
     } catch (e) {
-      if ((e as Error).name === "AbortError") return;
+      if ((e as Error).name === "AbortError") return false; // they closed the sheet
     }
   }
   const a = document.createElement("a");
@@ -67,4 +78,5 @@ export async function saveMedia(url: string, fileName: string) {
   document.body.appendChild(a);
   a.click();
   a.remove();
+  return true;
 }

@@ -4,7 +4,7 @@ import { Link, useParams, useSearch } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Camera, ChevronLeft, ChevronRight, Download, Loader2, Play, Share2, VolumeX, X } from "lucide-react";
 import { camImage, type CamInfo, type CamItem } from "@shared/cam";
-import { CAM_FONT, CAM_GRADIENT, getDeviceId, remember, saveMedia, timeAgo } from "@/lib/cam";
+import { CAM_FONT, CAM_GRADIENT, getDeviceId, remember, saveMedia, timeAgo, track } from "@/lib/cam";
 import { usePageTitle } from "@/hooks/use-page-title";
 import { useToast } from "@/hooks/use-toast";
 
@@ -90,6 +90,7 @@ export default function CamGalleryPage() {
   const { slug = "" } = useParams<{ slug: string }>();
   const sharedId = new URLSearchParams(useSearch()).get("photo");
   usePageTitle("ACCESS CAM Gallery");
+  useEffect(() => track(slug, "gallery"), [slug]);
 
   // Set if this phone has scanned the venue QR code
   const key = remember.get(`cam-key-${slug}`) ?? "";
@@ -256,6 +257,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 
 function Lightbox({ slug, items, mine, openId, onChange }: { slug: string; items: CamItem[]; mine: Set<string>; openId: string; onChange: (id: string | null) => void }) {
   const isMine = mine.has(openId);
+  useEffect(() => track(slug, "view", openId), [slug, openId]);
   const { toast } = useToast();
   const index = items.findIndex((i) => i.id === openId);
   const item = index >= 0 ? items[index] : undefined;
@@ -303,6 +305,7 @@ function Lightbox({ slug, items, mine, openId, onChange }: { slug: string; items
         await navigator.clipboard.writeText(url);
         toast({ title: "Link copied" });
       }
+      track(slug, "share", openId);
     } catch {}
   }
 
@@ -369,7 +372,11 @@ function Lightbox({ slug, items, mine, openId, onChange }: { slug: string; items
         ) : (
         <div className="flex gap-3 justify-center">
           <button
-            onClick={() => saveMedia(camImage(openId, "display"), `access-cam-${openId.slice(0, 8)}.${isVideo ? "mp4" : "jpg"}`)}
+            onClick={async () => {
+              if (await saveMedia(camImage(openId, "display"), `access-cam-${openId.slice(0, 8)}.${isVideo ? "mp4" : "jpg"}`)) {
+                track(slug, "save", openId);
+              }
+            }}
             className="flex items-center gap-2 rounded-full bg-white text-black px-5 py-3 text-xs font-bold uppercase tracking-[0.15em]"
           >
             <Download className="w-4 h-4" /> Save

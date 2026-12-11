@@ -7,7 +7,7 @@ import {
   CAM_CAPTION_MAX, CAM_MAX_BYTES, CAM_MAX_VIDEO_BYTES, CAM_MAX_VIDEO_SECONDS, CAM_RATIOS,
   type CamInfo, type CamKind, type CamRatio,
 } from "@shared/cam";
-import { CAM_FONT, CAM_GRADIENT, remember, getDeviceId } from "@/lib/cam";
+import { CAM_FONT, CAM_GRADIENT, remember, getDeviceId, track } from "@/lib/cam";
 import { useCamUploads, type CamUpload } from "@/hooks/use-cam-uploads";
 import { usePageTitle } from "@/hooks/use-page-title";
 import { LegalNote } from "@/components/legal-note";
@@ -198,6 +198,7 @@ function Camera({ slug, camKey, name, onNameChange }: { slug: string; camKey: st
   const shotRef = useRef<HTMLElement | null>(null);
   const [exactPreview, setExactPreview] = useState(true);
   const tips = useCamTips();
+  useEffect(() => track(slug, "camera"), [slug]);
   // A short message confirming what a button just did
   const [notice, setNotice] = useState("");
   useEffect(() => {

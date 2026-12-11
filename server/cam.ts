@@ -14,6 +14,7 @@ import { storage } from "./storage";
 import { ObjectStorageService } from "./objectStorage";
 import { processVideo, UnreadableVideo } from "./camVideo";
 import { filterPhoto } from "./camFilter";
+import { registerCamStatsRoutes } from "./camStats";
 import { camMedia, camSettings, type CamMedia, type CamSettings } from "@shared/schema";
 import { CAM_RATIOS, CAM_MAX_BYTES, CAM_MAX_VIDEO_BYTES, CAM_MAX_PER_DEVICE, type CamRatio } from "@shared/cam";
 
@@ -182,6 +183,7 @@ export async function registerCamRoutes(app: Express, requireAuth: RequestHandle
   } catch (e) {
     console.error("ACCESS CAM table setup failed:", e);
   }
+  await registerCamStatsRoutes(app, requireAuth);
 
   const handle =
     (fn: (req: Request, res: Response) => Promise<unknown>): RequestHandler =>

@@ -6,6 +6,7 @@ import QRCode from "qrcode";
 import { jsPDF } from "jspdf";
 import { Check, Copy, Download, ExternalLink, EyeOff, Loader2, Trash2 } from "lucide-react";
 import { AdminLayout } from "@/components/admin-layout";
+import { CamStatsPanel, useCamStats } from "@/components/admin-cam-stats";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { camImage, type CamItem, type CamRatio } from "@shared/cam";
@@ -74,6 +75,7 @@ function CamAdmin() {
         ))}
       </select>
       <Settings key={eventId} eventId={eventId} />
+      <CamStatsPanel eventId={eventId} />
       <Moderation key={`m-${eventId}`} eventId={eventId} />
     </div>
   );
@@ -331,6 +333,7 @@ function Moderation({ eventId }: { eventId: string }) {
     refetchInterval: 4000,
   });
   const items = data?.items ?? [];
+  const { data: stats } = useCamStats(eventId);
   const [filter, setFilter] = useState<"all" | Status>("all");
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const shown = filter === "all" ? items : items.filter((i) => i.status === filter);
@@ -432,6 +435,11 @@ function Moderation({ eventId }: { eventId: string }) {
               </div>
               <p className="text-xs text-white/85 truncate mt-2">{item.displayName || "Guest"}</p>
               <p className="text-[11px] text-white/70 truncate h-4">{item.caption}</p>
+              <p className="text-[11px] text-[#e6bf5c] mt-1">
+                {(["view", "save", "share"] as const)
+                  .map((k) => { const n = stats?.media[item.id]?.[k] ?? 0; return `${n} ${k}${n === 1 ? "" : "s"}`; })
+                  .join(" · ")}
+              </p>
               <div className="flex gap-1.5 mt-2 flex-wrap">
                 {item.status !== "approved" && (
                   <button onClick={() => run([item.id], "approved")} className="bg-[#c9962a] text-black text-[9px] uppercase tracking-[0.1em] font-bold px-2.5 py-2">Approve</button>

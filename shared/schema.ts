@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, timestamp, boolean, integer, json, index } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, timestamp, boolean, integer, json, index, primaryKey } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -360,6 +360,16 @@ export const camMedia = pgTable("cam_media", {
   ip: text("ip"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [index("cam_media_event_idx").on(t.eventId, t.status, t.createdAt)]);
+
+// One row per phone per thing it did, counted up (also created in server/camStats.ts)
+export const camStats = pgTable("cam_stats", {
+  eventId: varchar("event_id").notNull(),
+  deviceId: text("device_id").notNull(),
+  kind: text("kind").notNull(), // camera | gallery | view | save | share
+  mediaId: varchar("media_id").notNull().default(""),
+  times: integer("times").notNull().default(1),
+  firstAt: timestamp("first_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [primaryKey({ name: "cam_stats_pk", columns: [t.eventId, t.deviceId, t.kind, t.mediaId] })]);
 
 export type CamSettings = typeof camSettings.$inferSelect;
 export type CamMedia = typeof camMedia.$inferSelect;

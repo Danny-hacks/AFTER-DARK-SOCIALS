@@ -32,3 +32,20 @@ export interface CamInfo {
 }
 
 export const camImage = (id: string, variant: "display" | "thumb") => `/api/cam/media/${id}/${variant}`;
+
+export const CAM_STAT_KINDS = ["camera", "gallery", "view", "save", "share"] as const;
+export type CamStatKind = (typeof CAM_STAT_KINDS)[number];
+export interface CamStatCount {
+  times: number;
+  phones: number;
+}
+export interface CamStats {
+  camera: CamStatCount;
+  gallery: CamStatCount;
+  view: CamStatCount;
+  save: CamStatCount;
+  share: CamStatCount;
+  posts: number;
+  posters: number;
+  media: Record<string, { view: number; save: number; share: number }>;
+}
